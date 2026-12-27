@@ -4,9 +4,12 @@ import { createFocusTrap, playMimasSound, type MimasSoundType } from '@mimas-ui/
 import { pushOverlay } from '../internal/overlay-stack.js';
 
 export type MiAlertVariant = 'success' | 'error' | 'warning' | 'info' | 'confirm';
+export type MiAlertConfirmVariant = 'auto' | 'primary' | 'danger' | 'warning' | 'success';
 
 export interface MiAlertOptions {
   variant?: MiAlertVariant;
+  /** Confirm button tone. Defaults to `'auto'` (`error` → danger, `warning` → warning amber, others → primary). */
+  confirmVariant?: MiAlertConfirmVariant;
   title: string;
   message?: string;
   confirmText?: string;
@@ -33,7 +36,7 @@ export class MiAlertElement extends LitElement {
     .mi-overlay {
       position: fixed;
       inset: 0;
-      z-index: var(--mi-z-alert, 110);
+      z-index: var(--mi-z-alert, 1600);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -176,6 +179,30 @@ export class MiAlertElement extends LitElement {
       background: var(--mi-danger-hover, #B91C1C);
     }
 
+    .mi-btn--warning {
+      background: var(--mi-alert-warning-bg, #B45309);
+      color: var(--mi-primary-fg, #FFFFFF);
+    }
+
+    .mi-btn--warning:hover {
+      background: var(--mi-alert-warning-hover, #92400E);
+    }
+
+    .mi-btn--success {
+      background: var(--mi-alert-success-bg, #15803D);
+      color: var(--mi-primary-fg, #FFFFFF);
+    }
+
+    .mi-btn--success:hover {
+      background: var(--mi-alert-success-hover, #166534);
+    }
+
+    @media (pointer: coarse) {
+      .mi-btn {
+        min-height: 44px;
+      }
+    }
+
     @keyframes mi-fade-in {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -203,6 +230,7 @@ export class MiAlertElement extends LitElement {
 
   @property({ type: Boolean, reflect: true }) open = false;
   @property({ type: String, reflect: true }) variant: MiAlertVariant = 'info';
+  @property({ type: String, attribute: 'confirm-variant' }) confirmVariant: MiAlertConfirmVariant = 'auto';
   @property({ type: String }) title = '';
   @property({ type: String }) message = '';
   @property({ type: String, attribute: 'confirm-text' }) confirmText = 'OK';
@@ -304,9 +332,25 @@ export class MiAlertElement extends LitElement {
     }
   }
 
+  private resolveConfirmTone(): 'primary' | 'danger' | 'warning' | 'success' {
+    if (
+      this.confirmVariant === 'primary' ||
+      this.confirmVariant === 'danger' ||
+      this.confirmVariant === 'warning' ||
+      this.confirmVariant === 'success'
+    ) {
+      return this.confirmVariant;
+    }
+    if (this.variant === 'error') return 'danger';
+    if (this.variant === 'warning') return 'warning';
+    return 'primary';
+  }
+
   override render() {
     if (!this.open) return null;
-    const isDanger = this.variant === 'error' || this.variant === 'warning';
+    const tone = this.resolveConfirmTone();
+    const confirmClass =
+      tone === 'primary' ? 'mi-btn mi-btn--confirm' : `mi-btn mi-btn--confirm mi-btn--${tone}`;
 
     return html`
       <div
@@ -335,7 +379,7 @@ export class MiAlertElement extends LitElement {
               : null}
             <button
               type="button"
-              class=${isDanger ? 'mi-btn mi-btn--confirm mi-btn--danger' : 'mi-btn mi-btn--confirm'}
+              class=${confirmClass}
               @click=${this.handleConfirm}
             >
               ${this.confirmText}
@@ -365,6 +409,7 @@ export function miAlert(options: MiAlertOptions): Promise<boolean> {
   return new Promise<boolean>((resolve) => {
     const el = document.createElement('mi-alert') as MiAlertElement;
     el.variant = options.variant ?? 'info';
+    el.confirmVariant = options.confirmVariant ?? 'auto';
     el.title = options.title;
     el.message = options.message ?? '';
     el.confirmText = options.confirmText ?? 'OK';

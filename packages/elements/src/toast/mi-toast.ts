@@ -60,7 +60,7 @@ export class MiToastContainerElement extends LitElement {
 
     .mi-stack {
       position: fixed;
-      z-index: var(--mi-z-toast, 120);
+      z-index: var(--mi-z-toast, 1700);
       display: flex;
       flex-direction: column;
       gap: 10px;

@@ -461,7 +461,7 @@ export class MiKanbanElement extends LitElement {
 
     .mi-move-menu {
       position: fixed;
-      z-index: var(--mi-z-popover, 70);
+      z-index: var(--mi-z-popover, 1300);
       min-width: 196px;
       padding: 6px;
       border-radius: var(--mi-radius-md, 10px);

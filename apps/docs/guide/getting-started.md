@@ -34,6 +34,22 @@ Import `@mimas-ui/tokens/default.css` once in your app's global stylesheet (`sty
 
 > **Have your own design system?** Because Mimas tokens live inside `@layer mi-tokens`, any unlayered CSS variables or host classes in your app win automatically — **zero `!important` hacks**.
 
+### Overlay Z-Index Scale (Bootstrap & App-Shell Safe)
+
+Mimas UI defaults its overlay z-index ladder to **`1100–1700`** so dropdowns, drawers, dialogs, alerts, and toasts float cleanly above Bootstrap (`1020–1080`), Angular Material (`1000`), and sticky headers out of the box. Override any layer in `:root` if your host app uses higher stacking values:
+
+```css
+:root {
+  --mi-z-dropdown: 1100;
+  --mi-z-tooltip: 1200;
+  --mi-z-popover: 1300;
+  --mi-z-drawer: 1400;
+  --mi-z-dialog: 1500;
+  --mi-z-alert: 1600;
+  --mi-z-toast: 1700;
+}
+```
+
 ## 2. Use Your First Component
 
 ::: code-group

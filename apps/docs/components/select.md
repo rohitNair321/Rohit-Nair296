@@ -88,3 +88,5 @@ const skillOptions: MiSelectOption[] = [
 ## Try It Practically
 
 <MiCodeShowcase :snippets="code" />
+
+> **Angular Signals & Two-Way Binding Tip:** In `@mimas-ui/angular`, `<mi-select>` supports `formControlName` / `[(ngModel)]` via `ControlValueAccessor`, `(miChange)` for full event details, **and** shorthand `(valueChange)="role.set($event)"` / `[(value)]="role"` (plus `(valuesChange)` / `[(values)]` when `multiple` is enabled).

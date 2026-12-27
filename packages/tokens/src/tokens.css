@@ -79,14 +79,14 @@
     --mi-transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
     --mi-transition: 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
 
-    /* Z-Index Scale (override in :root to match host app stacking) */
-    --mi-z-dropdown: 50;
-    --mi-z-tooltip: 60;
-    --mi-z-popover: 70;
-    --mi-z-drawer: 95;
-    --mi-z-dialog: 100;
-    --mi-z-alert: 110;
-    --mi-z-toast: 120;
+    /* Z-Index Scale (sits cleanly above Bootstrap/Material/sticky app shells 1020-1080; override in :root as needed) */
+    --mi-z-dropdown: 1100;
+    --mi-z-tooltip: 1200;
+    --mi-z-popover: 1300;
+    --mi-z-drawer: 1400;
+    --mi-z-dialog: 1500;
+    --mi-z-alert: 1600;
+    --mi-z-toast: 1700;
   }
 
   [data-mi-mode='dark'],

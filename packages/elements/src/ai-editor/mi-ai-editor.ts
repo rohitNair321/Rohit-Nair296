@@ -125,7 +125,7 @@ export class MiAiEditorElement extends LitElement {
       position: fixed;
       top: 0;
       left: 0;
-      z-index: var(--mi-z-popover, 75);
+      z-index: var(--mi-z-popover, 1300);
       display: inline-flex;
       align-items: center;
       gap: 2px;

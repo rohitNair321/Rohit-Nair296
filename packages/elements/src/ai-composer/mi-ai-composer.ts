@@ -229,7 +229,7 @@ export class MiAiComposerElement extends LitElement {
       position: fixed;
       top: 0;
       left: 0;
-      z-index: var(--mi-z-popover, 75);
+      z-index: var(--mi-z-popover, 1300);
       width: min(320px, calc(100vw - 24px));
       max-height: 240px;
       overflow-y: auto;

@@ -26,7 +26,7 @@ export class MiPopoverElement extends LitElement {
 
     .mi-panel {
       position: fixed;
-      z-index: var(--mi-z-popover, 70);
+      z-index: var(--mi-z-popover, 1300);
       min-width: 220px;
       max-width: calc(100vw - 16px);
       max-height: calc(100dvh - 24px);

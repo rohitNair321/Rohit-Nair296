@@ -66,6 +66,8 @@ export class MiSelect implements ControlValueAccessor, OnInit, OnChanges, OnDest
   @Input({ transform: booleanAttribute }) disabled = false;
   @Input({ transform: booleanAttribute }) sound = false;
 
+  @Output() readonly valueChange = new EventEmitter<string>();
+  @Output() readonly valuesChange = new EventEmitter<string[]>();
   @Output() readonly miChange = new EventEmitter<
     CustomEvent<{ value: string; values?: string[]; option?: MiSelectOption; options?: MiSelectOption[] }>
   >();
@@ -75,18 +77,20 @@ export class MiSelect implements ControlValueAccessor, OnInit, OnChanges, OnDest
     this.syncProps();
     this.changeHandler = (e: Event) => {
       const ce = e as CustomEvent<{ value: string; values?: string[]; option?: MiSelectOption; options?: MiSelectOption[] }>;
-      if (this.multiple) {
-        this.values = ce.detail.values ?? [];
-        this.onChangeFn(this.values);
-      } else {
+      if (!this.multiple) {
         this.value = ce.detail.value;
         this.onChangeFn(this.value);
+        this.valueChange.emit(this.value);
       }
       this.miChange.emit(ce);
     };
     this.valuesChangeHandler = (e: Event) => {
       const ce = e as CustomEvent<MiSelectValuesChangeDetail>;
       this.values = ce.detail.values;
+      if (this.multiple) {
+        this.onChangeFn(this.values);
+        this.valuesChange.emit(this.values);
+      }
       this.miValuesChange.emit(ce);
     };
     this.blurHandler = () => this.onTouchedFn();

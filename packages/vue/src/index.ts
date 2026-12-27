@@ -298,6 +298,8 @@ export type {
   MiKanbanMoveDetail,
   MiKanbanCardClickDetail,
   MiKanbanAddClickDetail,
+  MiAlertVariant,
+  MiAlertConfirmVariant,
   MiAlertOptions,
   MiToastOptions,
   MiDialogPlacement,
