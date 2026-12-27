@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import {
   defineMiAlert,
+  type MiAlertConfirmVariant,
   type MiAlertElement,
   type MiAlertVariant,
 } from '@mimas-ui/elements';
@@ -35,6 +36,7 @@ export class MiAlert implements OnInit, OnChanges, OnDestroy {
 
   @Input({ transform: booleanAttribute }) open = false;
   @Input() variant: MiAlertVariant = 'info';
+  @Input() confirmVariant: MiAlertConfirmVariant = 'auto';
   @Input() title = '';
   @Input() message = '';
   @Input() confirmText = 'OK';
@@ -72,6 +74,7 @@ export class MiAlert implements OnInit, OnChanges, OnDestroy {
   private sync(): void {
     this.host.open = this.open;
     this.host.variant = this.variant;
+    this.host.confirmVariant = this.confirmVariant;
     this.host.title = this.title;
     this.host.message = this.message;
     this.host.confirmText = this.confirmText;

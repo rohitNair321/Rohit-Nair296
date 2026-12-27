@@ -23,7 +23,7 @@ export class MiTooltipElement extends LitElement {
 
     .mi-tip {
       position: absolute;
-      z-index: var(--mi-z-tooltip, 60);
+      z-index: var(--mi-z-tooltip, 1200);
       padding: 6px 10px;
       border-radius: 8px;
       background: #0F172A;

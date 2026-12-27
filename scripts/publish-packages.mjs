@@ -87,7 +87,7 @@ if (!angularDistManifest || angularDistManifest.version !== angularSrcPkg.versio
 }
 
 const expectedVersion = manifests[0].version;
-if (expectedVersion.includes('-') && tag === 'latest') {
+if (expectedVersion.includes('-') && tag.toLowerCase() === 'latest') {
   throw new Error(
     `Refusing to publish prerelease version ${expectedVersion} to --tag latest. Use --tag beta (or bump to a stable version).`
   );

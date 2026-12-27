@@ -279,7 +279,7 @@ export class MiSelectElement extends LitElement {
       position: fixed;
       top: 0;
       left: 0;
-      z-index: var(--mi-z-dropdown, 50);
+      z-index: var(--mi-z-dropdown, 1100);
       border-radius: var(--mi-radius-lg, 12px);
       border: 1px solid var(--mi-border, #E2E8F0);
       background: var(--mi-surface, #FFFFFF);

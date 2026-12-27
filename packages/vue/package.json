@@ -1,6 +1,6 @@
 {
   "name": "@mimas-ui/vue",
-  "version": "0.2.0-beta.1",
+  "version": "0.2.0-beta.2",
   "description": "Typed Vue 3 wrappers with native v-model support for Mimas UI components and charts",
   "license": "MIT",
   "publishConfig": { "access": "public" },
@@ -22,9 +22,9 @@
   },
   "files": ["dist"],
   "dependencies": {
-    "@mimas-ui/charts": "0.2.0-beta.1",
-    "@mimas-ui/core": "0.2.0-beta.1",
-    "@mimas-ui/elements": "0.2.0-beta.1"
+    "@mimas-ui/charts": "0.2.0-beta.2",
+    "@mimas-ui/core": "0.2.0-beta.2",
+    "@mimas-ui/elements": "0.2.0-beta.2"
   },
   "peerDependencies": {
     "vue": "^3.4.0"

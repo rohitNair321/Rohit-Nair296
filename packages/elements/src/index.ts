@@ -62,7 +62,7 @@ export { MiTooltipElement, defineMiTooltip, type MiTooltipPlacement } from './to
 export { MiSpinnerElement, defineMiSpinner, type MiSpinnerSize, type MiSpinnerVariant, type MiSpinnerType } from './spinner/mi-spinner.js';
 export { MiSkeletonElement, defineMiSkeleton, type MiSkeletonShape, type MiSkeletonPreset } from './skeleton/mi-skeleton.js';
 export { MiDialogElement, defineMiDialog, type MiDialogSize, type MiDialogPlacement } from './dialog/mi-dialog.js';
-export { MiAlertElement, defineMiAlert, miAlert, type MiAlertVariant, type MiAlertOptions } from './alert/mi-alert.js';
+export { MiAlertElement, defineMiAlert, miAlert, type MiAlertVariant, type MiAlertConfirmVariant, type MiAlertOptions } from './alert/mi-alert.js';
 export {
   MiToastContainerElement,
   defineMiToast,

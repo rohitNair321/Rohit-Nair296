@@ -140,7 +140,7 @@ export class MiNavMenuElement extends LitElement {
       top: calc(100% + 8px);
       left: 0;
       right: 0;
-      z-index: var(--mi-z-popover, 70);
+      z-index: var(--mi-z-popover, 1300);
       padding: 16px;
       border-radius: var(--mi-radius-xl, 16px);
       border: 1px solid var(--mi-border, #E2E8F0);

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import {
   defineMiAlert,
+  type MiAlertConfirmVariant,
   type MiAlertElement,
   type MiAlertVariant,
 } from '@mimas-ui/elements';
@@ -9,6 +10,7 @@ import {
 export interface MiAlertProps extends React.HTMLAttributes<HTMLElement> {
   open?: boolean;
   variant?: MiAlertVariant;
+  confirmVariant?: MiAlertConfirmVariant;
   title?: string;
   message?: string;
   confirmText?: string;
@@ -25,6 +27,7 @@ export const MiAlert = /* @__PURE__ */ React.forwardRef<MiAlertElement, MiAlertP
   {
     open = false,
     variant = 'info',
+    confirmVariant = 'auto',
     title = '',
     message = '',
     confirmText = 'OK',
@@ -78,6 +81,7 @@ export const MiAlert = /* @__PURE__ */ React.forwardRef<MiAlertElement, MiAlertP
       class: className,
       style,
       variant,
+      'confirm-variant': confirmVariant,
       title,
       message,
       'confirm-text': confirmText,

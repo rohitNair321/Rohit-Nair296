@@ -4,7 +4,7 @@ import { createFocusTrap } from '@mimas-ui/core';
 import { pushOverlay } from '../internal/overlay-stack.js';
 
 export type MiDrawerSide = 'right' | 'left' | 'top' | 'bottom';
-export type MiDrawerSize = 'sm' | 'md' | 'lg' | 'full';
+export type MiDrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
 /**
  * Mimas UI Drawer (`<mi-drawer>`)
@@ -21,7 +21,7 @@ export class MiDrawerElement extends LitElement {
     .mi-backdrop {
       position: fixed;
       inset: 0;
-      z-index: var(--mi-z-drawer, 95);
+      z-index: var(--mi-z-drawer, 1400);
       display: flex;
       background: rgba(7, 11, 20, 0.56);
       backdrop-filter: blur(5px);
@@ -47,6 +47,7 @@ export class MiDrawerElement extends LitElement {
 
     .mi-sheet--right {
       height: 100vh;
+      height: 100dvh;
       max-width: 92vw;
       border-right: none;
       border-radius: var(--mi-radius-xl, 16px) 0 0 var(--mi-radius-xl, 16px);
@@ -55,6 +56,7 @@ export class MiDrawerElement extends LitElement {
 
     .mi-sheet--left {
       height: 100vh;
+      height: 100dvh;
       max-width: 92vw;
       border-left: none;
       border-radius: 0 var(--mi-radius-xl, 16px) var(--mi-radius-xl, 16px) 0;
@@ -64,6 +66,7 @@ export class MiDrawerElement extends LitElement {
     .mi-sheet--top {
       width: 100vw;
       max-height: 85vh;
+      max-height: 85dvh;
       border-top: none;
       border-radius: 0 0 var(--mi-radius-xl, 16px) var(--mi-radius-xl, 16px);
       animation: mi-slide-top 220ms cubic-bezier(0.2, 0.9, 0.25, 1);
@@ -72,6 +75,7 @@ export class MiDrawerElement extends LitElement {
     .mi-sheet--bottom {
       width: 100vw;
       max-height: 85vh;
+      max-height: 85dvh;
       border-bottom: none;
       border-radius: var(--mi-radius-xl, 16px) var(--mi-radius-xl, 16px) 0 0;
       animation: mi-slide-bottom 220ms cubic-bezier(0.2, 0.9, 0.25, 1);
@@ -80,12 +84,14 @@ export class MiDrawerElement extends LitElement {
     .mi-sheet--right.mi-size--sm, .mi-sheet--left.mi-size--sm { width: 320px; }
     .mi-sheet--right.mi-size--md, .mi-sheet--left.mi-size--md { width: 440px; }
     .mi-sheet--right.mi-size--lg, .mi-sheet--left.mi-size--lg { width: 640px; }
-    .mi-sheet--right.mi-size--full, .mi-sheet--left.mi-size--full { width: 100vw; max-width: 100vw; border-radius: 0; }
+    .mi-sheet--right.mi-size--xl, .mi-sheet--left.mi-size--xl { width: 880px; }
+    .mi-sheet--right.mi-size--full, .mi-sheet--left.mi-size--full { width: 100%; max-width: 100%; border-radius: 0; }
 
     .mi-sheet--top.mi-size--sm, .mi-sheet--bottom.mi-size--sm { height: 240px; }
     .mi-sheet--top.mi-size--md, .mi-sheet--bottom.mi-size--md { height: 380px; }
     .mi-sheet--top.mi-size--lg, .mi-sheet--bottom.mi-size--lg { height: 540px; }
-    .mi-sheet--top.mi-size--full, .mi-sheet--bottom.mi-size--full { height: 100vh; max-height: 100vh; border-radius: 0; }
+    .mi-sheet--top.mi-size--xl, .mi-sheet--bottom.mi-size--xl { height: 72vh; height: 72dvh; }
+    .mi-sheet--top.mi-size--full, .mi-sheet--bottom.mi-size--full { height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; border-radius: 0; }
 
     .mi-header {
       display: flex;
@@ -94,6 +100,12 @@ export class MiDrawerElement extends LitElement {
       gap: 14px;
       padding: 18px 20px 14px;
       border-bottom: 1px solid var(--mi-border, #E2E8F0);
+    }
+
+    .mi-sheet--right .mi-header,
+    .mi-sheet--left .mi-header,
+    .mi-sheet--top .mi-header {
+      padding-top: calc(18px + env(safe-area-inset-top, 0px));
     }
 
     .mi-title {
@@ -145,9 +157,16 @@ export class MiDrawerElement extends LitElement {
       align-items: center;
       justify-content: flex-end;
       gap: 10px;
-      padding: 14px 20px;
+      padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
       border-top: 1px solid var(--mi-border, #E2E8F0);
       background: var(--mi-surface, #F8FBFF);
+    }
+
+    @media (pointer: coarse) {
+      .mi-close {
+        width: 44px;
+        height: 44px;
+      }
     }
 
     @keyframes mi-drawer-fade { from { opacity: 0; } to { opacity: 1; } }

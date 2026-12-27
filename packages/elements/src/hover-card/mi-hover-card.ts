@@ -25,7 +25,7 @@ export class MiHoverCardElement extends LitElement {
 
     .mi-popover {
       position: absolute;
-      z-index: var(--mi-z-popover, 70);
+      z-index: var(--mi-z-popover, 1300);
       min-width: 240px;
       max-width: 340px;
       padding: 14px 16px;

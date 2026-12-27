@@ -198,7 +198,7 @@ export class MiDatePickerElement extends LitElement {
       position: fixed;
       top: 0;
       left: 0;
-      z-index: var(--mi-z-popover, 70);
+      z-index: var(--mi-z-popover, 1300);
       max-width: calc(100vw - 16px);
       max-height: calc(100dvh - 24px);
       overflow: auto;

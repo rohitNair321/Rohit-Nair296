@@ -149,7 +149,7 @@ export class MiTableElement extends LitElement {
       position: absolute;
       right: 0;
       top: calc(100% + 6px);
-      z-index: var(--mi-z-dropdown, 50);
+      z-index: var(--mi-z-dropdown, 1100);
       min-width: 190px;
       padding: 8px;
       border-radius: var(--mi-radius-md, 10px);
@@ -478,7 +478,7 @@ export class MiTableElement extends LitElement {
       position: fixed;
       top: 0;
       left: 0;
-      z-index: var(--mi-z-popover, 70);
+      z-index: var(--mi-z-popover, 1300);
       min-width: 170px;
       padding: 6px;
       border-radius: var(--mi-radius-md, 10px);

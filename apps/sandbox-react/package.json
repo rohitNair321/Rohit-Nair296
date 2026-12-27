@@ -9,8 +9,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@mimas-ui/react": "0.2.0-beta.1",
-    "@mimas-ui/tokens": "0.2.0-beta.1",
+    "@mimas-ui/react": "0.2.0-beta.2",
+    "@mimas-ui/tokens": "0.2.0-beta.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

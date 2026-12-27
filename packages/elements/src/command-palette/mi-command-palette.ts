@@ -36,7 +36,7 @@ export class MiCommandPaletteElement extends LitElement {
     .mi-backdrop {
       position: fixed;
       inset: 0;
-      z-index: var(--mi-z-dialog, 100);
+      z-index: var(--mi-z-dialog, 1500);
       background: rgba(15, 23, 42, 0.56);
       backdrop-filter: blur(6px);
       display: flex;

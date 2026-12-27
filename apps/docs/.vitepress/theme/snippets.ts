@@ -80,7 +80,7 @@ export class ReleaseDialogComponent {
 }`,
     angularCss: `/* Override z-index or panel radius with zero !important */
 :root {
-  --mi-z-dialog: 100;
+  --mi-z-dialog: 1500;
 }
 mi-dialog::part(base) {
   border-radius: 16px;
@@ -110,7 +110,7 @@ export function ReleaseDialog() {
     </>
   );
 }`,
-    reactCss: `:root {\n  --mi-z-dialog: 100;\n}`,
+    reactCss: `:root {\n  --mi-z-dialog: 1500;\n}`,
     vueSfc: `<script setup lang="ts">
 import { ref } from 'vue';
 import { MiButton, MiDialog } from '@mimas-ui/vue';
@@ -147,6 +147,7 @@ export class DeleteDemoComponent {
   async confirmDelete(): Promise<void> {
     const confirmed = await miAlert({
       variant: 'warning',
+      confirmVariant: 'danger',
       title: 'Delete Saved Analysis?',
       message: 'This action cannot be undone.',
       confirmText: 'Delete',
@@ -165,13 +166,14 @@ export class DeleteDemoComponent {
     }
   }
 }`,
-    angularCss: `:root {\n  --mi-z-alert: 110;\n}\nmi-alert::part(base) {\n  border-radius: 18px;\n}`,
+    angularCss: `:root {\n  --mi-z-alert: 1600;\n}\nmi-alert::part(base) {\n  border-radius: 18px;\n}`,
     reactTsx: `import { MiButton, miAlert } from '@mimas-ui/react';
 
 export function DeleteDemo() {
   async function handleDelete() {
     const confirmed = await miAlert({
       variant: 'warning',
+      confirmVariant: 'danger',
       title: 'Delete Saved Analysis?',
       message: 'This action cannot be undone.',
       confirmText: 'Delete',
@@ -191,13 +193,14 @@ export function DeleteDemo() {
     </MiButton>
   );
 }`,
-    reactCss: `:root {\n  --mi-z-alert: 110;\n}`,
+    reactCss: `:root {\n  --mi-z-alert: 1600;\n}`,
     vueSfc: `<script setup lang="ts">
 import { MiButton, miAlert } from '@mimas-ui/vue';
 
 async function onDelete() {
   const ok = await miAlert({
     variant: 'warning',
+    confirmVariant: 'danger',
     title: 'Delete item?',
     message: 'This cannot be undone.',
     showCancel: true,
@@ -233,7 +236,7 @@ export class ToastDemoComponent {
     });
   }
 }`,
-    angularCss: `:root {\n  --mi-z-toast: 120;\n}`,
+    angularCss: `:root {\n  --mi-z-toast: 1700;\n}`,
     reactTsx: `import { MiButton, miToast } from '@mimas-ui/react';
 
 export function ToastDemo() {
@@ -246,7 +249,7 @@ export function ToastDemo() {
     </MiButton>
   );
 }`,
-    reactCss: `:root {\n  --mi-z-toast: 120;\n}`,
+    reactCss: `:root {\n  --mi-z-toast: 1700;\n}`,
     vueSfc: `<script setup lang="ts">
 import { MiButton, miToast } from '@mimas-ui/vue';
 </script>
@@ -365,7 +368,7 @@ export class ResumePickerComponent {
 }`,
     angularCss: `/* Control z-index, radius, or dropdown panel styling with zero !important */
 :root {
-  --mi-z-dropdown: 50;
+  --mi-z-dropdown: 1100;
 }
 
 mi-select::part(base) {
@@ -408,7 +411,7 @@ export function ResumePicker() {
     />
   );
 }`,
-    reactCss: `:root {\n  --mi-z-dropdown: 50;\n}`,
+    reactCss: `:root {\n  --mi-z-dropdown: 1100;\n}`,
     vueSfc: `<script setup lang="ts">
 import { ref } from 'vue';
 import { MiSelect, type MiSelectOption } from '@mimas-ui/vue';
@@ -1302,7 +1305,7 @@ import { MiButton, MiTooltip } from '@mimas-ui/angular';
   styleUrl: './tooltip-demo.component.css',
 })
 export class TooltipDemoComponent {}`,
-    angularCss: `:root {\n  --mi-z-tooltip: 60;\n}`,
+    angularCss: `:root {\n  --mi-z-tooltip: 1200;\n}`,
     reactTsx: `import { MiButton, MiTooltip } from '@mimas-ui/react';
 
 export function TooltipDemo() {
@@ -1312,7 +1315,7 @@ export function TooltipDemo() {
     </MiTooltip>
   );
 }`,
-    reactCss: `:root { --mi-z-tooltip: 60; }`,
+    reactCss: `:root { --mi-z-tooltip: 1200; }`,
     vueSfc: `<script setup lang="ts">
 import { MiButton, MiTooltip } from '@mimas-ui/vue';
 </script>
@@ -1364,7 +1367,7 @@ export class DrawerDemoComponent {
     this.open.set(true);
   }
 }`,
-    angularCss: `.drawer-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n:root {\n  --mi-z-drawer: 95;\n}`,
+    angularCss: `.drawer-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n:root {\n  --mi-z-drawer: 1400;\n}`,
     reactTsx: `import { useState } from 'react';
 import { MiButton, MiDrawer, type MiDrawerSide } from '@mimas-ui/react';
 
@@ -2239,7 +2242,7 @@ export function SmartFilterBar() {
     </div>
   );
 }`,
-    reactCss: `:root {\n  --mi-z-popover: 70;\n}`,
+    reactCss: `:root {\n  --mi-z-popover: 1300;\n}`,
     vueSfc: `<script setup lang="ts">
 import { ref } from 'vue';
 import { MiButton, MiDropdownMenu, MiPopover, MiSelect, miToast, type MiMenuItem } from '@mimas-ui/vue';

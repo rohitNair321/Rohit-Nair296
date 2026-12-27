@@ -36,7 +36,7 @@ export const MENU_SHARED_STYLES = css`
     background: var(--mi-background, #FFFFFF);
     color: var(--mi-text, #0F172A);
     box-shadow: var(--mi-shadow-lg, 0 14px 36px rgb(15 23 42 / 16%));
-    z-index: var(--mi-z-popover, 70);
+    z-index: var(--mi-z-popover, 1300);
     outline: none;
     box-sizing: border-box;
     animation: mi-menu-in 120ms cubic-bezier(0.2, 0.8, 0.2, 1);

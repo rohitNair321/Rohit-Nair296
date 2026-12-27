@@ -157,6 +157,7 @@ export type {
   MiUploadedFileItem,
   MiButtonGroupOrientation,
   MiAlertVariant,
+  MiAlertConfirmVariant,
   MiAlertOptions,
   MiToastVariant,
   MiToastPosition,
