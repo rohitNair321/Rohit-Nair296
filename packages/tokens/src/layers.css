@@ -1,0 +1,6 @@
+/*
+ * Mimas UI Cascade Layer Declaration
+ * Unlayered consumer CSS (Tailwind, Bootstrap, app SCSS) ALWAYS wins over
+ * layered library styles without needing !important or selector specificity hacks.
+ */
+@layer mi-reset, mi-tokens, mi-components;

@@ -1,3 +1,32 @@
+# Dependencies
+node_modules/
+.pnpm-store/
 
-Backend/TaskManagementAPI/obj/
-Backend/node_modules/
+# Build outputs
+dist/
+build/
+out-tsc/
+*.tsbuildinfo
+.turbo/
+.angular/
+**/.vitepress/cache/
+**/.vitepress/dist/
+coverage/
+playwright-report/
+test-results/
+*.tgz
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+server/.env
+server/logs/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log

@@ -1,0 +1,35 @@
+{
+  "name": "@mimas-ui/angular",
+  "version": "0.2.0-beta.1",
+  "description": "Standalone Angular 19+ wrappers with ControlValueAccessor for Mimas UI components",
+  "license": "MIT",
+  "publishConfig": { "access": "public" },
+  "repository": { "type": "git", "url": "git+https://github.com/rohitNair321/Rohit-Nair296.git", "directory": "packages/angular" },
+  "type": "module",
+  "sideEffects": false,
+  "module": "./dist/fesm2022/mimas-ui-angular.mjs",
+  "typings": "./dist/index.d.ts",
+  "dependencies": {
+    "@mimas-ui/charts": "0.2.0-beta.1",
+    "@mimas-ui/core": "0.2.0-beta.1",
+    "@mimas-ui/elements": "0.2.0-beta.1",
+    "tslib": "^2.8.1"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=18.0.0",
+    "@angular/core": ">=18.0.0",
+    "@angular/forms": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@angular/common": "^19.2.20",
+    "@angular/compiler": "^19.2.20",
+    "@angular/compiler-cli": "^19.2.20",
+    "@angular/core": "^19.2.20",
+    "@angular/forms": "^19.2.20",
+    "ng-packagr": "^19.2.2"
+  },
+  "scripts": {
+    "build": "ng-packagr -p ng-package.json",
+    "typecheck": "ngc --noEmit -p tsconfig.lib.json"
+  }
+}

@@ -1,0 +1,124 @@
+/*
+ * Mimas UI — Optional Built-In Theme Presets
+ * Works seamlessly with [data-mi-mode='dark'], [data-mi-theme='dark'], AND VitePress/Tailwind `.dark`.
+ */
+@layer mi-tokens {
+  /* Preset 1: Modern Blue (clean SaaS cobalt/indigo) */
+  [data-mi-preset='modern-blue'] {
+    --mi-primary: #2563EB;
+    --mi-primary-hover: #1D4ED8;
+    --mi-primary-active: #1E40AF;
+    --mi-primary-text: #2563EB;
+    --mi-primary-soft: #DBEAFE;
+    --mi-primary-glow: rgba(37, 99, 235, 0.24);
+    --mi-focus-ring: #60A5FA;
+    --mi-accent: #0EA5E9;
+  }
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark)[data-mi-preset='modern-blue'],
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark) [data-mi-preset='modern-blue'] {
+    --mi-background: #081021;
+    --mi-surface: #0F1A33;
+    --mi-surface-alt: #182747;
+    --mi-border: #1E325C;
+    --mi-border-strong: #2B4578;
+    --mi-primary: #3B82F6;
+    --mi-primary-hover: #2563EB;
+    --mi-primary-active: #1D4ED8;
+    --mi-primary-text: #93C5FD;
+    --mi-primary-soft: rgba(59, 130, 246, 0.22);
+    --mi-primary-glow: rgba(59, 130, 246, 0.36);
+    --mi-focus-ring: #60A5FA;
+    --mi-accent: #38BDF8;
+  }
+
+  /* Preset 2: Orbital Cyan (glacial ocean cyan) */
+  [data-mi-preset='orbital-cyan'] {
+    --mi-primary: #0E7490;
+    --mi-primary-hover: #155E75;
+    --mi-primary-active: #164E63;
+    --mi-primary-text: #0E7490;
+    --mi-primary-soft: #CFFAFE;
+    --mi-primary-glow: rgba(6, 182, 212, 0.24);
+    --mi-focus-ring: #22D3EE;
+    --mi-accent: #06B6D4;
+  }
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark)[data-mi-preset='orbital-cyan'],
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark) [data-mi-preset='orbital-cyan'] {
+    --mi-background: #041014;
+    --mi-surface: #0A1D24;
+    --mi-surface-alt: #112C36;
+    --mi-border: rgba(34, 211, 238, 0.24);
+    --mi-border-strong: rgba(34, 211, 238, 0.42);
+    --mi-primary: #0891B2;
+    --mi-primary-hover: #06B6D4;
+    --mi-primary-active: #0E7490;
+    --mi-primary-text: #67E8F9;
+    --mi-primary-soft: rgba(6, 182, 212, 0.22);
+    --mi-primary-glow: rgba(34, 211, 238, 0.36);
+    --mi-focus-ring: #22D3EE;
+    --mi-accent: #22D3EE;
+  }
+
+  /* Preset 3: Warm Earth (editorial slate & sage) */
+  [data-mi-preset='warm-earth'] {
+    --mi-background: #F8F5F2;
+    --mi-surface: #FFFFFF;
+    --mi-surface-alt: #F0EBE6;
+    --mi-primary: #4A6B7D;
+    --mi-primary-hover: #3B5766;
+    --mi-primary-active: #2E4552;
+    --mi-primary-text: #3B5766;
+    --mi-primary-soft: #E6EFF3;
+    --mi-primary-glow: rgba(74, 107, 125, 0.22);
+    --mi-focus-ring: #7DA0B2;
+    --mi-border: #DDD6CF;
+  }
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark)[data-mi-preset='warm-earth'],
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark) [data-mi-preset='warm-earth'] {
+    --mi-background: #141C22;
+    --mi-surface: #1D2830;
+    --mi-surface-alt: #273540;
+    --mi-border: #364754;
+    --mi-border-strong: #4A5F70;
+    --mi-primary: #52796F;
+    --mi-primary-hover: #6B9080;
+    --mi-primary-active: #3F6057;
+    --mi-primary-text: #A4C3B2;
+    --mi-primary-soft: rgba(107, 144, 128, 0.24);
+    --mi-primary-glow: rgba(107, 144, 128, 0.34);
+    --mi-focus-ring: #84A98C;
+    --mi-accent: #D4A373;
+  }
+
+  /* Preset 4: Plum Mint (velvet plum & mint accent) */
+  [data-mi-preset='plum-mint'] {
+    --mi-background: #FDFAFC;
+    --mi-surface: #FFFFFF;
+    --mi-surface-alt: #F6EFF6;
+    --mi-primary: #6B3FA0;
+    --mi-primary-hover: #583187;
+    --mi-primary-active: #47256E;
+    --mi-primary-text: #6B3FA0;
+    --mi-primary-soft: #F3E8FF;
+    --mi-primary-glow: rgba(107, 63, 160, 0.22);
+    --mi-focus-ring: #C084FC;
+    --mi-accent: #14B8A6;
+    --mi-border: #EBDCEB;
+  }
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark)[data-mi-preset='plum-mint'],
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark) [data-mi-preset='plum-mint'] {
+    --mi-background: #140F19;
+    --mi-surface: #1E1726;
+    --mi-surface-alt: #2A2136;
+    --mi-border: #3B2E4A;
+    --mi-border-strong: #524066;
+    --mi-primary: #9333EA;
+    --mi-primary-hover: #A855F7;
+    --mi-primary-active: #7E22CE;
+    --mi-primary-text: #D8B4FE;
+    --mi-primary-soft: rgba(168, 85, 247, 0.24);
+    --mi-primary-glow: rgba(168, 85, 247, 0.36);
+    --mi-focus-ring: #C084FC;
+    --mi-accent: #2DD4BF;
+  }
+}

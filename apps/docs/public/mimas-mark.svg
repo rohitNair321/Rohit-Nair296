@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Mimas UI">
+  <defs>
+    <linearGradient id="mi-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="48%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="mi-m" x1="16" y1="18" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+    <linearGradient id="mi-ring" x1="8" y1="46" x2="56" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="45%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#67E8F9"/>
+    </linearGradient>
+    <radialGradient id="mi-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(50 18) rotate(135) scale(24)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Cosmic orbital squircle badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#mi-bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#mi-glow)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="white" stroke-opacity="0.18" stroke-width="1.5"/>
+  <!-- Back orbital halo -->
+  <path d="M10 42.5C15.5 34 33.5 23 52 17.5" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
+  <!-- Precision geometric M monogram -->
+  <path d="M16.5 45V20.5C16.5 19.4 17.85 18.85 18.65 19.65L32 33.2L45.35 19.65C46.15 18.85 47.5 19.4 47.5 20.5V45" stroke="url(#mi-m)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front orbital sweep + Mimas moon -->
+  <path d="M9.5 41.5C19 45.5 41.5 36.5 53.5 21.5" stroke="url(#mi-ring)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="51.5" cy="18.5" r="4.2" fill="#38BDF8"/>
+  <circle cx="50.5" cy="17.5" r="1.4" fill="#E0F2FE"/>
+</svg>
