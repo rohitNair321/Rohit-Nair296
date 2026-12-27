@@ -1,0 +1,73 @@
+{
+  "name": "@mimas-ui/charts",
+  "version": "0.2.0-beta.1",
+  "description": "Signature Apache ECharts web components (Bar Blocks, Glow Area, Radial Score, Skill Radar) for Mimas UI",
+  "license": "MIT",
+  "publishConfig": { "access": "public" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rohitNair321/Rohit-Nair296.git",
+    "directory": "packages/charts"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./bar-blocks": {
+      "types": "./dist/bar-blocks/mi-bar-blocks-chart.d.ts",
+      "import": "./dist/bar-blocks/mi-bar-blocks-chart.js"
+    },
+    "./glow-area": {
+      "types": "./dist/glow-area/mi-glow-area-chart.d.ts",
+      "import": "./dist/glow-area/mi-glow-area-chart.js"
+    },
+    "./radial-score": {
+      "types": "./dist/radial-score/mi-radial-score-chart.d.ts",
+      "import": "./dist/radial-score/mi-radial-score-chart.js"
+    },
+    "./radar": {
+      "types": "./dist/radar/mi-radar-chart.d.ts",
+      "import": "./dist/radar/mi-radar-chart.js"
+    },
+    "./pie": {
+      "types": "./dist/pie/mi-pie-chart.d.ts",
+      "import": "./dist/pie/mi-pie-chart.js"
+    },
+    "./candlestick": {
+      "types": "./dist/candlestick/mi-candlestick-chart.d.ts",
+      "import": "./dist/candlestick/mi-candlestick-chart.js"
+    },
+    "./line": {
+      "types": "./dist/line/mi-line-chart.d.ts",
+      "import": "./dist/line/mi-line-chart.js"
+    },
+    "./bar": {
+      "types": "./dist/bar/mi-bar-chart.d.ts",
+      "import": "./dist/bar/mi-bar-chart.js"
+    },
+    "./activity-rings": {
+      "types": "./dist/activity-rings/mi-activity-rings-chart.d.ts",
+      "import": "./dist/activity-rings/mi-activity-rings-chart.js"
+    },
+    "./sparkline": {
+      "types": "./dist/sparkline/mi-sparkline-chart.d.ts",
+      "import": "./dist/sparkline/mi-sparkline-chart.js"
+    }
+  },
+  "files": ["dist"],
+  "dependencies": {
+    "@mimas-ui/core": "0.2.0-beta.1",
+    "echarts": "^5.6.0",
+    "lit": "^3.2.1"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  }
+}

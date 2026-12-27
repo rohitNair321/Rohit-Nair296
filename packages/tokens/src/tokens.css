@@ -1,0 +1,140 @@
+/*
+ * Mimas UI v1.0 — Core Semantic Design Tokens (WCAG 2.2 AA Audited)
+ * Prefix: --mi-*
+ */
+@layer mi-tokens {
+  :root,
+  [data-mi-mode='light'] {
+    /* Brand — Mimas Cosmic Purple */
+    --mi-primary: #7C3AED;        /* 5.70:1 with white (PASS AA) */
+    --mi-primary-hover: #6D28D9;  /* 7.10:1 with white (PASS AAA) */
+    --mi-primary-active: #5B21B6; /* 8.98:1 with white (PASS AAA) */
+    --mi-primary-fg: #FFFFFF;
+    --mi-primary-text: #6D28D9;   /* High-contrast text/link purple */
+    --mi-primary-soft: #EDE9FE;
+    --mi-primary-glow: rgba(124, 58, 237, 0.22);
+    --mi-focus-ring: #A78BFA;
+
+    /* Accent — Orbital Cyan (dark-safe #38BDF8; light-text-safe #0369A1) */
+    --mi-accent: #38BDF8;
+    --mi-accent-text: #0369A1;    /* 5.93:1 on white (PASS AA) */
+
+    /* Semantic Status (WCAG-safe solid + soft pill pairs) */
+    --mi-success: #16A34A;
+    --mi-success-bg: #DCFCE7;
+    --mi-success-text: #15803D;
+
+    --mi-warning: #D97706;
+    --mi-warning-bg: #FEF3C7;
+    --mi-warning-text: #B45309;
+
+    --mi-danger: #DC2626;         /* 4.83:1 with white (PASS AA) */
+    --mi-danger-hover: #B91C1C;
+    --mi-danger-bg: #FEE2E2;
+    --mi-danger-text: #B91C1C;
+
+    --mi-info: #0284C7;
+    --mi-info-bg: #E0F2FE;
+    --mi-info-text: #075985;
+
+    /* Surfaces & Neutrals (Light — Glacial Surface) */
+    --mi-background: #FFFFFF;
+    --mi-surface: #F8FBFF;
+    --mi-surface-alt: #F1F5F9;
+    --mi-glass-bg: rgba(255, 255, 255, 0.72);
+    --mi-glass-border: rgba(226, 232, 240, 0.9);
+    --mi-glass-blur: 12px;
+    --mi-text: #0F172A;
+    --mi-text-secondary: #334155;
+    --mi-text-muted: #475569;     /* 7.58:1 on white, 6.80:1 on surface-alt (PASS AA/AAA) */
+    --mi-border: #E2E8F0;
+    --mi-border-strong: #CBD5E1;
+
+    /* Typography (inherits host font if customized, falls back cleanly) */
+    --mi-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --mi-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Spacing Scale (4px grid) */
+    --mi-space-1: 4px;
+    --mi-space-2: 8px;
+    --mi-space-3: 12px;
+    --mi-space-4: 16px;
+    --mi-space-5: 20px;
+    --mi-space-6: 24px;
+    --mi-space-8: 32px;
+
+    /* Shape */
+    --mi-radius-sm: 6px;
+    --mi-radius-md: 8px;
+    --mi-radius-lg: 12px;
+    --mi-radius-xl: 16px;
+    --mi-radius-full: 9999px;
+
+    /* Elevation */
+    --mi-shadow-sm: 0 1px 2px rgb(15 23 42 / 6%);
+    --mi-shadow-md: 0 4px 12px rgb(15 23 42 / 8%);
+    --mi-shadow-lg: 0 12px 32px rgb(15 23 42 / 12%);
+
+    /* Motion */
+    --mi-transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --mi-transition: 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    /* Z-Index Scale (override in :root to match host app stacking) */
+    --mi-z-dropdown: 50;
+    --mi-z-tooltip: 60;
+    --mi-z-popover: 70;
+    --mi-z-drawer: 95;
+    --mi-z-dialog: 100;
+    --mi-z-alert: 110;
+    --mi-z-toast: 120;
+  }
+
+  [data-mi-mode='dark'],
+  [data-mi-theme='dark'],
+  .dark {
+    --mi-primary: #7C3AED;        /* 5.70:1 with white on solid buttons */
+    --mi-primary-hover: #8B5CF6;
+    --mi-primary-active: #6D28D9;
+    --mi-primary-fg: #FFFFFF;
+    --mi-primary-text: #A78BFA;   /* 6.56:1 on #0F172A (PASS AA) */
+    --mi-primary-soft: rgba(124, 58, 237, 0.22);
+    --mi-primary-glow: rgba(139, 92, 246, 0.35);
+    --mi-focus-ring: #A78BFA;
+
+    --mi-accent: #38BDF8;         /* 8.33:1 on #0F172A (PASS AAA) */
+    --mi-accent-text: #38BDF8;
+
+    --mi-success: #22C55E;
+    --mi-success-bg: rgba(34, 197, 94, 0.15);
+    --mi-success-text: #4ADE80;
+
+    --mi-warning: #F59E0B;
+    --mi-warning-bg: rgba(245, 158, 11, 0.16);
+    --mi-warning-text: #FBBF24;
+
+    --mi-danger: #DC2626;
+    --mi-danger-hover: #EF4444;
+    --mi-danger-bg: rgba(239, 68, 68, 0.16);
+    --mi-danger-text: #F87171;
+
+    --mi-info: #38BDF8;
+    --mi-info-bg: rgba(56, 189, 248, 0.16);
+    --mi-info-text: #38BDF8;
+
+    --mi-background: #070B14;
+    --mi-surface: #0F172A;
+    --mi-surface-alt: #1E293B;
+    --mi-glass-bg: rgba(15, 23, 42, 0.72);
+    --mi-glass-border: rgba(148, 163, 184, 0.18);
+    --mi-glass-blur: 14px;
+    --mi-text: #F8FAFC;
+    --mi-text-secondary: #CBD5E1;
+    --mi-text-muted: #94A3B8;     /* 6.96:1 on #0F172A (PASS AA) */
+    --mi-border: #1E293B;
+    --mi-border-strong: #334155;
+
+    --mi-shadow-sm: 0 1px 2px rgb(0 0 0 / 35%);
+    --mi-shadow-md: 0 6px 18px rgb(0 0 0 / 42%);
+    --mi-shadow-lg: 0 16px 40px rgb(0 0 0 / 55%);
+  }
+}

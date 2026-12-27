@@ -1,126 +1,59 @@
-## ⚙️ Basic instruction for deployment in GitHub pages
+# Mimas UI
 
-# 🚀 Angular GitHub Pages Deployment (Auto via GitHub Actions)
-
-This project auto-deploys an Angular app hosted in a nested folder using GitHub Actions whenever code is pushed to specific branches.
-
-## 📦 Project Folder Structure
-
-```
-/Rohit-Nair296
-├── Backend/
-├── Frontend/
-├── my-portfolio-angular/
-│   └── portfolio-site/
-│       ├── angular.json
-│       ├── package.json
-│       └── dist/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-```
-
-## ✅ GitHub Actions Setup
-
-Deployment is configured via `.github/workflows/deploy.yml`.
-
-### ✅ Triggers:
-The deployment workflow is triggered when pushing to either of the following branches:
-- `main`
-- `my_portfolio_web_app`
-
-You can also manually trigger the workflow from the **Actions** tab using the “Run workflow” button.
+> **Build interfaces in orbit.**  
+> A lightweight, zero-override, cross-framework UI component library for **Angular**, **React**, **Vue**, and **Vanilla HTML** — powered by CSS Cascade Layers (`@layer`), semantic design tokens, and browser-native Web Components (`Lit`).
 
 ---
 
-## ⚙️ GitHub Actions Workflow Summary
+## Why Mimas UI?
 
-### 📄 `.github/workflows/deploy.yml`
+- **One Core, Native Everywhere:** Write interaction logic, accessibility (WCAG 2.2 AA), animations, and sound synthesis once — consume natively in Angular, React, Vue, or plain HTML.
+- **Zero `!important` CSS Wars:** All library styles live inside `@layer mi-reset, mi-tokens, mi-components`. Use Mimas's cosmic light/dark design system out of the box, OR override any style/token from your own Tailwind, Bootstrap, or SCSS project effortlessly.
+- **Modular & Lightweight:** Import only what you need (`@mimas-ui/tokens`, `@mimas-ui/core`, `@mimas-ui/elements`, `@mimas-ui/angular`, `@mimas-ui/react`).
 
-```yaml
-name: Deploy Angular Web App to GitHub Pages
+---
 
-on:
-  push:
-    branches:
-      - main
-      - my_portfolio_web_app
-  workflow_dispatch:
+## Monorepo Architecture
 
-defaults:
-  run:
-    working-directory: my-portfolio-angular/portfolio-site
+```text
+packages/
+├── tokens/      @mimas-ui/tokens   — CSS @layer design tokens & 5 WCAG-audited light/dark themes
+├── core/        @mimas-ui/core     — Pure TS ThemeController, Web Audio sound synth, a11y helpers
+├── elements/    @mimas-ui/elements — Lit Light-DOM Web Components (<mi-button>, ...)
+├── angular/     @mimas-ui/angular  — Standalone Angular 19+ wrappers & form bindings
+└── react/       @mimas-ui/react    — Typed React 18/19 JSX wrappers & hooks
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
+apps/
+├── docs/            Interactive VitePress showcase & live playground
+├── sandbox-angular/ Angular 19 verification app
+└── sandbox-react/   React 19 verification app
 
-    steps:
-      - name: Checkout source code
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '18'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build Angular app
-        run: npx ng build --configuration production --base-href "/Rohit-Nair296/"
-
-      - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4
-        with:
-          branch: gh-pages
-          folder: my-portfolio-angular/portfolio-site/dist
+server/              Optional Express 5 companion API (Docs demo mode, feedback, future Pro/AI API)
 ```
 
 ---
 
-## 📍 Important Notes
+## Quick Start (Local Development)
 
-- **Base Href** in the build step must match your GitHub repo name:
-  ```bash
-  --base-href "/Rohit-Nair296/"
-  ```
+```bash
+# Install all workspace dependencies
+npm install
 
-- The `dist` folder path is based on your `angular.json` output:
-  ```json
-  "outputPath": "dist"
-  ```
+# Build all library packages in dependency order
+npm run build
 
-- Angular CLI is used via `npx` to avoid global version mismatch.
+# Start interactive documentation showcase
+npm run docs:dev
 
-- You can extend this workflow to deploy differently for each branch using `if: github.ref == 'refs/heads/branch-name'`.
+# Run React sandbox
+npm run dev:react
 
----
-
-## 🌐 Deployment URL
-
-Once deployed, your site will be available at:
-
-📦 `https://<your-github-username>.github.io/<your-repo-name>/`  
-➡ For this repo:  
-`https://rohitNair321.github.io/Rohit-Nair296/`
+# Run Angular sandbox
+npm run dev:angular
+```
 
 ---
 
-## 🧪 Test the Workflow
+## License
 
-1. Push code to `main` or `my_portfolio_web_app`
-2. Go to the **Actions** tab on GitHub
-3. Watch the workflow run and deploy
-4. Visit your GitHub Pages URL 🎉
-
----
-
-## 🙋‍♂️ Want More?
-
-You can enhance the workflow with:
-- Environment-specific `baseHref`
-- Deployment preview for pull requests
-- Caching `node_modules` for faster builds
-- Slack/email notification on deploy
-
+Core packages are MIT licensed.

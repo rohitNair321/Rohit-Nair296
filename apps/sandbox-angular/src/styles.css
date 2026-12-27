@@ -1,0 +1,36 @@
+@import '@mimas-ui/tokens/default.css';
+
+body {
+  margin: 0;
+  font-family: var(--mi-font-family);
+  background: var(--mi-background);
+  color: var(--mi-text);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.sandbox-shell {
+  max-width: 820px;
+  margin: 48px auto;
+  padding: 0 24px;
+}
+
+.sandbox-panel {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: var(--mi-radius-lg);
+  border: 1px solid var(--mi-border);
+  background: var(--mi-surface);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Unlayered consumer CSS override — ZERO !important or ::ng-deep needed */
+.custom-emerald::part(base) {
+  background: #059669;
+  border-radius: 999px;
+}
+.custom-emerald::part(base):hover {
+  background: #047857;
+}

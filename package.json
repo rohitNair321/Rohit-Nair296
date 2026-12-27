@@ -1,0 +1,33 @@
+{
+  "name": "mimas-ui-monorepo",
+  "version": "0.0.1",
+  "private": true,
+  "packageManager": "npm@11.12.1",
+  "description": "Mimas UI — Build interfaces in orbit. Cross-framework UI component library for Angular, React, Vue & Vanilla.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "turbo run build --filter=./packages/*",
+    "build:all": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean",
+    "docs:dev": "npm --workspace @mimas-ui/docs run dev",
+    "docs:build": "npm --workspace @mimas-ui/docs run build",
+    "docs:preview": "npm --workspace @mimas-ui/docs run preview",
+    "dev:react": "npm --workspace @mimas-ui/sandbox-react run dev",
+    "dev:angular": "npm --workspace @mimas-ui/sandbox-angular run dev",
+    "dev:vue": "npm --workspace @mimas-ui/sandbox-vue run dev",
+    "publish:beta:dry": "node scripts/publish-packages.mjs --tag beta --dry-run",
+    "publish:beta": "node scripts/publish-packages.mjs --tag beta"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
