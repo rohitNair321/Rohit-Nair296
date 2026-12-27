@@ -1,0 +1,39 @@
+# Mimas UI — Render Blueprint
+# Deploys both the VitePress Docs Showcase (Static Site, $0) and the compiled TypeScript API Server.
+
+services:
+  - type: web
+    name: mimas-ui-docs
+    runtime: static
+    buildCommand: npm ci && npm run build && npm run docs:build
+    staticPublishPath: apps/docs/.vitepress/dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DOCS_BASE
+        value: "/"
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
+  - type: web
+    name: mimas-ui-server
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node dist/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DEMO_MODE
+        value: "true"
+      - key: CORS_ORIGINS
+        value: https://mimas-ui-docs.onrender.com

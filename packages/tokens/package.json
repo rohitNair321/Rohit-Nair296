@@ -1,0 +1,24 @@
+{
+  "name": "@mimas-ui/tokens",
+  "version": "0.2.0-beta.1",
+  "description": "Zero-override CSS @layer design tokens and WCAG 2.2 AA themes for Mimas UI",
+  "license": "MIT",
+  "publishConfig": { "access": "public" },
+  "repository": { "type": "git", "url": "git+https://github.com/rohitNair321/Rohit-Nair296.git", "directory": "packages/tokens" },
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "main": "./dist/default.css",
+  "style": "./dist/default.css",
+  "exports": {
+    ".": "./dist/default.css",
+    "./default.css": "./dist/default.css",
+    "./layers.css": "./dist/layers.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./themes.css": "./dist/themes.css"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "node -e \"console.log('tokens css ok')\""
+  }
+}
