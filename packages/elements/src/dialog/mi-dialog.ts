@@ -2,6 +2,7 @@ import { LitElement, html, css } from 'lit';
 import { property } from 'lit/decorators.js';
 import { createFocusTrap } from '@mimas-ui/core';
 import { pushOverlay } from '../internal/overlay-stack.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 
 export type MiDialogSize = 'sm' | 'md' | 'lg' | 'xl';
 export type MiDialogPlacement =
@@ -32,7 +33,9 @@ export class MiDialogElement extends LitElement {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
+        max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+      box-sizing: border-box;
       background: rgba(7, 11, 20, 0.58);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
@@ -41,7 +44,7 @@ export class MiDialogElement extends LitElement {
 
     .mi-panel {
       width: 100%;
-      max-height: calc(100vh - 40px);
+      max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
       border-radius: var(--mi-radius-xl, 16px);
@@ -50,6 +53,7 @@ export class MiDialogElement extends LitElement {
       color: var(--mi-text, #0F172A);
       box-shadow: var(--mi-shadow-lg, 0 20px 50px rgba(0, 0, 0, 0.28));
       overflow: hidden;
+      box-sizing: border-box;
       animation: mi-spring-in 210ms cubic-bezier(0.2, 0.9, 0.3, 1.08);
     }
 
@@ -122,6 +126,8 @@ export class MiDialogElement extends LitElement {
     .mi-body {
       padding: 18px 20px;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       font-size: 0.875rem;
       line-height: 1.6;
       color: var(--mi-text-secondary, #334155);
@@ -129,12 +135,20 @@ export class MiDialogElement extends LitElement {
 
     .mi-footer {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: flex-end;
       gap: 10px;
       padding: 14px 20px;
       border-top: 1px solid var(--mi-border, #E2E8F0);
       background: var(--mi-surface, #F8FBFF);
+    }
+
+    @media (pointer: coarse) {
+      .mi-close {
+        width: 44px;
+        height: 44px;
+      }
     }
 
     @keyframes mi-fade-in {
@@ -160,9 +174,9 @@ export class MiDialogElement extends LitElement {
   @property({ type: String }) description = '';
   @property({ type: String, reflect: true }) size: MiDialogSize = 'md';
   @property({ type: String, reflect: true }) placement: MiDialogPlacement = 'center';
-  @property({ type: Boolean }) closable = true;
-  @property({ type: Boolean, attribute: 'close-on-backdrop' }) closeOnBackdrop = true;
-  @property({ type: Boolean, attribute: 'close-on-escape' }) closeOnEscape = true;
+  @property({ converter: defaultTrueBooleanConverter }) closable = true;
+  @property({ attribute: 'close-on-backdrop', converter: defaultTrueBooleanConverter }) closeOnBackdrop = true;
+  @property({ attribute: 'close-on-escape', converter: defaultTrueBooleanConverter }) closeOnEscape = true;
 
   private releaseFocusTrap?: () => void;
   private releaseOverlay?: () => void;

@@ -19,16 +19,21 @@ import {
   MiCommandPalette,
   MiContextMenu,
   MiConversation,
+  MiCopyButton,
   MiDatePicker,
   MiDialog,
+  MiDiffViewer,
   MiDrawer,
   MiDropdownMenu,
+  MiEmptyState,
   MiFileUpload,
   MiGlowAreaChart,
   MiHoverCard,
   MiIcon,
+  MiIndicator,
   MiInput,
   MiKanban,
+  MiKbd,
   MiLineChart,
   MiNavMenu,
   MiOtpInput,
@@ -43,11 +48,14 @@ import {
   MiRadialScoreChart,
   MiRadioGroup,
   MiSelect,
+  MiSidebar,
   MiSignaturePad,
   MiSkeleton,
   MiSlider,
   MiSparklineChart,
   MiSpinner,
+  MiSplitPane,
+  MiStatCard,
   MiStepper,
   MiSwitch,
   MiTable,
@@ -55,6 +63,8 @@ import {
   MiTagInput,
   MiTaskList,
   MiTextarea,
+  MiTimeline,
+  MiTimer,
   MiTooltip,
   getMimasTheme,
   miAlert,
@@ -191,7 +201,7 @@ export function App() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <div>
           <h1 style={{ margin: '0 0 6px' }}>Mimas UI — React 19 Sandbox (v0.2.0)</h1>
-          <MiBadge variant="success" pulse>58 Components · Phase M5 Interactive Specialists</MiBadge>
+          <MiBadge variant="success" pulse>68 Components · Phase M7 Session &amp; App Shell</MiBadge>
         </div>
         <MiTooltip content="Switch Glacial Light / Abyssal Dark" placement="left">
           <MiButton variant="secondary" sound onClick={toggleTheme}>
@@ -317,7 +327,37 @@ export function App() {
             <MiAiEditor label="AI Draft" value="<p>Select text to launch Ask AI.</p>" />
             <MiQrCode value="https://mimasui.dev/react" variant="rounded" size={160} downloadable />
             <MiSignaturePad label="React Signature" height={140} />
-            <MiKanban columns={[{ id: 'todo', title: 'To Do' }, { id: 'done', title: 'Done' }]} cards={[{ id: 'r1', columnId: 'todo', title: 'Ship Phase M5' }]} />
+            <MiKanban columns={[{ id: 'todo', title: 'To Do' }, { id: 'done', title: 'Done' }]} cards={[{ id: 'r1', columnId: 'todo', title: 'Ship Phase M6' }]} />
+            <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+              <MiCopyButton value="npm i @mimas-ui/react" label="Copy CLI" />
+              <MiKbd keys={['⌘', 'K']} />
+            </div>
+            <MiStatCard label="ATS Readiness" value="92%" delta="+14%" trend="up" comparison="vs baseline" />
+            <MiSplitPane height="260px">
+              <div slot="start" style={{ padding: 12 }}>
+                <MiTimeline items={[{ id: '1', title: 'Week 1', status: 'completed' }, { id: '2', title: 'Week 2', status: 'active' }]} compact />
+              </div>
+              <div slot="end" style={{ padding: 12 }}>
+                <MiDiffViewer filename="resume.md" original="Old bullet" modified="Quantified bullet" maxHeight="180px" />
+              </div>
+            </MiSplitPane>
+            <MiEmptyState icon="sparkles" size="sm" title="No saved plans" description="Create your first plan." />
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+              <MiTimer variant="pill" tone="success" duration={3589} showReset />
+              <MiIndicator count={4} variant="danger" pulse>
+                <MiButton variant="ghost" size="sm" iconOnly pill aria-label="Notifications">
+                  <MiIcon name="bell" size={18} />
+                </MiButton>
+              </MiIndicator>
+            </div>
+            <MiSidebar
+              brandName="PrepAI"
+              height="220px"
+              sections={[{ title: 'Nav', items: [{ id: 'home', label: 'Analysis', icon: 'home' }, { id: 'mock', label: 'Mock', icon: 'flame', badge: 'Live', badgeVariant: 'success' }] }]}
+              activeId="mock"
+            />
+            <MiPagination shape="circle" scrollable showArrows={false} showEdges={false} infoFormat="page" infoPosition="end" siblings={7} page={pagerPage} total={14} pageSize={1} onPageChange={(d) => setPagerPage(d.page)} />
+            <MiProgress value={60} tone="success" size="xs" flush />
           </div>
 
           <div slot="panel-forms">

@@ -32,13 +32,22 @@ import {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '',
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => MiCalendar),
+      multi: true,
+    },
+  ],
 })
-export class MiCalendar implements OnInit, OnChanges, OnDestroy {
+export class MiCalendar implements ControlValueAccessor, OnInit, OnChanges, OnDestroy {
   constructor() {
     defineMiCalendar();
   }
 
   private readonly host = inject(ElementRef<MiCalendarElement>).nativeElement;
+  private onChangeFn: (val: string) => void = () => {};
+  private onTouchedFn: () => void = () => {};
   private changeHandler?: (e: Event) => void;
   private rangeHandler?: (e: Event) => void;
 
@@ -55,20 +64,29 @@ export class MiCalendar implements OnInit, OnChanges, OnDestroy {
   @Input({ transform: booleanAttribute }) borderless = false;
 
   @Output() readonly miChange = new EventEmitter<CustomEvent<MiCalendarChangeDetail>>();
+  @Output() readonly valueChange = new EventEmitter<string>();
   @Output() readonly miRangeChange = new EventEmitter<CustomEvent<MiCalendarRangeChangeDetail>>();
+  @Output() readonly rangeStartChange = new EventEmitter<string>();
+  @Output() readonly rangeEndChange = new EventEmitter<string>();
 
   ngOnInit(): void {
     this.sync();
     this.changeHandler = (e: Event) => {
       const ce = e as CustomEvent<MiCalendarChangeDetail>;
       this.value = ce.detail.value;
+      this.onChangeFn(this.value);
+      this.onTouchedFn();
       this.miChange.emit(ce);
+      this.valueChange.emit(this.value);
     };
     this.rangeHandler = (e: Event) => {
       const ce = e as CustomEvent<MiCalendarRangeChangeDetail>;
       this.rangeStart = ce.detail.start;
       this.rangeEnd = ce.detail.end;
+      this.onTouchedFn();
       this.miRangeChange.emit(ce);
+      this.rangeStartChange.emit(this.rangeStart);
+      this.rangeEndChange.emit(this.rangeEnd);
     };
     this.host.addEventListener('mi-change', this.changeHandler);
     this.host.addEventListener('mi-range-change', this.rangeHandler);
@@ -83,11 +101,24 @@ export class MiCalendar implements OnInit, OnChanges, OnDestroy {
     if (this.rangeHandler) this.host.removeEventListener('mi-range-change', this.rangeHandler);
   }
 
+  writeValue(val: string | null): void {
+    this.value = val ?? '';
+    this.host.value = this.value;
+  }
+
+  registerOnChange(fn: (val: string) => void): void {
+    this.onChangeFn = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouchedFn = fn;
+  }
+
   private sync(): void {
     this.host.mode = this.mode;
-    this.host.value = this.value;
-    this.host.rangeStart = this.rangeStart;
-    this.host.rangeEnd = this.rangeEnd;
+    this.host.value = this.value ?? '';
+    this.host.rangeStart = this.rangeStart ?? '';
+    this.host.rangeEnd = this.rangeEnd ?? '';
     this.host.months = this.months === 2 ? 2 : 1;
     this.host.min = this.min;
     this.host.max = this.max;
@@ -148,6 +179,9 @@ export class MiDatePicker implements ControlValueAccessor, OnInit, OnChanges, On
   @Input() locale = 'en-US';
 
   @Output() readonly miChange = new EventEmitter<CustomEvent<MiDatePickerChangeDetail>>();
+  @Output() readonly valueChange = new EventEmitter<string>();
+  @Output() readonly rangeStartChange = new EventEmitter<string>();
+  @Output() readonly rangeEndChange = new EventEmitter<string>();
   @Output() readonly miOpenChange = new EventEmitter<CustomEvent<{ open: boolean }>>();
   @Output() readonly miClear = new EventEmitter<Event>();
 
@@ -161,6 +195,11 @@ export class MiDatePicker implements ControlValueAccessor, OnInit, OnChanges, On
       this.onChangeFn(this.value);
       this.onTouchedFn();
       this.miChange.emit(ce);
+      this.valueChange.emit(this.value);
+      if (this.mode === 'range') {
+        this.rangeStartChange.emit(this.rangeStart);
+        this.rangeEndChange.emit(this.rangeEnd);
+      }
     };
     this.openChangeHandler = (e: Event) => {
       const ce = e as CustomEvent<{ open: boolean }>;

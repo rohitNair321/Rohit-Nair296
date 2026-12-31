@@ -104,7 +104,12 @@ export function autoUpdateFloating(
     if (!anchorEl.isConnected || !floatingEl.isConnected) return;
     const anchorRect = anchorEl.getBoundingClientRect();
     if (options.matchWidth) {
-      floatingEl.style.minWidth = `${Math.round(anchorRect.width)}px`;
+      const pad = options.viewportPadding ?? 8;
+      const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+      const maxAvailable = Math.max(0, vw - pad * 2);
+      const clamped = Math.min(Math.round(anchorRect.width), maxAvailable);
+      floatingEl.style.minWidth = `${clamped}px`;
+      floatingEl.style.maxWidth = `${maxAvailable}px`;
     }
     const fRect = floatingEl.getBoundingClientRect();
     const coords = computeFloatingCoords(anchorRect, { width: fRect.width || 220, height: fRect.height || 120 }, options);

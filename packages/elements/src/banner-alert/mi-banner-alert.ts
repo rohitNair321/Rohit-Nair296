@@ -78,6 +78,7 @@ export class MiBannerAlertElement extends LitElement {
 
     .mi-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
@@ -98,6 +99,13 @@ export class MiBannerAlertElement extends LitElement {
     }
 
     .mi-dismiss:hover { opacity: 1; background: rgba(15, 23, 42, 0.08); }
+
+    @media (pointer: coarse) {
+      .mi-dismiss {
+        width: 44px;
+        height: 44px;
+      }
+    }
   `;
 
   @property({ type: String, reflect: true }) variant: MiBannerAlertVariant = 'info';

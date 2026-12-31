@@ -46,6 +46,16 @@ import { defineMiAiEditor } from './ai-editor/mi-ai-editor.js';
 import { defineMiQrCode } from './qr-code/mi-qr-code.js';
 import { defineMiSignaturePad } from './signature-pad/mi-signature-pad.js';
 import { defineMiKanban } from './kanban/mi-kanban.js';
+import { defineMiKbd } from './kbd/mi-kbd.js';
+import { defineMiCopyButton } from './copy-button/mi-copy-button.js';
+import { defineMiEmptyState } from './empty-state/mi-empty-state.js';
+import { defineMiStatCard } from './stat-card/mi-stat-card.js';
+import { defineMiTimeline } from './timeline/mi-timeline.js';
+import { defineMiSplitPane } from './split-pane/mi-split-pane.js';
+import { defineMiDiffViewer } from './diff-viewer/mi-diff-viewer.js';
+import { defineMiTimer } from './timer/mi-timer.js';
+import { defineMiIndicator } from './indicator/mi-indicator.js';
+import { defineMiSidebar } from './sidebar/mi-sidebar.js';
 
 export { MiButtonElement, defineMiButton, type MiButtonVariant, type MiButtonSize, type MiButtonType } from './button/mi-button.js';
 export { MiInputElement, defineMiInput, type MiInputType, type MiInputSize } from './input/mi-input.js';
@@ -92,7 +102,16 @@ export {
 export { MiDrawerElement, defineMiDrawer, type MiDrawerSide, type MiDrawerSize } from './drawer/mi-drawer.js';
 export { MiHoverCardElement, defineMiHoverCard, type MiHoverCardPlacement } from './hover-card/mi-hover-card.js';
 export { MiBannerAlertElement, defineMiBannerAlert, type MiBannerAlertVariant, type MiBannerAlertAppearance } from './banner-alert/mi-banner-alert.js';
-export { MiPaginationElement, defineMiPagination, type MiPaginationSize, type MiPaginationChangeDetail } from './pagination/mi-pagination.js';
+export {
+  MiPaginationElement,
+  defineMiPagination,
+  type MiPaginationSize,
+  type MiPaginationShape,
+  type MiPaginationInfoFormat,
+  type MiPaginationInfoPosition,
+  type MiPaginationItemStatus,
+  type MiPaginationChangeDetail,
+} from './pagination/mi-pagination.js';
 export { MiIconElement, defineMiIcon, MI_ICON_NAMES, type MiIconName } from './icon/mi-icon.js';
 export { MiAvatarElement, defineMiAvatar, type MiAvatarSize, type MiAvatarShape, type MiAvatarStatus } from './avatar/mi-avatar.js';
 export { MiOtpInputElement, defineMiOtpInput } from './otp-input/mi-otp-input.js';
@@ -188,6 +207,79 @@ export {
   type MiKanbanCardClickDetail,
   type MiKanbanAddClickDetail,
 } from './kanban/mi-kanban.js';
+export {
+  MiKbdElement,
+  defineMiKbd,
+  type MiKbdSize,
+  type MiKbdVariant,
+} from './kbd/mi-kbd.js';
+export {
+  MiCopyButtonElement,
+  defineMiCopyButton,
+  type MiCopyButtonVariant,
+  type MiCopyButtonSize,
+  type MiCopyDetail,
+} from './copy-button/mi-copy-button.js';
+export {
+  MiEmptyStateElement,
+  defineMiEmptyState,
+  type MiEmptyStateIcon,
+  type MiEmptyStateSize,
+  type MiEmptyStateVariant,
+} from './empty-state/mi-empty-state.js';
+export {
+  MiStatCardElement,
+  defineMiStatCard,
+  type MiStatTrend,
+  type MiStatCardVariant,
+} from './stat-card/mi-stat-card.js';
+export {
+  MiTimelineElement,
+  defineMiTimeline,
+  type MiTimelineStatus,
+  type MiTimelineAlign,
+  type MiTimelineItem,
+  type MiTimelineItemClickDetail,
+} from './timeline/mi-timeline.js';
+export {
+  MiSplitPaneElement,
+  defineMiSplitPane,
+  type MiSplitOrientation,
+  type MiSplitResizeDetail,
+} from './split-pane/mi-split-pane.js';
+export {
+  MiDiffViewerElement,
+  defineMiDiffViewer,
+  type MiDiffMode,
+} from './diff-viewer/mi-diff-viewer.js';
+export {
+  MiTimerElement,
+  defineMiTimer,
+  formatTimerSeconds,
+  type MiTimerMode,
+  type MiTimerVariant,
+  type MiTimerSize,
+  type MiTimerTone,
+  type MiTimerState,
+  type MiTimerUrgency,
+  type MiTimerTickDetail,
+  type MiTimerStateChangeDetail,
+} from './timer/mi-timer.js';
+export {
+  MiIndicatorElement,
+  defineMiIndicator,
+  type MiIndicatorVariant,
+  type MiIndicatorPosition,
+  type MiIndicatorSize,
+} from './indicator/mi-indicator.js';
+export {
+  MiSidebarElement,
+  defineMiSidebar,
+  type MiSidebarBadgeVariant,
+  type MiSidebarItem,
+  type MiSidebarSection,
+  type MiSidebarSelectDetail,
+} from './sidebar/mi-sidebar.js';
 export type { MiMenuItemType } from './internal/menu-core.js';
 export type { MiFloatingPlacement } from './internal/floating.js';
 
@@ -240,4 +332,14 @@ export function registerMimasElements(): void {
   defineMiQrCode();
   defineMiSignaturePad();
   defineMiKanban();
+  defineMiKbd();
+  defineMiCopyButton();
+  defineMiEmptyState();
+  defineMiStatCard();
+  defineMiTimeline();
+  defineMiSplitPane();
+  defineMiDiffViewer();
+  defineMiTimer();
+  defineMiIndicator();
+  defineMiSidebar();
 }

@@ -110,6 +110,29 @@ export class MiTagInputElement extends LitElement {
       font-size: 0.75rem;
       color: var(--mi-text-muted, #64748B);
     }
+
+    @media (pointer: coarse) {
+      .mi-box {
+        min-height: 44px;
+      }
+
+      .mi-input {
+        font-size: 16px;
+      }
+
+      .mi-chip-rm {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        min-height: 28px;
+      }
+
+      .mi-sug {
+        min-height: 36px;
+        padding: 6px 12px;
+      }
+    }
   `;
 
   @property({ attribute: false }) value: string[] = [];

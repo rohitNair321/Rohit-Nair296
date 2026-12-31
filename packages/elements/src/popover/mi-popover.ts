@@ -1,7 +1,8 @@
-import { LitElement, css, html, nothing } from 'lit';
+import { LitElement, css, html } from 'lit';
 import { property } from 'lit/decorators.js';
 import { autoUpdateFloating, type MiFloatingPlacement } from '../internal/floating.js';
 import { pushOverlay } from '../internal/overlay-stack.js';
+import { defaultTrueBooleanConverter, sanitizeCssDimension } from '../internal/converters.js';
 
 export type MiPopoverPlacement = MiFloatingPlacement;
 
@@ -31,6 +32,8 @@ export class MiPopoverElement extends LitElement {
       max-width: calc(100vw - 16px);
       max-height: calc(100dvh - 24px);
       overflow: auto;
+      overscroll-behavior: contain;
+      overflow-wrap: break-word;
       border-radius: var(--mi-radius-lg, 12px);
       border: 1px solid var(--mi-border, #E2E8F0);
       background: var(--mi-background, #FFFFFF);
@@ -88,6 +91,13 @@ export class MiPopoverElement extends LitElement {
       outline-offset: 2px;
     }
 
+    @media (pointer: coarse) {
+      .mi-close {
+        min-width: 44px;
+        min-height: 44px;
+      }
+    }
+
     .mi-body {
       padding: 14px;
     }
@@ -109,8 +119,8 @@ export class MiPopoverElement extends LitElement {
   @property({ type: String }) width = '';
   @property({ type: String }) title = '';
   @property({ type: Boolean }) closable = false;
-  @property({ type: Boolean, attribute: 'close-on-outside-click' }) closeOnOutsideClick = true;
-  @property({ type: Boolean, attribute: 'close-on-escape' }) closeOnEscape = true;
+  @property({ attribute: 'close-on-outside-click', converter: defaultTrueBooleanConverter }) closeOnOutsideClick = true;
+  @property({ attribute: 'close-on-escape', converter: defaultTrueBooleanConverter }) closeOnEscape = true;
   @property({ type: Boolean, reflect: true }) disabled = false;
 
   private cleanupFloating?: () => void;
@@ -140,12 +150,14 @@ export class MiPopoverElement extends LitElement {
   }
 
   override updated(changed: Map<string, unknown>): void {
-    if (changed.has('open') || changed.has('placement') || changed.has('offset')) {
+    if (changed.has('open')) {
       if (this.open) {
         this.setupOpenState();
       } else {
         this.teardownOpenState();
       }
+    } else if ((changed.has('placement') || changed.has('offset') || changed.has('width')) && this.open) {
+      this.rebindFloating();
     }
   }
 
@@ -157,17 +169,24 @@ export class MiPopoverElement extends LitElement {
     if (this.closeOnEscape) {
       this.releaseOverlay = pushOverlay(() => this.setOpen(false, true));
     }
-    void this.updateComplete.then(() => {
-      if (!this.open || !this.isConnected) return;
-      const anchor = this.shadowRoot?.querySelector<HTMLElement>('.mi-trigger-wrap');
-      const panel = this.shadowRoot?.querySelector<HTMLElement>('.mi-panel');
-      if (anchor && panel) {
-        this.cleanupFloating = autoUpdateFloating(anchor, panel, {
-          placement: this.placement,
-          offset: this.offset,
-        });
-      }
-    });
+    this.rebindFloating();
+  }
+
+  private rebindFloating(): void {
+    this.cleanupFloating?.();
+    this.cleanupFloating = undefined;
+    if (!this.open || !this.isConnected) return;
+    const anchor = this.shadowRoot?.querySelector<HTMLElement>('.mi-trigger-wrap');
+    const panel = this.shadowRoot?.querySelector<HTMLElement>('.mi-panel');
+    if (anchor && panel) {
+      const safeW = sanitizeCssDimension(this.width, '');
+      panel.style.width = safeW ? (safeW === 'auto' ? 'auto' : `min(${safeW}, calc(100vw - 16px))`) : '';
+      this.cleanupFloating = autoUpdateFloating(anchor, panel, {
+        placement: this.placement,
+        offset: this.offset,
+        viewportPadding: 8,
+      });
+    }
   }
 
   private teardownOpenState(): void {
@@ -230,7 +249,6 @@ export class MiPopoverElement extends LitElement {
               role="dialog"
               aria-modal="false"
               aria-label=${this.title || 'Popover'}
-              style=${this.width ? `width: ${this.width};` : nothing}
             >
               ${hasHeader
                 ? html`

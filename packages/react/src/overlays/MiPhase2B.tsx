@@ -22,8 +22,15 @@ import {
   type MiIconName,
   type MiPaginationChangeDetail,
   type MiPaginationElement,
+  type MiPaginationInfoFormat,
+  type MiPaginationInfoPosition,
+  type MiPaginationItemStatus,
+  type MiPaginationShape,
   type MiPaginationSize,
 } from '@mimas-ui/elements';
+
+const DEFAULT_PAGE_SIZE_OPTIONS = [10, 20, 50, 100];
+const EMPTY_ITEM_STATUSES: Record<number, MiPaginationItemStatus> = {};
 
 
 export interface MiDrawerProps extends React.HTMLAttributes<HTMLElement> {
@@ -98,17 +105,60 @@ export interface MiHoverCardProps extends React.HTMLAttributes<HTMLElement> {
   openDelay?: number;
   closeDelay?: number;
   width?: string;
+  openOnFocus?: boolean;
+  disableOnTouch?: boolean;
+  onOpenChange?: (open: boolean, event: CustomEvent<{ open: boolean }>) => void;
   children?: React.ReactNode;
 }
 
 export const MiHoverCard = /* @__PURE__ */ React.forwardRef<MiHoverCardElement, MiHoverCardProps>(function MiHoverCard(
-  { placement = 'bottom', openDelay = 160, closeDelay = 200, width = '290px', className, style, children, ...rest },
+  {
+    placement = 'bottom',
+    openDelay = 160,
+    closeDelay = 200,
+    width = '290px',
+    openOnFocus = true,
+    disableOnTouch = true,
+    onOpenChange,
+    className,
+    style,
+    children,
+    ...rest
+  },
   forwardedRef
 ) {
   defineMiHoverCard();
+  const ref = useRef<MiHoverCardElement | null>(null);
+  const setRef = (node: MiHoverCardElement | null) => {
+    ref.current = node;
+    if (typeof forwardedRef === 'function') forwardedRef(node);
+    else if (forwardedRef) forwardedRef.current = node;
+  };
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.placement = placement;
+    el.openDelay = openDelay;
+    el.closeDelay = closeDelay;
+    el.width = width;
+    el.openOnFocus = openOnFocus;
+    el.disableOnTouch = disableOnTouch;
+  }, [placement, openDelay, closeDelay, width, openOnFocus, disableOnTouch]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !onOpenChange) return;
+    const h = (e: Event) => {
+      const ce = e as CustomEvent<{ open: boolean }>;
+      onOpenChange(Boolean(ce.detail?.open), ce);
+    };
+    el.addEventListener('mi-open-change', h);
+    return () => el.removeEventListener('mi-open-change', h);
+  }, [onOpenChange]);
+
   return React.createElement(
     'mi-hover-card',
-    { ...rest, ref: forwardedRef, class: className, style, placement, 'open-delay': openDelay, 'close-delay': closeDelay, width },
+    { ...rest, ref: setRef, class: className, style },
     children
   );
 });
@@ -156,11 +206,17 @@ export interface MiPaginationProps extends React.HTMLAttributes<HTMLElement> {
   pageSize?: number;
   siblings?: number;
   showEdges?: boolean;
+  showArrows?: boolean;
   showInfo?: boolean;
+  infoFormat?: MiPaginationInfoFormat;
+  infoPosition?: MiPaginationInfoPosition;
   showPageSize?: boolean;
   pageSizeOptions?: number[];
   compact?: boolean;
+  scrollable?: boolean;
   size?: MiPaginationSize;
+  shape?: MiPaginationShape;
+  itemStatuses?: Record<number, MiPaginationItemStatus>;
   onPageChange?: (detail: MiPaginationChangeDetail, event: CustomEvent<MiPaginationChangeDetail>) => void;
 }
 
@@ -171,11 +227,17 @@ export const MiPagination = /* @__PURE__ */ React.forwardRef<MiPaginationElement
     pageSize = 10,
     siblings = 1,
     showEdges = true,
+    showArrows = true,
     showInfo = true,
+    infoFormat = 'range',
+    infoPosition = 'start',
     showPageSize = false,
-    pageSizeOptions = [10, 20, 50, 100],
+    pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS,
     compact = false,
+    scrollable = false,
     size = 'md',
+    shape = 'rounded',
+    itemStatuses = EMPTY_ITEM_STATUSES,
     onPageChange,
     className,
     style,
@@ -199,12 +261,35 @@ export const MiPagination = /* @__PURE__ */ React.forwardRef<MiPaginationElement
     el.pageSize = pageSize;
     el.siblings = siblings;
     el.showEdges = showEdges;
+    el.showArrows = showArrows;
     el.showInfo = showInfo;
+    el.infoFormat = infoFormat;
+    el.infoPosition = infoPosition;
     el.showPageSize = showPageSize;
     el.pageSizeOptions = pageSizeOptions;
     el.compact = compact;
+    el.scrollable = scrollable;
     el.size = size;
-  }, [page, total, pageSize, siblings, showEdges, showInfo, showPageSize, pageSizeOptions, compact, size]);
+    el.shape = shape;
+    el.itemStatuses = itemStatuses;
+  }, [
+    page,
+    total,
+    pageSize,
+    siblings,
+    showEdges,
+    showArrows,
+    showInfo,
+    infoFormat,
+    infoPosition,
+    showPageSize,
+    pageSizeOptions,
+    compact,
+    scrollable,
+    size,
+    shape,
+    itemStatuses,
+  ]);
 
   useEffect(() => {
     const el = ref.current;

@@ -143,6 +143,13 @@ export class MiFileUploadElement extends LitElement {
       background: var(--mi-danger-bg, #FEE2E2);
       color: var(--mi-danger-text, #B91C1C);
     }
+
+    @media (pointer: coarse) {
+      .mi-remove {
+        width: 44px;
+        height: 44px;
+      }
+    }
   `;
 
   @property({ type: String }) label = '';

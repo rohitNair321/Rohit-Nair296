@@ -47,6 +47,8 @@ export class MiSelect implements ControlValueAccessor, OnInit, OnChanges, OnDest
 
   private changeHandler?: (e: Event) => void;
   private valuesChangeHandler?: (e: Event) => void;
+  private searchHandler?: (e: Event) => void;
+  private createHandler?: (e: Event) => void;
   private blurHandler?: () => void;
 
   @Input() options: MiSelectOption[] = [];
@@ -62,6 +64,10 @@ export class MiSelect implements ControlValueAccessor, OnInit, OnChanges, OnDest
   @Input() size: MiSelectSize = 'md';
   @Input() emptyText = 'No matching options';
   @Input({ transform: booleanAttribute }) searchable = false;
+  @Input({ transform: booleanAttribute }) creatable = false;
+  @Input({ transform: booleanAttribute }) loading = false;
+  @Input() createLabel = 'Create';
+  @Input() loadingText = 'Loading options...';
   @Input({ transform: booleanAttribute }) clearable = false;
   @Input({ transform: booleanAttribute }) disabled = false;
   @Input({ transform: booleanAttribute }) sound = false;
@@ -72,6 +78,8 @@ export class MiSelect implements ControlValueAccessor, OnInit, OnChanges, OnDest
     CustomEvent<{ value: string; values?: string[]; option?: MiSelectOption; options?: MiSelectOption[] }>
   >();
   @Output() readonly miValuesChange = new EventEmitter<CustomEvent<MiSelectValuesChangeDetail>>();
+  @Output() readonly miSearch = new EventEmitter<CustomEvent<{ query: string }>>();
+  @Output() readonly miCreate = new EventEmitter<CustomEvent<{ value: string; label: string; option: MiSelectOption }>>();
 
   ngOnInit(): void {
     this.syncProps();
@@ -93,9 +101,14 @@ export class MiSelect implements ControlValueAccessor, OnInit, OnChanges, OnDest
       }
       this.miValuesChange.emit(ce);
     };
+    this.searchHandler = (e: Event) => this.miSearch.emit(e as CustomEvent<{ query: string }>);
+    this.createHandler = (e: Event) =>
+      this.miCreate.emit(e as CustomEvent<{ value: string; label: string; option: MiSelectOption }>);
     this.blurHandler = () => this.onTouchedFn();
     this.host.addEventListener('mi-change', this.changeHandler);
     this.host.addEventListener('mi-values-change', this.valuesChangeHandler);
+    this.host.addEventListener('mi-search', this.searchHandler);
+    this.host.addEventListener('mi-create', this.createHandler);
     this.host.addEventListener('mi-blur', this.blurHandler);
   }
 
@@ -106,6 +119,8 @@ export class MiSelect implements ControlValueAccessor, OnInit, OnChanges, OnDest
   ngOnDestroy(): void {
     if (this.changeHandler) this.host.removeEventListener('mi-change', this.changeHandler);
     if (this.valuesChangeHandler) this.host.removeEventListener('mi-values-change', this.valuesChangeHandler);
+    if (this.searchHandler) this.host.removeEventListener('mi-search', this.searchHandler);
+    if (this.createHandler) this.host.removeEventListener('mi-create', this.createHandler);
     if (this.blurHandler) this.host.removeEventListener('mi-blur', this.blurHandler);
   }
 
@@ -146,6 +161,10 @@ export class MiSelect implements ControlValueAccessor, OnInit, OnChanges, OnDest
     this.host.size = this.size;
     this.host.emptyText = this.emptyText;
     this.host.searchable = this.searchable;
+    this.host.creatable = this.creatable;
+    this.host.loading = this.loading;
+    this.host.createLabel = this.createLabel;
+    this.host.loadingText = this.loadingText;
     this.host.clearable = this.clearable;
     this.host.disabled = this.disabled;
     this.host.sound = this.sound;

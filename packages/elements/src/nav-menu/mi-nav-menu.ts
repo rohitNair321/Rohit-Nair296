@@ -41,20 +41,34 @@ export class MiNavMenuElement extends LitElement {
     :host {
       display: block;
       position: relative;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
       container-type: inline-size;
       font-family: var(--mi-font-family, 'Inter', system-ui, sans-serif);
     }
 
     .mi-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px 12px;
       padding: 8px 14px;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
       border-radius: var(--mi-radius-lg, 12px);
       border: 1px solid var(--mi-border, #E2E8F0);
       background: var(--mi-background, #FFFFFF);
       color: var(--mi-text, #0F172A);
+    }
+
+    @container (max-width: 420px) {
+      .mi-bar {
+        padding: 8px 10px;
+        gap: 8px;
+      }
     }
 
     .mi-brand {

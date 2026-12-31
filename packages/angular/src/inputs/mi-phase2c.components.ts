@@ -61,6 +61,7 @@ export class MiOtpInput implements OnInit, OnChanges, OnDestroy, ControlValueAcc
   @Input({ transform: booleanAttribute }) alphanumeric = false;
 
   @Output() readonly miInput = new EventEmitter<CustomEvent<{ value: string }>>();
+  @Output() readonly valueChange = new EventEmitter<string>();
   @Output() readonly miComplete = new EventEmitter<CustomEvent<{ value: string }>>();
 
   ngOnInit(): void {
@@ -71,6 +72,7 @@ export class MiOtpInput implements OnInit, OnChanges, OnDestroy, ControlValueAcc
       this.onChange(this.value);
       this.onTouched();
       this.miInput.emit(ce);
+      this.valueChange.emit(this.value);
     };
     this.completeHandler = (e: Event) => this.miComplete.emit(e as CustomEvent<{ value: string }>);
     this.host.addEventListener('mi-input', this.inputHandler);
@@ -127,6 +129,7 @@ export class MiPasswordInput implements OnInit, OnChanges, OnDestroy, ControlVal
   @Input({ transform: booleanAttribute }) disabled = false;
 
   @Output() readonly miInput = new EventEmitter<CustomEvent<{ value: string; strength: MiPasswordStrength }>>();
+  @Output() readonly valueChange = new EventEmitter<string>();
 
   ngOnInit(): void {
     this.sync();
@@ -136,6 +139,7 @@ export class MiPasswordInput implements OnInit, OnChanges, OnDestroy, ControlVal
       this.onChange(this.value);
       this.onTouched();
       this.miInput.emit(ce);
+      this.valueChange.emit(this.value);
     };
     this.host.addEventListener('mi-input', this.inputHandler);
   }
@@ -190,6 +194,7 @@ export class MiSlider implements OnInit, OnChanges, OnDestroy, ControlValueAcces
   @Input({ transform: booleanAttribute }) disabled = false;
 
   @Output() readonly miChange = new EventEmitter<CustomEvent<{ value: number }>>();
+  @Output() readonly valueChange = new EventEmitter<number>();
 
   ngOnInit(): void {
     this.sync();
@@ -199,6 +204,7 @@ export class MiSlider implements OnInit, OnChanges, OnDestroy, ControlValueAcces
       this.onChange(this.value);
       this.onTouched();
       this.miChange.emit(ce);
+      this.valueChange.emit(this.value);
     };
     this.host.addEventListener('mi-input', this.inputHandler);
   }
@@ -295,6 +301,7 @@ export class MiTagInput implements OnInit, OnChanges, OnDestroy, ControlValueAcc
   @Input({ transform: booleanAttribute }) disabled = false;
 
   @Output() readonly miChange = new EventEmitter<CustomEvent<{ value: string[] }>>();
+  @Output() readonly valueChange = new EventEmitter<string[]>();
 
   ngOnInit(): void {
     this.sync();
@@ -304,6 +311,7 @@ export class MiTagInput implements OnInit, OnChanges, OnDestroy, ControlValueAcc
       this.onChange(this.value);
       this.onTouched();
       this.miChange.emit(ce);
+      this.valueChange.emit(this.value);
     };
     this.host.addEventListener('mi-change', this.changeHandler);
   }

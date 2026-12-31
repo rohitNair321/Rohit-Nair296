@@ -35,6 +35,10 @@ import {
   type MiIconName,
   type MiPaginationChangeDetail,
   type MiPaginationElement,
+  type MiPaginationInfoFormat,
+  type MiPaginationInfoPosition,
+  type MiPaginationItemStatus,
+  type MiPaginationShape,
   type MiPaginationSize,
 } from '@mimas-ui/elements';
 
@@ -92,26 +96,46 @@ export class MiDrawer implements OnInit, OnChanges, OnDestroy {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content />',
 })
-export class MiHoverCard implements OnInit, OnChanges {
+export class MiHoverCard implements OnInit, OnChanges, OnDestroy {
   constructor() {
     defineMiHoverCard();
   }
 
   private readonly host = inject(ElementRef<MiHoverCardElement>).nativeElement;
+  private openChangeHandler?: (e: Event) => void;
 
   @Input() placement: MiHoverCardPlacement = 'bottom';
   @Input({ transform: numberAttribute }) openDelay = 160;
   @Input({ transform: numberAttribute }) closeDelay = 200;
   @Input() width = '290px';
+  @Input({ transform: booleanAttribute }) openOnFocus = true;
+  @Input({ transform: booleanAttribute }) disableOnTouch = true;
 
-  ngOnInit(): void { this.sync(); }
+  @Output() readonly miOpenChange = new EventEmitter<CustomEvent<{ open: boolean }>>();
+
+  ngOnInit(): void {
+    this.sync();
+    this.openChangeHandler = (e: Event) => {
+      this.miOpenChange.emit(e as CustomEvent<{ open: boolean }>);
+    };
+    this.host.addEventListener('mi-open-change', this.openChangeHandler);
+  }
+
   ngOnChanges(): void { this.sync(); }
+
+  ngOnDestroy(): void {
+    if (this.openChangeHandler) {
+      this.host.removeEventListener('mi-open-change', this.openChangeHandler);
+    }
+  }
 
   private sync(): void {
     this.host.placement = this.placement;
     this.host.openDelay = this.openDelay;
     this.host.closeDelay = this.closeDelay;
     this.host.width = this.width;
+    this.host.openOnFocus = this.openOnFocus;
+    this.host.disableOnTouch = this.disableOnTouch;
   }
 }
 
@@ -175,17 +199,29 @@ export class MiPagination implements OnInit, OnChanges, OnDestroy {
   @Input({ transform: numberAttribute }) pageSize = 10;
   @Input({ transform: numberAttribute }) siblings = 1;
   @Input({ transform: booleanAttribute }) showEdges = true;
+  @Input({ transform: booleanAttribute }) showArrows = true;
   @Input({ transform: booleanAttribute }) showInfo = true;
+  @Input() infoFormat: MiPaginationInfoFormat = 'range';
+  @Input() infoPosition: MiPaginationInfoPosition = 'start';
   @Input({ transform: booleanAttribute }) showPageSize = false;
   @Input() pageSizeOptions: number[] = [10, 20, 50, 100];
   @Input({ transform: booleanAttribute }) compact = false;
+  @Input({ transform: booleanAttribute }) scrollable = false;
   @Input() size: MiPaginationSize = 'md';
+  @Input() shape: MiPaginationShape = 'rounded';
+  @Input() itemStatuses: Record<number, MiPaginationItemStatus> = {};
 
   @Output() readonly miPageChange = new EventEmitter<CustomEvent<MiPaginationChangeDetail>>();
+  @Output() readonly pageChange = new EventEmitter<number>();
 
   ngOnInit(): void {
     this.sync();
-    this.changeHandler = (e: Event) => this.miPageChange.emit(e as CustomEvent<MiPaginationChangeDetail>);
+    this.changeHandler = (e: Event) => {
+      const ce = e as CustomEvent<MiPaginationChangeDetail>;
+      this.page = ce.detail.page;
+      this.miPageChange.emit(ce);
+      this.pageChange.emit(this.page);
+    };
     this.host.addEventListener('mi-page-change', this.changeHandler);
   }
   ngOnChanges(): void { this.sync(); }
@@ -199,11 +235,17 @@ export class MiPagination implements OnInit, OnChanges, OnDestroy {
     this.host.pageSize = this.pageSize;
     this.host.siblings = this.siblings;
     this.host.showEdges = this.showEdges;
+    this.host.showArrows = this.showArrows;
     this.host.showInfo = this.showInfo;
+    this.host.infoFormat = this.infoFormat;
+    this.host.infoPosition = this.infoPosition;
     this.host.showPageSize = this.showPageSize;
     this.host.pageSizeOptions = this.pageSizeOptions;
     this.host.compact = this.compact;
+    this.host.scrollable = this.scrollable;
     this.host.size = this.size;
+    this.host.shape = this.shape;
+    this.host.itemStatuses = this.itemStatuses;
   }
 }
 

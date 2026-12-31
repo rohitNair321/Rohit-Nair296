@@ -36,6 +36,7 @@ const skillOptions: MiSelectOption[] = [
 
 - **Rich 2-line rows + badges:** Pass `description` and `badge` inside each `MiSelectOption`.
 - **Multi-Select Combobox (`multiple`):** Inline removable chips, `select-all` toggle, `max-tag-count` (`+N more` collapse), and live search filtering — fully WCAG 2.2 AA accessible.
+- **Async & Creatable (`creatable`, `loading`):** Supports remote search via `mi-search`, loading states, and inline option creation via `mi-create` (keyboard `ArrowDown`/`Enter` + click) — see the live demo in [SaaS & AI Blocks (M6)](/components/saas-ai-blocks).
 - **Nested-Overlay Safe:** Uses Mimas UI's shared `overlay-stack` so `Escape` inside `<mi-drawer>` or `<mi-dialog>` closes only the dropdown.
 
 ## Live Playground — Single & Rich Select

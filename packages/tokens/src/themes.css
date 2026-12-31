@@ -14,8 +14,8 @@
     --mi-focus-ring: #60A5FA;
     --mi-accent: #0EA5E9;
   }
-  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark)[data-mi-preset='modern-blue'],
-  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark) [data-mi-preset='modern-blue'] {
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], :root.dark)[data-mi-preset='modern-blue'],
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], :root.dark) [data-mi-preset='modern-blue'] {
     --mi-background: #081021;
     --mi-surface: #0F1A33;
     --mi-surface-alt: #182747;
@@ -42,8 +42,8 @@
     --mi-focus-ring: #22D3EE;
     --mi-accent: #06B6D4;
   }
-  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark)[data-mi-preset='orbital-cyan'],
-  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark) [data-mi-preset='orbital-cyan'] {
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], :root.dark)[data-mi-preset='orbital-cyan'],
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], :root.dark) [data-mi-preset='orbital-cyan'] {
     --mi-background: #041014;
     --mi-surface: #0A1D24;
     --mi-surface-alt: #112C36;
@@ -73,8 +73,8 @@
     --mi-focus-ring: #7DA0B2;
     --mi-border: #DDD6CF;
   }
-  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark)[data-mi-preset='warm-earth'],
-  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark) [data-mi-preset='warm-earth'] {
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], :root.dark)[data-mi-preset='warm-earth'],
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], :root.dark) [data-mi-preset='warm-earth'] {
     --mi-background: #141C22;
     --mi-surface: #1D2830;
     --mi-surface-alt: #273540;
@@ -105,8 +105,8 @@
     --mi-accent: #14B8A6;
     --mi-border: #EBDCEB;
   }
-  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark)[data-mi-preset='plum-mint'],
-  :is([data-mi-mode='dark'], [data-mi-theme='dark'], .dark) [data-mi-preset='plum-mint'] {
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], :root.dark)[data-mi-preset='plum-mint'],
+  :is([data-mi-mode='dark'], [data-mi-theme='dark'], :root.dark) [data-mi-preset='plum-mint'] {
     --mi-background: #140F19;
     --mi-surface: #1E1726;
     --mi-surface-alt: #2A2136;

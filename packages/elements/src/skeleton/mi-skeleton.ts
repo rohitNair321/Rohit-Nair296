@@ -1,5 +1,6 @@
 import { LitElement, html, css } from 'lit';
 import { property } from 'lit/decorators.js';
+import { defaultTrueBooleanConverter, sanitizeCssDimension } from '../internal/converters.js';
 
 export type MiSkeletonShape = 'text' | 'rect' | 'circle' | 'pill';
 export type MiSkeletonPreset =
@@ -165,11 +166,13 @@ export class MiSkeletonElement extends LitElement {
   @property({ type: String }) height = '';
   @property({ type: Number }) lines = 1;
   @property({ type: Number }) rows = 3;
-  @property({ type: Boolean }) animated = true;
+  @property({ converter: defaultTrueBooleanConverter }) animated = true;
 
   private bone(shape: MiSkeletonShape, w: string, h: string, extraClass = '') {
+    const safeW = sanitizeCssDimension(w, '100%');
+    const safeH = sanitizeCssDimension(h, '14px');
     const cls = `mi-bone mi-bone--${shape} ${this.animated ? 'mi-bone--animated' : ''} ${extraClass}`.trim();
-    return html`<div part="base" class=${cls} style=${`width: ${w}; height: ${h};`}></div>`;
+    return html`<div part="base" class=${cls} style=${`width: ${safeW}; height: ${safeH};`}></div>`;
   }
 
   override render() {

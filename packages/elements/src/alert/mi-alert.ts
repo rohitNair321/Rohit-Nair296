@@ -2,6 +2,7 @@ import { LitElement, html, css } from 'lit';
 import { property } from 'lit/decorators.js';
 import { createFocusTrap, playMimasSound, type MimasSoundType } from '@mimas-ui/core';
 import { pushOverlay } from '../internal/overlay-stack.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 
 export type MiAlertVariant = 'success' | 'error' | 'warning' | 'info' | 'confirm';
 export type MiAlertConfirmVariant = 'auto' | 'primary' | 'danger' | 'warning' | 'success';
@@ -40,7 +41,9 @@ export class MiAlertElement extends LitElement {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
+        max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+      box-sizing: border-box;
       background: rgba(7, 11, 20, 0.62);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
@@ -50,6 +53,10 @@ export class MiAlertElement extends LitElement {
     .mi-card {
       width: 100%;
       max-width: 420px;
+      max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      box-sizing: border-box;
       padding: 28px 24px 24px;
       border-radius: var(--mi-radius-xl, 16px);
       border: 1px solid var(--mi-border, #E2E8F0);
@@ -164,7 +171,7 @@ export class MiAlertElement extends LitElement {
     .mi-btn--confirm {
       border: none;
       background: var(--mi-primary, #7C3AED);
-      color: #FFFFFF;
+      color: var(--mi-primary-fg, #FFFFFF);
     }
 
     .mi-btn--confirm:hover {
@@ -173,6 +180,7 @@ export class MiAlertElement extends LitElement {
 
     .mi-btn--danger {
       background: var(--mi-danger, #DC2626);
+      color: var(--mi-danger-fg, #FFFFFF);
     }
 
     .mi-btn--danger:hover {
@@ -181,7 +189,7 @@ export class MiAlertElement extends LitElement {
 
     .mi-btn--warning {
       background: var(--mi-alert-warning-bg, #B45309);
-      color: var(--mi-primary-fg, #FFFFFF);
+      color: var(--mi-alert-warning-fg, #FFFFFF);
     }
 
     .mi-btn--warning:hover {
@@ -190,7 +198,7 @@ export class MiAlertElement extends LitElement {
 
     .mi-btn--success {
       background: var(--mi-alert-success-bg, #15803D);
-      color: var(--mi-primary-fg, #FFFFFF);
+      color: var(--mi-alert-success-fg, #FFFFFF);
     }
 
     .mi-btn--success:hover {
@@ -236,8 +244,8 @@ export class MiAlertElement extends LitElement {
   @property({ type: String, attribute: 'confirm-text' }) confirmText = 'OK';
   @property({ type: String, attribute: 'cancel-text' }) cancelText = 'Cancel';
   @property({ type: Boolean, attribute: 'show-cancel' }) showCancel = false;
-  @property({ type: Boolean }) sound = true;
-  @property({ type: Boolean, attribute: 'close-on-backdrop' }) closeOnBackdrop = true;
+  @property({ converter: defaultTrueBooleanConverter }) sound = true;
+  @property({ attribute: 'close-on-backdrop', converter: defaultTrueBooleanConverter }) closeOnBackdrop = true;
 
   private releaseFocusTrap?: () => void;
   private releaseOverlay?: () => void;

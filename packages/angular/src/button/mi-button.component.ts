@@ -48,8 +48,10 @@ export class MiButton implements OnInit, OnChanges, OnDestroy {
   @Input({ transform: booleanAttribute }) disabled = false;
   @Input({ transform: booleanAttribute }) loading = false;
   @Input({ transform: booleanAttribute }) pill = false;
+  @Input({ transform: booleanAttribute }) iconOnly = false;
   @Input({ transform: booleanAttribute }) fullWidth = false;
   @Input({ transform: booleanAttribute }) sound = false;
+  @Input() ariaLabel?: string;
 
   @Output() readonly miClick = new EventEmitter<CustomEvent<{ originalEvent: MouseEvent }>>();
 
@@ -78,7 +80,9 @@ export class MiButton implements OnInit, OnChanges, OnDestroy {
     this.host.disabled = this.disabled;
     this.host.loading = this.loading;
     this.host.pill = this.pill;
+    this.host.iconOnly = this.iconOnly;
     this.host.fullWidth = this.fullWidth;
     this.host.sound = this.sound;
+    if (this.ariaLabel !== undefined) this.host.ariaLabel = this.ariaLabel;
   }
 }

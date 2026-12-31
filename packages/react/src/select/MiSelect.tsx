@@ -23,6 +23,10 @@ export interface MiSelectProps
   size?: MiSelectSize;
   emptyText?: string;
   searchable?: boolean;
+  creatable?: boolean;
+  loading?: boolean;
+  createLabel?: string;
+  loadingText?: string;
   clearable?: boolean;
   disabled?: boolean;
   sound?: boolean;
@@ -35,6 +39,11 @@ export interface MiSelectProps
     values: string[],
     options: MiSelectOption[],
     event: CustomEvent<MiSelectValuesChangeDetail>
+  ) => void;
+  onSearch?: (query: string, event: CustomEvent<{ query: string }>) => void;
+  onCreate?: (
+    detail: { value: string; label: string; option: MiSelectOption },
+    event: CustomEvent<{ value: string; label: string; option: MiSelectOption }>
   ) => void;
 }
 
@@ -53,11 +62,17 @@ export const MiSelect = /* @__PURE__ */ React.forwardRef<MiSelectElement, MiSele
     size = 'md',
     emptyText = 'No matching options',
     searchable = false,
+    creatable = false,
+    loading = false,
+    createLabel = 'Create',
+    loadingText = 'Loading options...',
     clearable = false,
     disabled = false,
     sound = false,
     onChange,
     onValuesChange,
+    onSearch,
+    onCreate,
     className,
     style,
     ...rest
@@ -104,6 +119,28 @@ export const MiSelect = /* @__PURE__ */ React.forwardRef<MiSelectElement, MiSele
     return () => el.removeEventListener('mi-values-change', handler);
   }, [onValuesChange]);
 
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !onSearch) return;
+    const handler = (e: Event) => {
+      const ce = e as CustomEvent<{ query: string }>;
+      onSearch(ce.detail.query, ce);
+    };
+    el.addEventListener('mi-search', handler);
+    return () => el.removeEventListener('mi-search', handler);
+  }, [onSearch]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !onCreate) return;
+    const handler = (e: Event) => {
+      const ce = e as CustomEvent<{ value: string; label: string; option: MiSelectOption }>;
+      onCreate(ce.detail, ce);
+    };
+    el.addEventListener('mi-create', handler);
+    return () => el.removeEventListener('mi-create', handler);
+  }, [onCreate]);
+
   return React.createElement('mi-select', {
     ...rest,
     ref: setRef,
@@ -115,7 +152,11 @@ export const MiSelect = /* @__PURE__ */ React.forwardRef<MiSelectElement, MiSele
     error,
     size,
     'empty-text': emptyText,
+    'create-label': createLabel,
+    'loading-text': loadingText,
     searchable: searchable || undefined,
+    creatable: creatable || undefined,
+    loading: loading || undefined,
     clearable: clearable || undefined,
     disabled: disabled || undefined,
     sound: sound || undefined,

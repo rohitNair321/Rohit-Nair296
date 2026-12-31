@@ -150,6 +150,7 @@ export class MiProgress implements OnInit, OnChanges {
   @Input({ transform: booleanAttribute }) showValue = false;
   @Input({ transform: booleanAttribute }) indeterminate = false;
   @Input({ transform: booleanAttribute }) striped = false;
+  @Input({ transform: booleanAttribute }) flush = false;
   @Input({ transform: numberAttribute }) ringSize = 0;
 
   ngOnInit(): void {
@@ -171,6 +172,7 @@ export class MiProgress implements OnInit, OnChanges {
     this.host.showValue = this.showValue;
     this.host.indeterminate = this.indeterminate;
     this.host.striped = this.striped;
+    this.host.flush = this.flush;
     this.host.ringSize = this.ringSize;
   }
 }

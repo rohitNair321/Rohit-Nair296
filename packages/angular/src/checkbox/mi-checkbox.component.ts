@@ -54,6 +54,7 @@ export class MiCheckbox implements ControlValueAccessor, OnInit, OnChanges, OnDe
   @Input({ transform: booleanAttribute }) sound = false;
 
   @Output() readonly miChange = new EventEmitter<CustomEvent<{ checked: boolean }>>();
+  @Output() readonly checkedChange = new EventEmitter<boolean>();
 
   ngOnInit(): void {
     this.syncProps();
@@ -62,6 +63,7 @@ export class MiCheckbox implements ControlValueAccessor, OnInit, OnChanges, OnDe
       this.checked = ce.detail.checked;
       this.onChangeFn(this.checked);
       this.miChange.emit(ce);
+      this.checkedChange.emit(this.checked);
     };
     this.blurHandler = () => this.onTouchedFn();
     this.host.addEventListener('mi-change', this.changeHandler);

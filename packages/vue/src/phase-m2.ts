@@ -85,6 +85,7 @@ export const MiProgress = /* @__PURE__ */ defineComponent({
     showValue: { type: Boolean, default: false },
     indeterminate: { type: Boolean, default: false },
     striped: { type: Boolean, default: false },
+    flush: { type: Boolean, default: false },
     ringSize: { type: Number, default: 0 },
   },
   setup(props, { attrs }) {
@@ -102,6 +103,7 @@ export const MiProgress = /* @__PURE__ */ defineComponent({
         '.showValue': props.showValue,
         '.indeterminate': props.indeterminate,
         '.striped': props.striped,
+        '.flush': props.flush,
         '.ringSize': props.ringSize,
       });
   },

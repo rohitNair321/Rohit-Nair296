@@ -94,6 +94,12 @@ export class MiAccordionElement extends LitElement {
       cursor: not-allowed;
     }
 
+    @media (pointer: coarse) {
+      .mi-trigger {
+        min-height: 48px;
+      }
+    }
+
     .mi-title-wrap {
       display: flex;
       flex-direction: column;

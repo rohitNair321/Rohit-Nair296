@@ -157,6 +157,19 @@ export class MiInputElement extends LitElement {
       color: var(--mi-danger-text, #DC2626);
       line-height: 1.4;
     }
+
+    @media (pointer: coarse) {
+      .mi-control--sm,
+      .mi-control--md {
+        min-height: 44px;
+        font-size: 16px;
+      }
+
+      .mi-action-btn {
+        min-width: 40px;
+        min-height: 40px;
+      }
+    }
   `;
 
   private readonly inputId = `mi-input-${Math.random().toString(36).slice(2, 9)}`;

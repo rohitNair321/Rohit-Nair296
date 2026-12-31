@@ -1,6 +1,6 @@
 {
   "name": "@mimas-ui/tokens",
-  "version": "0.2.0-beta.2",
+  "version": "0.2.0-beta.3",
   "description": "Zero-override CSS @layer design tokens and WCAG 2.2 AA themes for Mimas UI",
   "license": "MIT",
   "publishConfig": { "access": "public" },

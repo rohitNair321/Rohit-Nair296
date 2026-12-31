@@ -3031,4 +3031,406 @@ const cards = ref<MiKanbanCard[]>([
   </div>
 </template>`,
   },
+
+  saasAiBlocks: {
+    angularHtml: `<div class="m6-grid">
+  <div class="m6-kpi-row">
+    <mi-stat-card label="ATS Readiness" value="92%" delta="+14.2%" trend="up" comparison="vs baseline" variant="elevated">
+      <mi-badge slot="icon" variant="success" size="sm">Ready</mi-badge>
+      <mi-sparkline-chart slot="chart" variant="area" [data]="[62, 71, 79, 85, 92]" autoTrendColor height="48px" />
+    </mi-stat-card>
+    <div class="m6-copy-bar">
+      <code>npm install @mimas-ui/angular @mimas-ui/tokens</code>
+      <mi-copy-button value="npm install @mimas-ui/angular @mimas-ui/tokens" label="Copy" sound />
+      <mi-kbd [keys]="['⌘', 'K']" />
+    </div>
+  </div>
+
+  <mi-split-pane [(position)]="splitPos" height="420px">
+    <div slot="start" class="pane">
+      <mi-timeline [items]="roadmap" clickable (miItemClick)="onStep($event)" />
+    </div>
+    <div slot="end" class="pane">
+      <mi-diff-viewer
+        filename="resume.md"
+        originalLabel="Original"
+        modifiedLabel="AI Rewrite"
+        [original]="beforeText"
+        [modified]="afterText"
+      />
+    </div>
+  </mi-split-pane>
+
+  <mi-empty-state icon="sparkles" title="No analyses yet" description="Upload a PDF resume to generate your 4-week prep plan.">
+    <mi-button slot="actions" variant="primary" size="sm">Upload Resume</mi-button>
+  </mi-empty-state>
+</div>`,
+    angularTs: `import { Component, signal } from '@angular/core';
+import {
+  MiBadge,
+  MiButton,
+  MiCopyButton,
+  MiDiffViewer,
+  MiEmptyState,
+  MiKbd,
+  MiSparklineChart,
+  MiSplitPane,
+  MiStatCard,
+  MiTimeline,
+  type MiTimelineItem,
+} from '@mimas-ui/angular';
+
+@Component({
+  selector: 'app-saas-workbench',
+  standalone: true,
+  imports: [
+    MiStatCard,
+    MiSparklineChart,
+    MiBadge,
+    MiCopyButton,
+    MiKbd,
+    MiSplitPane,
+    MiTimeline,
+    MiDiffViewer,
+    MiEmptyState,
+    MiButton,
+  ],
+  templateUrl: './saas-workbench.component.html',
+  styleUrl: './saas-workbench.component.css',
+})
+export class SaasWorkbenchComponent {
+  readonly splitPos = signal(42);
+  readonly beforeText = '• Worked on frontend UI components';
+  readonly afterText = '• Engineered 65 zero-override Web Components across Angular 19, React 19 & Vue 3';
+  readonly roadmap: MiTimelineItem[] = [
+    { id: 'w1', title: 'Week 1 — ATS Audit', status: 'completed', timestamp: 'Done' },
+    { id: 'w2', title: 'Week 2 — System Design', status: 'active', timestamp: 'Active' },
+  ];
+
+  onStep(e: CustomEvent<{ item: MiTimelineItem }>): void {
+    console.log('Selected milestone:', e.detail.item.title);
+  }
+}`,
+    angularCss: `.m6-grid { display: grid; gap: 18px; }
+.m6-kpi-row { display: grid; gap: 12px; }
+.m6-copy-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pane { padding: 16px; }`,
+    reactTsx: `import { useState } from 'react';
+import {
+  MiBadge,
+  MiButton,
+  MiCopyButton,
+  MiDiffViewer,
+  MiEmptyState,
+  MiKbd,
+  MiSplitPane,
+  MiStatCard,
+  MiTimeline,
+} from '@mimas-ui/react';
+
+export function SaasWorkbench() {
+  const [pos, setPos] = useState(42);
+
+  return (
+    <div style={{ display: 'grid', gap: 18 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+        <MiCopyButton value="npm install @mimas-ui/react @mimas-ui/tokens" label="Copy Install" sound />
+        <MiKbd keys={['⌘', 'K']} />
+      </div>
+
+      <MiStatCard label="ATS Readiness" value="92%" delta="+14.2%" trend="up" comparison="vs baseline" variant="elevated">
+        <MiBadge slot="icon" variant="success" size="sm">Ready</MiBadge>
+      </MiStatCard>
+
+      <MiSplitPane position={pos} height="400px" onResize={(p) => setPos(p)}>
+        <div slot="start" style={{ padding: 16 }}>
+          <MiTimeline
+            clickable
+            items={[
+              { id: 'w1', title: 'Week 1 — ATS Audit', status: 'completed', timestamp: 'Done' },
+              { id: 'w2', title: 'Week 2 — System Design', status: 'active', timestamp: 'Active' },
+            ]}
+          />
+        </div>
+        <div slot="end" style={{ padding: 16 }}>
+          <MiDiffViewer
+            filename="resume.md"
+            original="• Worked on frontend UI components"
+            modified="• Engineered 65 cross-framework components with 0px mobile overflow"
+          />
+        </div>
+      </MiSplitPane>
+
+      <MiEmptyState icon="sparkles" title="No analyses yet" description="Upload a resume to start.">
+        <MiButton slot="actions" size="sm" variant="primary">Upload Resume</MiButton>
+      </MiEmptyState>
+    </div>
+  );
+}`,
+    reactCss: `mi-split-pane { width: 100%; }`,
+    vueSfc: `<script setup lang="ts">
+import { ref } from 'vue';
+import {
+  MiBadge,
+  MiButton,
+  MiCopyButton,
+  MiDiffViewer,
+  MiEmptyState,
+  MiKbd,
+  MiSplitPane,
+  MiStatCard,
+  MiTimeline,
+} from '@mimas-ui/vue';
+
+const splitPos = ref(42);
+const roadmap = [
+  { id: 'w1', title: 'Week 1 — ATS Audit', status: 'completed' as const, timestamp: 'Done' },
+  { id: 'w2', title: 'Week 2 — System Design', status: 'active' as const, timestamp: 'Active' },
+];
+</script>
+
+<template>
+  <div style="display: grid; gap: 18px;">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+      <MiCopyButton value="npm install @mimas-ui/vue @mimas-ui/tokens" label="Copy Install" sound />
+      <MiKbd :keys="['⌘', 'K']" />
+    </div>
+
+    <MiStatCard label="ATS Readiness" value="92%" delta="+14.2%" trend="up" comparison="vs baseline" variant="elevated">
+      <template #icon><MiBadge variant="success" size="sm">Ready</MiBadge></template>
+    </MiStatCard>
+
+    <MiSplitPane v-model="splitPos" height="400px">
+      <template #start>
+        <div style="padding: 16px;">
+          <MiTimeline :items="roadmap" clickable />
+        </div>
+      </template>
+      <template #end>
+        <div style="padding: 16px;">
+          <MiDiffViewer
+            filename="resume.md"
+            original="• Worked on frontend UI components"
+            modified="• Engineered 65 cross-framework components with 0px mobile overflow"
+          />
+        </div>
+      </template>
+    </MiSplitPane>
+
+    <MiEmptyState icon="sparkles" title="No analyses yet" description="Upload a resume to start.">
+      <template #actions><MiButton size="sm" variant="primary">Upload Resume</MiButton></template>
+    </MiEmptyState>
+  </div>
+</template>`,
+  },
+
+  sessionAppShell: {
+    angularHtml: `<div class="session-layout">
+  <mi-sidebar
+    brandName="PrepAI"
+    [sections]="sections"
+    [activeId]="activeNav()"
+    [collapsed]="collapsed()"
+    (activeIdChange)="activeNav.set($event)"
+    (collapsedChange)="collapsed.set($event)"
+  >
+    <span slot="brand-icon" class="brand-mark"><mi-icon name="sparkles" [size]="16" /></span>
+  </mi-sidebar>
+
+  <section class="session-main">
+    <header class="session-top">
+      <mi-timer variant="pill" tone="success" [duration]="3589" showReset (miComplete)="onTimeUp()" />
+      <mi-indicator [count]="unread()" variant="danger" pulse>
+        <mi-button variant="ghost" size="sm" iconOnly pill aria-label="Notifications" (miClick)="unread.set(0)">
+          <mi-icon name="bell" [size]="18" />
+        </mi-button>
+      </mi-indicator>
+    </header>
+
+    <mi-pagination
+      shape="circle"
+      scrollable
+      [showArrows]="false"
+      [showEdges]="false"
+      infoFormat="page"
+      infoPosition="end"
+      [siblings]="7"
+      [page]="question()"
+      [total]="14"
+      [pageSize]="1"
+      [itemStatuses]="statuses"
+      (pageChange)="question.set($event)"
+    />
+
+    <footer class="session-footer">
+      <mi-progress [value]="(question() / 14) * 100" tone="success" size="xs" flush />
+    </footer>
+  </section>
+</div>`,
+    angularTs: `import { Component, signal } from '@angular/core';
+import {
+  MiButton,
+  MiIcon,
+  MiIndicator,
+  MiPagination,
+  MiProgress,
+  MiSidebar,
+  MiTimer,
+  type MiPaginationItemStatus,
+  type MiSidebarSection,
+} from '@mimas-ui/angular';
+
+@Component({
+  selector: 'app-session-shell',
+  standalone: true,
+  imports: [MiButton, MiIcon, MiIndicator, MiPagination, MiProgress, MiSidebar, MiTimer],
+  templateUrl: './session-shell.component.html',
+  styleUrl: './session-shell.component.css',
+})
+export class SessionShellComponent {
+  readonly activeNav = signal('mock');
+  readonly collapsed = signal(false);
+  readonly unread = signal(4);
+  readonly question = signal(1);
+  readonly statuses: Record<number, MiPaginationItemStatus> = { 1: 'completed', 3: 'flagged' };
+  readonly sections: MiSidebarSection[] = [
+    {
+      title: 'Workspace',
+      items: [
+        { id: 'home', label: 'Core Analysis', icon: 'home' },
+        { id: 'mock', label: 'Mock Interview', icon: 'flame', badge: 'Live', badgeVariant: 'success' },
+      ],
+    },
+  ];
+  onTimeUp(): void {
+    console.log('Session complete');
+  }
+}`,
+    angularCss: `.session-layout { display: flex; min-height: 460px; border: 1px solid var(--mi-border); border-radius: 14px; overflow: hidden; }
+.session-main { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.session-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--mi-border); }`,
+    reactTsx: `import { useState } from 'react';
+import {
+  MiButton,
+  MiIcon,
+  MiIndicator,
+  MiPagination,
+  MiProgress,
+  MiSidebar,
+  MiTimer,
+  type MiSidebarSection,
+} from '@mimas-ui/react';
+
+const SECTIONS: MiSidebarSection[] = [
+  {
+    title: 'Workspace',
+    items: [
+      { id: 'home', label: 'Core Analysis', icon: 'home' },
+      { id: 'mock', label: 'Mock Interview', icon: 'flame', badge: 'Live', badgeVariant: 'success' },
+    ],
+  },
+];
+
+export function SessionShell() {
+  const [activeNav, setActiveNav] = useState('mock');
+  const [question, setQuestion] = useState(1);
+  const [unread, setUnread] = useState(4);
+
+  return (
+    <div style={{ display: 'flex', border: '1px solid var(--mi-border)', borderRadius: 14, overflow: 'hidden' }}>
+      <MiSidebar
+        brandName="PrepAI"
+        sections={SECTIONS}
+        activeId={activeNav}
+        onSelect={(d) => setActiveNav(d.id)}
+      />
+      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16, padding: 16 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <MiTimer variant="pill" tone="success" duration={3589} showReset />
+          <MiIndicator count={unread} variant="danger" pulse>
+            <MiButton variant="ghost" size="sm" iconOnly pill aria-label="Notifications" onClick={() => setUnread(0)}>
+              <MiIcon name="bell" size={18} />
+            </MiButton>
+          </MiIndicator>
+        </div>
+
+        <MiPagination
+          shape="circle"
+          scrollable
+          showArrows={false}
+          showEdges={false}
+          infoFormat="page"
+          infoPosition="end"
+          siblings={7}
+          page={question}
+          total={14}
+          pageSize={1}
+          itemStatuses={{ 1: 'completed', 3: 'flagged' }}
+          onPageChange={(d) => setQuestion(d.page)}
+        />
+
+        <MiProgress value={(question / 14) * 100} tone="success" size="xs" flush />
+      </div>
+    </div>
+  );
+}`,
+    reactCss: `mi-timer { --mi-timer-border: var(--mi-border); }`,
+    vueSfc: `<script setup lang="ts">
+import { ref } from 'vue';
+import {
+  MiButton,
+  MiIcon,
+  MiIndicator,
+  MiPagination,
+  MiProgress,
+  MiSidebar,
+  MiTimer,
+} from '@mimas-ui/vue';
+
+const activeNav = ref('mock');
+const question = ref(1);
+const unread = ref(4);
+const sections = [
+  {
+    title: 'Workspace',
+    items: [
+      { id: 'home', label: 'Core Analysis', icon: 'home' as const },
+      { id: 'mock', label: 'Mock Interview', icon: 'flame' as const, badge: 'Live', badgeVariant: 'success' as const },
+    ],
+  },
+];
+</script>
+
+<template>
+  <div style="display: flex; border: 1px solid var(--mi-border); border-radius: 14px; overflow: hidden;">
+    <MiSidebar v-model:activeId="activeNav" brand-name="PrepAI" :sections="sections" />
+    <div style="flex: 1; min-width: 0; padding: 16px; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <MiTimer variant="pill" tone="success" :duration="3589" show-reset />
+        <MiIndicator :count="unread" variant="danger" pulse>
+          <MiButton variant="ghost" size="sm" icon-only pill aria-label="Notifications" @click="unread = 0">
+            <MiIcon name="bell" :size="18" />
+          </MiButton>
+        </MiIndicator>
+      </div>
+
+      <MiPagination
+        v-model="question"
+        shape="circle"
+        scrollable
+        :show-arrows="false"
+        :show-edges="false"
+        info-format="page"
+        info-position="end"
+        :siblings="7"
+        :total="14"
+        :page-size="1"
+        :item-statuses="{ 1: 'completed', 3: 'flagged' }"
+      />
+
+      <MiProgress :value="(question / 14) * 100" tone="success" size="xs" flush />
+    </div>
+  </div>
+</template>`,
+  },
 } satisfies Record<string, ComponentSnippetSet>;

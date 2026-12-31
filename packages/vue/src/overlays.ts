@@ -16,6 +16,10 @@ import {
   type MiHoverCardPlacement,
   type MiIconName,
   type MiPaginationChangeDetail,
+  type MiPaginationInfoFormat,
+  type MiPaginationInfoPosition,
+  type MiPaginationItemStatus,
+  type MiPaginationShape,
   type MiPaginationSize,
 } from '@mimas-ui/elements';
 
@@ -65,8 +69,11 @@ export const MiHoverCard = /* @__PURE__ */ defineComponent({
     openDelay: { type: Number, default: 160 },
     closeDelay: { type: Number, default: 200 },
     width: { type: String, default: '290px' },
+    openOnFocus: { type: Boolean, default: true },
+    disableOnTouch: { type: Boolean, default: true },
   },
-  setup(props, { slots, attrs }) {
+  emits: ['open-change'],
+  setup(props, { slots, emit, attrs }) {
     defineMiHoverCard();
     return () =>
       h(
@@ -74,9 +81,15 @@ export const MiHoverCard = /* @__PURE__ */ defineComponent({
         {
           ...attrs,
           placement: props.placement,
-          'open-delay': props.openDelay,
-          'close-delay': props.closeDelay,
+          '.openDelay': props.openDelay,
+          '.closeDelay': props.closeDelay,
           width: props.width,
+          '.openOnFocus': props.openOnFocus,
+          '.disableOnTouch': props.disableOnTouch,
+          'onMi-open-change': (e: Event) => {
+            const ce = e as CustomEvent<{ open: boolean }>;
+            emit('open-change', Boolean(ce.detail?.open), ce);
+          },
         },
         [slots.default?.(), slots.content ? h('div', { slot: 'content' }, slots.content()) : null]
       );
@@ -120,11 +133,17 @@ export const MiPagination = /* @__PURE__ */ defineComponent({
     pageSize: { type: Number, default: 10 },
     siblings: { type: Number, default: 1 },
     showEdges: { type: Boolean, default: true },
+    showArrows: { type: Boolean, default: true },
     showInfo: { type: Boolean, default: true },
+    infoFormat: { type: String as PropType<MiPaginationInfoFormat>, default: 'range' },
+    infoPosition: { type: String as PropType<MiPaginationInfoPosition>, default: 'start' },
     showPageSize: { type: Boolean, default: false },
     pageSizeOptions: { type: Array as PropType<number[]>, default: () => [10, 20, 50, 100] },
     compact: { type: Boolean, default: false },
+    scrollable: { type: Boolean, default: false },
     size: { type: String as PropType<MiPaginationSize>, default: 'md' },
+    shape: { type: String as PropType<MiPaginationShape>, default: 'rounded' },
+    itemStatuses: { type: Object as PropType<Record<number, MiPaginationItemStatus>>, default: () => ({}) },
   },
   emits: ['update:modelValue', 'page-change'],
   setup(props, { emit, attrs }) {
@@ -132,16 +151,22 @@ export const MiPagination = /* @__PURE__ */ defineComponent({
     return () =>
       h('mi-pagination', {
         ...attrs,
-        page: props.modelValue,
-        total: props.total,
-        pageSize: props.pageSize,
-        siblings: props.siblings,
-        showEdges: props.showEdges,
-        showInfo: props.showInfo,
-        showPageSize: props.showPageSize,
+        '.page': props.modelValue,
+        '.total': props.total,
+        '.pageSize': props.pageSize,
+        '.siblings': props.siblings,
+        '.showEdges': props.showEdges,
+        '.showArrows': props.showArrows,
+        '.showInfo': props.showInfo,
+        'info-format': props.infoFormat,
+        'info-position': props.infoPosition,
+        '.showPageSize': props.showPageSize,
         '.pageSizeOptions': props.pageSizeOptions,
-        compact: props.compact,
+        '.compact': props.compact,
+        '.scrollable': props.scrollable,
         size: props.size,
+        shape: props.shape,
+        '.itemStatuses': props.itemStatuses,
         'onMi-page-change': (e: Event) => {
           const detail = (e as CustomEvent<MiPaginationChangeDetail>).detail;
           emit('update:modelValue', detail.page);

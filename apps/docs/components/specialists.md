@@ -207,7 +207,7 @@ Zero-dependency interactive specialist components engineered for **Angular 19**,
 
 - **`<mi-qr-code>`** — ISO/IEC 18004 vector QR encoder (Versions 1–40), rounded-dot orbital styling, automatic `>= Q` error-correction boost when a logo is embedded, guaranteed high-contrast light quiet zone in Dark Mode, and PNG/SVG export.
 - **`<mi-signature-pad>`** — Retina DPR-scaled vector-stroke canvas with `touch-action: none`, smooth Bézier SVG/PNG export, ink color swatches, `Ctrl+Z` undo, and an accessible **"Type signature"** mode.
-- **`<mi-kanban>`** — Multi-column sprint board with desktop Drag-and-Drop, `Alt+Arrow` keyboard movement + `aria-live` announcements, accessible Tap-to-Move floating menu, WIP limits, and automatic mobile column tabs (`<= 680px`).
+- **`<mi-kanban>`** — Multi-column sprint board with desktop Drag-and-Drop, `Alt+Arrow` keyboard movement + `aria-live` announcements, accessible Tap-to-Move floating menu, WIP limits, and automatic mobile column tabs (`@container <= 560px`).
 
 ---
 
@@ -399,7 +399,7 @@ Copy and paste a complete working example into your **Angular 19**, **React 18/1
 | --- | --- | --- | --- |
 | `columns` | `MiKanbanColumn[]` | `[]` | Column definitions (`id`, `title`, optional `accent` & WIP `limit`) |
 | `cards` | `MiKanbanCard[]` | `[]` | Card array (`id`, `columnId`, `title`, `priority`, `tags`, `dueDate`, `assignee`, `coverUrl`) |
-| `mobileView` (`mobile-view`) | `'tabs' \| 'scroll'` | `'tabs'` | Responsive mobile strategy below `680px` |
+| `mobileView` (`mobile-view`) | `'tabs' \| 'scroll'` | `'tabs'` | Responsive mobile strategy below `560px` container width |
 | `showAddCard` (`show-add-card`) | `boolean` | `true` | Shows `+ Add card` trigger per column |
 | `mi-card-move` | `MiKanbanMoveDetail` | — | Fired on DnD, `Alt+Arrow` keyboard move, tap-to-move menu, or `moveCard()` |
 | `mi-card-click` / `mi-add-click` | CustomEvent | — | Fired when inspecting a card or clicking `+ Add card` |
@@ -407,7 +407,8 @@ Copy and paste a complete working example into your **Angular 19**, **React 18/1
 <style scoped>
 .m5-qr-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 20px;
   align-items: center;
 }

@@ -4,6 +4,7 @@ import { sanitizeUrl } from '@mimas-ui/core';
 import { autoUpdateFloating } from '../internal/floating.js';
 import { pushOverlay } from '../internal/overlay-stack.js';
 import { sanitizeCssBackground, sanitizeCssColor } from '../internal/safe-css.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 
 export type MiKanbanPriority = 'low' | 'medium' | 'high' | 'urgent';
 export type MiKanbanTagTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
@@ -82,15 +83,27 @@ const PRIORITY_LABEL: Record<MiKanbanPriority, string> = {
  * 2. Keyboard Move (`Alt+ArrowLeft/Right` across columns, `Alt+ArrowUp/Down` reorder) with `aria-live` announcements
  * 3. Accessible Tap-to-Move floating menu (`floating.ts` + `overlay-stack.ts`) for touch & mobile users
  *
- * Responsive mobile switcher tabs (`<= 680px`) prevent horizontal overflow on 360–430px viewports.
+ * Responsive mobile switcher tabs (`@container (max-width: 560px)`) prevent horizontal overflow on 360–430px viewports and narrow dashboard containers.
  */
 export class MiKanbanElement extends LitElement {
   static styles = css`
     :host {
       display: block;
+      width: 100%;
       font-family: var(--mi-font-family, 'Inter', system-ui, sans-serif);
       color: var(--mi-text, #0f172a);
       max-width: 100%;
+      min-width: 0;
+    }
+
+    .mi-kanban-container {
+      container-type: inline-size;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .mi-kanban-layout {
+      width: 100%;
       min-width: 0;
     }
 
@@ -155,7 +168,7 @@ export class MiKanbanElement extends LitElement {
 
     .mi-board {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 14px;
       align-items: start;
       width: 100%;
@@ -516,30 +529,27 @@ export class MiKanbanElement extends LitElement {
       cursor: not-allowed;
     }
 
-    @media (max-width: 680px) {
-      :host([mobile-view='tabs']) .mi-mobile-tabs,
-      :host(:not([mobile-view])) .mi-mobile-tabs {
+    @container (max-width: 560px) {
+      .mi-mv--tabs .mi-mobile-tabs {
         display: flex;
       }
 
-      :host([mobile-view='tabs']) .mi-board,
-      :host(:not([mobile-view])) .mi-board {
+      .mi-mv--tabs .mi-board {
         grid-template-columns: minmax(0, 1fr);
       }
 
-      :host([mobile-view='tabs']) .mi-col[data-mobile-hidden='true'],
-      :host(:not([mobile-view])) .mi-col[data-mobile-hidden='true'] {
+      .mi-mv--tabs .mi-col[data-mobile-hidden='true'] {
         display: none;
       }
 
-      :host([mobile-view='scroll']) .mi-board {
+      .mi-mv--scroll .mi-board {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         padding-bottom: 8px;
       }
 
-      :host([mobile-view='scroll']) .mi-col {
+      .mi-mv--scroll .mi-col {
         flex: 0 0 84%;
         scroll-snap-align: start;
       }
@@ -562,7 +572,7 @@ export class MiKanbanElement extends LitElement {
   @property({ attribute: false }) columns: MiKanbanColumn[] = [];
   @property({ attribute: false }) cards: MiKanbanCard[] = [];
   @property({ type: String, attribute: 'mobile-view', reflect: true }) mobileView: MiKanbanMobileView = 'tabs';
-  @property({ type: Boolean, attribute: 'show-add-card' }) showAddCard = true;
+  @property({ attribute: 'show-add-card', converter: defaultTrueBooleanConverter }) showAddCard = true;
   @property({ type: Boolean, reflect: true }) readonly = false;
   @property({ type: String, attribute: 'board-label' }) boardLabel = 'Kanban board';
 
@@ -1052,83 +1062,88 @@ export class MiKanbanElement extends LitElement {
   render() {
     const cols = this.safeColumns;
     const activeMobile = this.resolvedMobileColId;
+    const mvClass = this.mobileView === 'scroll' ? 'mi-mv--scroll' : 'mi-mv--tabs';
 
     return html`
       <div part="base" role="region" aria-label=${this.boardLabel}>
         <div role="status" aria-live="polite" class="sr-only">${this.liveAnnouncement}</div>
 
-        ${cols.length > 1
-          ? html`
-              <div class="mi-mobile-tabs" role="group" aria-label="Board columns">
-                ${cols.map((col) => {
-                  const count = this.cardsForColumn(col.id).length;
-                  const selected = col.id === activeMobile;
-                  return html`
-                    <button
-                      type="button"
-                      class="mi-mobile-tab"
-                      aria-pressed=${String(selected)}
-                      @click=${() => {
-                        this.activeMobileColId = col.id;
-                      }}
-                    >
-                      <span>${col.title}</span>
-                      <span>${count}</span>
-                    </button>
-                  `;
-                })}
-              </div>
-            `
-          : nothing}
-
-        <div part="board" class="mi-board">
-          ${cols.map((col) => {
-            const colCards = this.cardsForColumn(col.id);
-            const overLimit = typeof col.limit === 'number' && col.limit > 0 && colCards.length > col.limit;
-            const isDropTarget = this.dropColumnId === col.id;
-            const safeAccent = sanitizeCssColor(col.accent, '');
-
-            return html`
-              <section
-                part="column"
-                class="mi-col ${isDropTarget ? 'mi-col--drop' : ''}"
-                data-column-id=${col.id}
-                data-mobile-hidden=${String(col.id !== activeMobile)}
-                aria-label="${col.title}, ${colCards.length} cards"
-                @dragover=${(e: DragEvent) => this.handleColumnDragOver(e, col.id)}
-                @drop=${(e: DragEvent) => this.handleColumnDrop(e, col.id)}
-              >
-                <div class="mi-col-accent" style=${safeAccent ? `background:${safeAccent}` : ''}></div>
-                <header class="mi-col-head">
-                  <div class="mi-col-title-wrap">
-                    <h3 class="mi-col-title">${col.title}</h3>
-                    <span class="mi-col-count ${overLimit ? 'mi-col-count--over' : ''}">
-                      ${col.limit ? `${colCards.length}/${col.limit}` : colCards.length}
-                    </span>
+        <div class="mi-kanban-container">
+          <div class="mi-kanban-layout ${mvClass}">
+            ${cols.length > 1
+              ? html`
+                  <div class="mi-mobile-tabs" role="group" aria-label="Board columns">
+                    ${cols.map((col) => {
+                      const count = this.cardsForColumn(col.id).length;
+                      const selected = col.id === activeMobile;
+                      return html`
+                        <button
+                          type="button"
+                          class="mi-mobile-tab"
+                          aria-pressed=${String(selected)}
+                          @click=${() => {
+                            this.activeMobileColId = col.id;
+                          }}
+                        >
+                          <span>${col.title}</span>
+                          <span>${count}</span>
+                        </button>
+                      `;
+                    })}
                   </div>
-                </header>
+                `
+              : nothing}
 
-                <div class="mi-col-list">
-                  ${colCards.length === 0
-                    ? html`<div class="mi-empty">No cards yet</div>`
-                    : colCards.map((card) => this.renderCard(card))}
-                </div>
+            <div part="board" class="mi-board">
+              ${cols.map((col) => {
+                const colCards = this.cardsForColumn(col.id);
+                const overLimit = typeof col.limit === 'number' && col.limit > 0 && colCards.length > col.limit;
+                const isDropTarget = this.dropColumnId === col.id;
+                const safeAccent = sanitizeCssColor(col.accent, '');
 
-                ${this.showAddCard && !this.readonly
-                  ? html`
-                      <button
-                        type="button"
-                        class="mi-add-btn"
-                        aria-label="Add card to ${col.title}"
-                        @click=${() => this.handleAddClick(col.id)}
-                      >
-                        + Add card
-                      </button>
-                    `
-                  : nothing}
-              </section>
-            `;
-          })}
+                return html`
+                  <section
+                    part="column"
+                    class="mi-col ${isDropTarget ? 'mi-col--drop' : ''}"
+                    data-column-id=${col.id}
+                    data-mobile-hidden=${String(col.id !== activeMobile)}
+                    aria-label="${col.title}, ${colCards.length} cards"
+                    @dragover=${(e: DragEvent) => this.handleColumnDragOver(e, col.id)}
+                    @drop=${(e: DragEvent) => this.handleColumnDrop(e, col.id)}
+                  >
+                    <div class="mi-col-accent" style=${safeAccent ? `background:${safeAccent}` : ''}></div>
+                    <header class="mi-col-head">
+                      <div class="mi-col-title-wrap">
+                        <h3 class="mi-col-title">${col.title}</h3>
+                        <span class="mi-col-count ${overLimit ? 'mi-col-count--over' : ''}">
+                          ${col.limit ? `${colCards.length}/${col.limit}` : colCards.length}
+                        </span>
+                      </div>
+                    </header>
+
+                    <div class="mi-col-list">
+                      ${colCards.length === 0
+                        ? html`<div class="mi-empty">No cards yet</div>`
+                        : colCards.map((card) => this.renderCard(card))}
+                    </div>
+
+                    ${this.showAddCard && !this.readonly
+                      ? html`
+                          <button
+                            type="button"
+                            class="mi-add-btn"
+                            aria-label="Add card to ${col.title}"
+                            @click=${() => this.handleAddClick(col.id)}
+                          >
+                            + Add card
+                          </button>
+                        `
+                      : nothing}
+                  </section>
+                `;
+              })}
+            </div>
+          </div>
         </div>
 
         ${this.renderMoveMenu()}

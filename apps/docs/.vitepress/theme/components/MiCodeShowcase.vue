@@ -128,7 +128,7 @@ async function copyActive(): Promise<void> {
     </div>
 
     <div class="mi-code-showcase__body">
-      <pre class="mi-workbench__pre"><code>{{ currentFile?.code }}</code></pre>
+      <pre class="mi-workbench__pre" tabindex="0" aria-label="Code example"><code>{{ currentFile?.code }}</code></pre>
     </div>
   </div>
 </template>

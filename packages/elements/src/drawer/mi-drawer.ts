@@ -2,6 +2,7 @@ import { LitElement, css, html } from 'lit';
 import { property } from 'lit/decorators.js';
 import { createFocusTrap } from '@mimas-ui/core';
 import { pushOverlay } from '../internal/overlay-stack.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 
 export type MiDrawerSide = 'right' | 'left' | 'top' | 'bottom';
 export type MiDrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
@@ -46,18 +47,18 @@ export class MiDrawerElement extends LitElement {
     }
 
     .mi-sheet--right {
-      height: 100vh;
       height: 100dvh;
-      max-width: 92vw;
+      max-width: min(92vw, 100%);
+      padding-right: env(safe-area-inset-right, 0px);
       border-right: none;
       border-radius: var(--mi-radius-xl, 16px) 0 0 var(--mi-radius-xl, 16px);
       animation: mi-slide-right 220ms cubic-bezier(0.2, 0.9, 0.25, 1);
     }
 
     .mi-sheet--left {
-      height: 100vh;
       height: 100dvh;
-      max-width: 92vw;
+      max-width: min(92vw, 100%);
+      padding-left: env(safe-area-inset-left, 0px);
       border-left: none;
       border-radius: 0 var(--mi-radius-xl, 16px) var(--mi-radius-xl, 16px) 0;
       animation: mi-slide-left 220ms cubic-bezier(0.2, 0.9, 0.25, 1);
@@ -65,7 +66,6 @@ export class MiDrawerElement extends LitElement {
 
     .mi-sheet--top {
       width: 100vw;
-      max-height: 85vh;
       max-height: 85dvh;
       border-top: none;
       border-radius: 0 0 var(--mi-radius-xl, 16px) var(--mi-radius-xl, 16px);
@@ -74,7 +74,6 @@ export class MiDrawerElement extends LitElement {
 
     .mi-sheet--bottom {
       width: 100vw;
-      max-height: 85vh;
       max-height: 85dvh;
       border-bottom: none;
       border-radius: var(--mi-radius-xl, 16px) var(--mi-radius-xl, 16px) 0 0;
@@ -90,8 +89,8 @@ export class MiDrawerElement extends LitElement {
     .mi-sheet--top.mi-size--sm, .mi-sheet--bottom.mi-size--sm { height: 240px; }
     .mi-sheet--top.mi-size--md, .mi-sheet--bottom.mi-size--md { height: 380px; }
     .mi-sheet--top.mi-size--lg, .mi-sheet--bottom.mi-size--lg { height: 540px; }
-    .mi-sheet--top.mi-size--xl, .mi-sheet--bottom.mi-size--xl { height: 72vh; height: 72dvh; }
-    .mi-sheet--top.mi-size--full, .mi-sheet--bottom.mi-size--full { height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; border-radius: 0; }
+    .mi-sheet--top.mi-size--xl, .mi-sheet--bottom.mi-size--xl { height: 72dvh; }
+    .mi-sheet--top.mi-size--full, .mi-sheet--bottom.mi-size--full { height: 100dvh; max-height: 100dvh; border-radius: 0; }
 
     .mi-header {
       display: flex;
@@ -147,6 +146,8 @@ export class MiDrawerElement extends LitElement {
       flex: 1;
       padding: 18px 20px;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       font-size: 0.875rem;
       line-height: 1.6;
       color: var(--mi-text-secondary, #334155);
@@ -154,6 +155,7 @@ export class MiDrawerElement extends LitElement {
 
     .mi-footer {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: flex-end;
       gap: 10px;
@@ -185,9 +187,9 @@ export class MiDrawerElement extends LitElement {
   @property({ type: String, reflect: true }) size: MiDrawerSize = 'md';
   @property({ type: String }) title = '';
   @property({ type: String }) description = '';
-  @property({ type: Boolean }) closable = true;
-  @property({ type: Boolean, attribute: 'close-on-backdrop' }) closeOnBackdrop = true;
-  @property({ type: Boolean, attribute: 'close-on-escape' }) closeOnEscape = true;
+  @property({ converter: defaultTrueBooleanConverter }) closable = true;
+  @property({ attribute: 'close-on-backdrop', converter: defaultTrueBooleanConverter }) closeOnBackdrop = true;
+  @property({ attribute: 'close-on-escape', converter: defaultTrueBooleanConverter }) closeOnEscape = true;
 
   private releaseFocusTrap?: () => void;
   private releaseOverlay?: () => void;

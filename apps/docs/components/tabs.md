@@ -54,3 +54,15 @@ Kobra-inspired animated tabs featuring a spring-eased **sliding active indicator
   :react-css="code.reactCss"
   :vue-sfc="code.vueSfc"
 />
+
+## API Reference
+
+| Prop / Event / Slot | Type | Default | Description |
+|---|---|---|---|
+| `tabs` | `MiTabItem[]` | `[]` | Array of `{ id, label, badge?, disabled?, content? }` tab descriptors |
+| `value` | `string` | `''` | Active tab `id` (supports Angular `[(value)]` two-way binding) |
+| `variant` | `'pill' \| 'underline'` | `'pill'` | Animated indicator style |
+| `bar-only` (`barOnly`) | `boolean` | `false` | Hides the `tabpanel` container completely for header-switcher tabs. Empty panels with no `content` or slotted nodes also auto-collapse with `0px` margin. |
+| `sound` | `boolean` | `false` | Enables optional subtle Web Audio switch feedback |
+| `mi-change` / `(valueChange)` | `CustomEvent<{ value, tab }>` / `string` | — | Emitted when the active tab changes (`(valueChange)` emits plain `string` in Angular) |
+| `slot="panel-<id>"` | named slot | — | Rich HTML or Mimas components rendered inside the active tab's panel |

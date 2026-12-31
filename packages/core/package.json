@@ -1,6 +1,6 @@
 {
   "name": "@mimas-ui/core",
-  "version": "0.2.0-beta.2",
+  "version": "0.2.0-beta.3",
   "description": "Framework-agnostic core utilities, ThemeController, Web Audio sound synth, and a11y helpers for Mimas UI",
   "license": "MIT",
   "publishConfig": { "access": "public" },

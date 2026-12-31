@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { property, state } from 'lit/decorators.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 
 export interface MiPasswordStrength {
   score: 0 | 1 | 2 | 3 | 4;
@@ -153,6 +154,25 @@ export class MiPasswordInputElement extends LitElement {
       font-size: 0.78rem;
       color: var(--mi-danger-text, #B91C1C);
     }
+
+    @media (pointer: coarse) {
+      .mi-input {
+        min-height: 44px;
+        padding-right: 48px;
+        font-size: 16px;
+      }
+
+      .mi-eye {
+        right: 2px;
+        width: 44px;
+        height: 44px;
+      }
+
+      .mi-gen-btn {
+        min-height: 36px;
+        padding: 6px 10px;
+      }
+    }
   `;
 
   @property({ type: String }) value = '';
@@ -160,8 +180,8 @@ export class MiPasswordInputElement extends LitElement {
   @property({ type: String }) placeholder = 'Enter strong password';
   @property({ type: String }) error = '';
   @property({ type: Number, attribute: 'min-length' }) minLength = 8;
-  @property({ type: Boolean, attribute: 'show-meter' }) showMeter = true;
-  @property({ type: Boolean, attribute: 'show-rules' }) showRules = true;
+  @property({ attribute: 'show-meter', converter: defaultTrueBooleanConverter }) showMeter = true;
+  @property({ attribute: 'show-rules', converter: defaultTrueBooleanConverter }) showRules = true;
   @property({ type: Boolean }) generatable = false;
   @property({ type: Boolean }) disabled = false;
 

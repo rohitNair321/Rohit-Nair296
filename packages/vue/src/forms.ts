@@ -32,6 +32,9 @@ export const MiButton = /* @__PURE__ */ defineComponent({
     type: { type: String as PropType<MiButtonType>, default: 'button' },
     disabled: { type: Boolean, default: false },
     loading: { type: Boolean, default: false },
+    pill: { type: Boolean, default: false },
+    iconOnly: { type: Boolean, default: false },
+    fullWidth: { type: Boolean, default: false },
     sound: { type: Boolean, default: false },
   },
   emits: ['click'],
@@ -47,6 +50,9 @@ export const MiButton = /* @__PURE__ */ defineComponent({
           type: props.type,
           disabled: props.disabled || undefined,
           loading: props.loading || undefined,
+          pill: props.pill || undefined,
+          'icon-only': props.iconOnly || undefined,
+          'full-width': props.fullWidth || undefined,
           sound: props.sound || undefined,
           'onMi-click': (e: Event) => emit('click', e),
         },
@@ -252,10 +258,16 @@ export const MiSelect = /* @__PURE__ */ defineComponent({
     error: { type: String, default: '' },
     size: { type: String as PropType<MiSelectSize>, default: 'md' },
     searchable: { type: Boolean, default: false },
+    creatable: { type: Boolean, default: false },
+    loading: { type: Boolean, default: false },
+    createLabel: { type: String, default: 'Create' },
+    loadingText: { type: String, default: 'Loading options...' },
+    emptyText: { type: String, default: 'No matching options' },
     clearable: { type: Boolean, default: false },
     disabled: { type: Boolean, default: false },
+    sound: { type: Boolean, default: false },
   },
-  emits: ['update:modelValue', 'update:values'],
+  emits: ['update:modelValue', 'update:values', 'search', 'create'],
   setup(props, { emit, attrs }) {
     defineMiSelect();
     return () =>
@@ -273,8 +285,14 @@ export const MiSelect = /* @__PURE__ */ defineComponent({
         error: props.error,
         size: props.size,
         searchable: props.searchable || undefined,
+        creatable: props.creatable || undefined,
+        loading: props.loading || undefined,
+        'create-label': props.createLabel,
+        'loading-text': props.loadingText,
+        'empty-text': props.emptyText,
         clearable: props.clearable || undefined,
         disabled: props.disabled || undefined,
+        sound: props.sound || undefined,
         'onMi-change': (e: Event) => {
           const val = (e as CustomEvent<{ value: string }>).detail?.value ?? '';
           emit('update:modelValue', val);
@@ -282,6 +300,12 @@ export const MiSelect = /* @__PURE__ */ defineComponent({
         'onMi-values-change': (e: Event) => {
           const vals = (e as CustomEvent<{ values: string[] }>).detail?.values ?? [];
           emit('update:values', vals);
+        },
+        'onMi-search': (e: Event) => {
+          emit('search', (e as CustomEvent<{ query: string }>).detail?.query ?? '', e);
+        },
+        'onMi-create': (e: Event) => {
+          emit('create', (e as CustomEvent<{ value: string; label: string; option: MiSelectOption }>).detail, e);
         },
       });
   },

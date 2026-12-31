@@ -260,6 +260,7 @@ export class MiAiComposer implements ControlValueAccessor, OnInit, OnChanges, On
   @Input({ transform: booleanAttribute }) listening = false;
 
   @Output() readonly miInput = new EventEmitter<CustomEvent<{ value: string }>>();
+  @Output() readonly valueChange = new EventEmitter<string>();
   @Output() readonly miSubmit = new EventEmitter<CustomEvent<MiAiComposerSubmitDetail>>();
   @Output() readonly miStop = new EventEmitter<Event>();
   @Output() readonly miAttach = new EventEmitter<Event>();
@@ -274,11 +275,13 @@ export class MiAiComposer implements ControlValueAccessor, OnInit, OnChanges, On
       this.value = ce.detail.value;
       this.onChangeFn(this.value);
       this.miInput.emit(ce);
+      this.valueChange.emit(this.value);
     };
     this.submitHandler = (e: Event) => {
       this.value = '';
       this.onChangeFn('');
       this.onTouchedFn();
+      this.valueChange.emit('');
       this.miSubmit.emit(e as CustomEvent<MiAiComposerSubmitDetail>);
     };
     this.stopHandler = (e: Event) => this.miStop.emit(e);
@@ -383,6 +386,7 @@ export class MiAiEditor implements ControlValueAccessor, OnInit, OnChanges, OnDe
   @Input({ transform: booleanAttribute }) readonly = false;
 
   @Output() readonly miChange = new EventEmitter<CustomEvent<MiAiEditorChangeDetail>>();
+  @Output() readonly valueChange = new EventEmitter<string>();
   @Output() readonly miAiRequest = new EventEmitter<CustomEvent<MiAiEditorRequestDetail>>();
 
   ngOnInit(): void {
@@ -393,6 +397,7 @@ export class MiAiEditor implements ControlValueAccessor, OnInit, OnChanges, OnDe
       this.onChangeFn(this.value);
       this.onTouchedFn();
       this.miChange.emit(ce);
+      this.valueChange.emit(this.value);
     };
     this.aiHandler = (e: Event) => this.miAiRequest.emit(e as CustomEvent<MiAiEditorRequestDetail>);
     this.host.addEventListener('mi-change', this.changeHandler);

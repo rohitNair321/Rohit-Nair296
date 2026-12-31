@@ -1,5 +1,6 @@
 import { LitElement, css, html } from 'lit';
 import { property } from 'lit/decorators.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 
 /**
  * Mimas UI Range Slider (`<mi-slider>`)
@@ -103,8 +104,8 @@ export class MiSliderElement extends LitElement {
   @property({ type: Number }) step = 1;
   @property({ type: String }) label = '';
   @property({ type: String }) unit = '';
-  @property({ type: Boolean, attribute: 'show-value' }) showValue = true;
-  @property({ type: Boolean, attribute: 'show-bounds' }) showBounds = true;
+  @property({ attribute: 'show-value', converter: defaultTrueBooleanConverter }) showValue = true;
+  @property({ attribute: 'show-bounds', converter: defaultTrueBooleanConverter }) showBounds = true;
   @property({ type: Boolean }) disabled = false;
 
   private onInput(e: Event): void {

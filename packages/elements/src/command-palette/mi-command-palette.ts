@@ -42,7 +42,7 @@ export class MiCommandPaletteElement extends LitElement {
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding: min(12vh, 96px) 16px 24px;
+      padding: min(12dvh, 96px) 16px 24px;
       box-sizing: border-box;
       animation: mi-cmd-fade 130ms ease;
     }
@@ -148,8 +148,8 @@ export class MiCommandPaletteElement extends LitElement {
       color: var(--mi-text-muted, #475569);
     }
 
-    @media (max-width: 640px) {
-      .mi-input { font-size: 1rem; }
+    @media (max-width: 640px), (pointer: coarse) {
+      .mi-input { font-size: 16px; }
     }
 
     .mi-esc {
@@ -165,6 +165,8 @@ export class MiCommandPaletteElement extends LitElement {
 
     .mi-list {
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       padding: 8px;
       display: flex;
       flex-direction: column;

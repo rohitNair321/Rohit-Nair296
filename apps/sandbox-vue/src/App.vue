@@ -17,16 +17,21 @@ import {
   MiCommandPalette,
   MiContextMenu,
   MiConversation,
+  MiCopyButton,
   MiDatePicker,
   MiDialog,
+  MiDiffViewer,
   MiDrawer,
   MiDropdownMenu,
+  MiEmptyState,
   MiFileUpload,
   MiGlowAreaChart,
   MiHoverCard,
   MiIcon,
+  MiIndicator,
   MiInput,
   MiKanban,
+  MiKbd,
   MiLineChart,
   MiNavMenu,
   MiOtpInput,
@@ -40,14 +45,19 @@ import {
   MiRadarChart,
   MiRadialScoreChart,
   MiSelect,
+  MiSidebar,
   MiSignaturePad,
   MiSlider,
   MiSparklineChart,
+  MiSplitPane,
+  MiStatCard,
   MiStepper,
   MiSwitch,
   MiTable,
   MiTagInput,
   MiTaskList,
+  MiTimeline,
+  MiTimer,
   getMimasTheme,
   miAlert,
   miToast,
@@ -166,7 +176,7 @@ async function triggerAlert() {
   <main class="shell">
     <header class="topbar">
       <div>
-        <h1>Mimas UI — Vue 3 Sandbox (58 Components · Phase M5)</h1>
+        <h1>Mimas UI — Vue 3 Sandbox (68 Components · Phase M7)</h1>
         <p>Live verification of <code>@mimas-ui/vue</code> + <code>@mimas-ui/charts</code> + <code>&lt;mi-table&gt;</code></p>
       </div>
       <div class="controls">
@@ -333,8 +343,45 @@ async function triggerAlert() {
         <MiSignaturePad label="Vue Signature" :height="140" />
       </MiCard>
       <MiCard>
-        <MiKanban :columns="[{ id: 'todo', title: 'To Do' }, { id: 'done', title: 'Done' }]" :cards="[{ id: 'v1', columnId: 'todo', title: 'Ship Phase M5' }]" />
+        <MiKanban :columns="[{ id: 'todo', title: 'To Do' }, { id: 'done', title: 'Done' }]" :cards="[{ id: 'v1', columnId: 'todo', title: 'Ship Phase M6' }]" />
       </MiCard>
+    </section>
+
+    <section class="stack">
+      <div class="row">
+        <MiCopyButton value="npm i @mimas-ui/vue" label="Copy CLI" />
+        <MiKbd :keys="['⌘', 'K']" />
+      </div>
+      <MiStatCard label="ATS Readiness" value="92%" delta="+14%" trend="up" comparison="vs baseline" />
+      <MiSplitPane height="260px">
+        <template #start>
+          <div style="padding: 12px;">
+            <MiTimeline :items="[{ id: '1', title: 'Week 1', status: 'completed' }, { id: '2', title: 'Week 2', status: 'active' }]" compact />
+          </div>
+        </template>
+        <template #end>
+          <div style="padding: 12px;">
+            <MiDiffViewer filename="resume.md" original="Old bullet" modified="Quantified bullet" max-height="180px" />
+          </div>
+        </template>
+      </MiSplitPane>
+      <MiEmptyState icon="sparkles" size="sm" title="No saved plans" description="Create your first plan." />
+      <div class="row" style="align-items: center;">
+        <MiTimer variant="pill" tone="success" :duration="3589" show-reset />
+        <MiIndicator :count="4" variant="danger" pulse>
+          <MiButton variant="ghost" size="sm" icon-only pill aria-label="Notifications">
+            <MiIcon name="bell" :size="18" />
+          </MiButton>
+        </MiIndicator>
+      </div>
+      <MiSidebar
+        brand-name="PrepAI"
+        height="220px"
+        active-id="mock"
+        :sections="[{ title: 'Nav', items: [{ id: 'home', label: 'Analysis', icon: 'home' }, { id: 'mock', label: 'Mock', icon: 'flame', badge: 'Live', badgeVariant: 'success' }] }]"
+      />
+      <MiPagination v-model="pagerPage" shape="circle" scrollable :show-arrows="false" :show-edges="false" info-format="page" info-position="end" :siblings="7" :total="14" :page-size="1" />
+      <MiProgress :value="60" tone="success" size="xs" flush />
     </section>
 
     <MiDrawer v-model="drawerOpen" side="right" title="Vue 3 Slide-Over Drawer">

@@ -3,7 +3,7 @@ import { property } from 'lit/decorators.js';
 
 export type MiProgressVariant = 'linear' | 'ring';
 export type MiProgressTone = 'primary' | 'success' | 'warning' | 'danger' | 'info';
-export type MiProgressSize = 'sm' | 'md' | 'lg';
+export type MiProgressSize = 'xs' | 'sm' | 'md' | 'lg';
 
 /**
  * Mimas UI Progress (`<mi-progress>`)
@@ -53,9 +53,16 @@ export class MiProgressElement extends LitElement {
       overflow: hidden;
     }
 
+    .mi-track--xs { height: 3px; }
     .mi-track--sm { height: 5px; }
     .mi-track--md { height: 8px; }
     .mi-track--lg { height: 12px; }
+
+    .mi-track--flush,
+    .mi-track--flush .mi-fill,
+    .mi-track--flush .mi-buffer {
+      border-radius: 0;
+    }
 
     .mi-buffer {
       position: absolute;
@@ -170,6 +177,7 @@ export class MiProgressElement extends LitElement {
   @property({ type: Boolean, attribute: 'show-value' }) showValue = false;
   @property({ type: Boolean }) indeterminate = false;
   @property({ type: Boolean }) striped = false;
+  @property({ type: Boolean, reflect: true }) flush = false;
   @property({ type: Number, attribute: 'ring-size' }) ringSize = 0;
 
   private get safeMax(): number {
@@ -193,7 +201,7 @@ export class MiProgressElement extends LitElement {
     const toneClass = `mi-tone--${this.tone}`;
 
     if (this.variant === 'ring') {
-      const rawPx = this.ringSize > 0 ? this.ringSize : this.size === 'sm' ? 24 : this.size === 'lg' ? 56 : 40;
+      const rawPx = this.ringSize > 0 ? this.ringSize : this.size === 'xs' ? 20 : this.size === 'sm' ? 24 : this.size === 'lg' ? 56 : 40;
       const px = Math.max(16, rawPx);
       const stroke = px <= 28 ? 3 : px >= 50 ? 5 : 4;
       const r = Math.max(1, (px - stroke) / 2);
@@ -245,7 +253,7 @@ export class MiProgressElement extends LitElement {
           : null}
         <div
           part="track"
-          class=${`mi-track mi-track--${this.size}`}
+          class=${`mi-track mi-track--${this.size} ${this.flush ? 'mi-track--flush' : ''}`}
           role="progressbar"
           aria-label=${this.label || 'Progress'}
           aria-valuemin="0"

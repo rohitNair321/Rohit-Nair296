@@ -64,6 +64,7 @@ export default defineConfig({
       {
         text: 'Layout & Navigation',
         items: [
+          { text: 'Session, Timer & App Shell (M7)', link: '/components/session-app-shell' },
           { text: 'Nav, Command & Progress (M2)', link: '/components/navigation-command' },
           { text: 'Card', link: '/components/card' },
           { text: 'Badge', link: '/components/badge' },
@@ -88,6 +89,7 @@ export default defineConfig({
       {
         text: 'Data, Pagination & Identity',
         items: [
+          { text: 'SaaS & AI Blocks (M6)', link: '/components/saas-ai-blocks' },
           { text: 'Interactive Specialists (M5)', link: '/components/specialists' },
           { text: 'AI-Native Suite (M4)', link: '/components/ai-studio' },
           { text: 'Calendar, DatePicker & CRM Table (M3)', link: '/components/calendar-crm-table' },

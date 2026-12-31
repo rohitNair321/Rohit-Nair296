@@ -37,6 +37,9 @@
 
   --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --vp-font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Left-anchored wide docs shell so enterprise components (Kanban, CRM Table, Split Pane) breathe */
+  --vp-sidebar-width: 244px;
 }
 
 .VPNavBarTitle .logo {
@@ -63,6 +66,58 @@
 
   .VPNavBar.has-sidebar .content-body {
     background: var(--vp-c-bg);
+  }
+
+  .VPDoc {
+    padding: 28px 20px 0 !important;
+  }
+
+  .VPDoc .container {
+    max-width: 100% !important;
+  }
+
+  .VPDoc .container > .content {
+    max-width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .VPDoc .content-container,
+  .VPDoc.has-aside .content-container {
+    max-width: 1180px !important;
+    margin: 0 !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .VPDoc .aside {
+    flex: 0 0 184px !important;
+    max-width: 184px !important;
+    padding-left: 16px !important;
+  }
+
+  .VPDoc .aside-container,
+  .VPDoc .aside-curtain {
+    width: 168px !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPSidebar,
+  .VPNavBar.has-sidebar .title {
+    padding-left: 32px !important;
+    width: var(--vp-sidebar-width) !important;
+  }
+
+  .VPNavBar.has-sidebar .content {
+    padding-right: 32px !important;
+    padding-left: var(--vp-sidebar-width) !important;
+  }
+
+  .VPNavBar.has-sidebar .divider,
+  .VPContent.has-sidebar {
+    padding-left: var(--vp-sidebar-width) !important;
+    padding-right: 0 !important;
   }
 }
 
@@ -131,6 +186,9 @@
  */
 .mi-showcase-card {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   margin: 20px 0;
   border-radius: 14px;
   border: 1px solid var(--mi-border, #E2E8F0);
@@ -207,6 +265,9 @@
 
 .mi-showcase-card__stage {
   padding: 24px 20px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   border-radius: 0 0 13px 13px;
   display: flex;
   flex-wrap: wrap;
@@ -215,6 +276,197 @@
   background-color: var(--mi-background);
   background-image: radial-gradient(rgba(148, 163, 184, 0.2) 1px, transparent 1px);
   background-size: 18px 18px;
+}
+
+.mi-showcase-card__stage > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Live Viewport Switcher (Desktop | Tablet 768px | Mobile 390px) */
+.mi-device-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--mi-border);
+  background: var(--mi-background);
+}
+
+.mi-device-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mi-text-muted);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.mi-device-btn:hover {
+  color: var(--mi-text);
+}
+
+.mi-device-btn.is-active {
+  background: var(--mi-primary-soft);
+  color: var(--mi-primary-text);
+  border-color: color-mix(in srgb, var(--mi-primary) 35%, transparent);
+}
+
+.mi-device-btn:focus-visible,
+.mi-device-frame__reset:focus-visible {
+  outline: 2px solid var(--mi-focus-ring, #A78BFA);
+  outline-offset: 2px;
+}
+
+@media (max-width: 959px) {
+  .mi-device-switcher {
+    display: none;
+  }
+}
+
+.mi-showcase-card__stage--framed {
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.mi-device-frame {
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 20px;
+  border: 2px solid var(--mi-border-strong, var(--mi-border));
+  background: var(--mi-background);
+  box-shadow: var(--mi-shadow-lg, 0 18px 40px rgb(15 23 42 / 14%));
+  overflow: visible;
+  transition: max-width 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.mi-device-frame--desktop {
+  max-width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mi-device-frame--tablet {
+  max-width: 768px;
+}
+
+.mi-device-frame--mobile {
+  max-width: 390px;
+  border-radius: 26px;
+}
+
+.mi-device-frame__chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--mi-border);
+  border-radius: 18px 18px 0 0;
+  background: var(--mi-surface-alt);
+}
+
+.mi-device-frame--mobile .mi-device-frame__chrome {
+  border-radius: 24px 24px 0 0;
+}
+
+.mi-device-frame__pill {
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--mi-border-strong, var(--mi-border));
+  flex-shrink: 0;
+}
+
+.mi-device-frame__meta {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--mi-text-muted);
+}
+
+.mi-device-frame__reset {
+  border: 1px solid var(--mi-border);
+  background: var(--mi-background);
+  color: var(--mi-text-secondary);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mi-device-frame__reset:hover {
+  border-color: var(--mi-primary);
+  color: var(--mi-primary-text);
+}
+
+.mi-device-frame__body {
+  padding: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  overflow-x: clip;
+  border-radius: 0 0 18px 18px;
+}
+
+.mi-device-frame--desktop > .mi-device-frame__body {
+  padding: 0;
+  overflow: visible;
+  border-radius: 0;
+}
+
+.mi-device-frame--mobile .mi-device-frame__body {
+  border-radius: 0 0 24px 24px;
+}
+
+.mi-device-frame--mobile .mi-m7-desktop-sidebar:not([mobile-open]) {
+  display: none;
+}
+
+.mi-device-frame__body > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (pointer: coarse) {
+  .mi-device-btn,
+  .mi-device-frame__reset {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mi-device-frame,
+  .mi-device-btn {
+    transition: none;
+  }
+}
+
+.mi-code-showcase {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.mi-code-showcase__body {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
 }
 
 /* Split Interactive Live Workbench (<MiLiveWorkbench>) */

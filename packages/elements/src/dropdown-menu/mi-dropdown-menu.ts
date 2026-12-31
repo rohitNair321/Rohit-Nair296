@@ -2,6 +2,7 @@ import { LitElement, css, html } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { autoUpdateFloating, type MiFloatingPlacement } from '../internal/floating.js';
 import { pushOverlay } from '../internal/overlay-stack.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 import {
   MENU_SHARED_STYLES,
   handleMenuKeyNavigation,
@@ -41,7 +42,7 @@ export class MiDropdownMenuElement extends LitElement {
   @property({ type: String }) placement: MiFloatingPlacement = 'bottom-start';
   @property({ type: Number }) offset = 6;
   @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, attribute: 'close-on-select' }) closeOnSelect = true;
+  @property({ attribute: 'close-on-select', converter: defaultTrueBooleanConverter }) closeOnSelect = true;
   @property({ type: String }) label = 'Actions menu';
 
   @state() private expandedSubId = '';

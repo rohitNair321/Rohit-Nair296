@@ -1,6 +1,7 @@
 import { LitElement, css, html, nothing, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { sanitizeUrl } from '@mimas-ui/core';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 
 export type MiConversationRole = 'user' | 'assistant' | 'system';
 export type MiToolCallStatus = 'running' | 'done' | 'error';
@@ -144,6 +145,8 @@ export class MiConversationElement extends LitElement {
 
     .mi-feed {
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -435,8 +438,8 @@ export class MiConversationElement extends LitElement {
   @property({ attribute: false }) messages: MiConversationMessage[] = [];
   @property({ type: String, attribute: 'max-height' }) maxHeight = '420px';
   @property({ type: String, attribute: 'empty-text' }) emptyText = 'Start a conversation below.';
-  @property({ type: Boolean, attribute: 'show-actions' }) showActions = true;
-  @property({ type: Boolean, attribute: 'auto-scroll' }) autoScroll = true;
+  @property({ attribute: 'show-actions', converter: defaultTrueBooleanConverter }) showActions = true;
+  @property({ attribute: 'auto-scroll', converter: defaultTrueBooleanConverter }) autoScroll = true;
 
   @state() private stickToBottom = true;
   @state() private copiedId = '';
