@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { property, state } from 'lit/decorators.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 
 export interface MiQuestionOption {
   id: string;
@@ -276,12 +277,12 @@ export class MiQuestionCardElement extends LitElement {
   @property({ attribute: false }) options: MiQuestionOption[] = [];
   @property({ attribute: false }) selectedIds: string[] = [];
   @property({ type: Boolean }) multiple = false;
-  @property({ type: Boolean, attribute: 'allow-custom' }) allowCustom = true;
+  @property({ attribute: 'allow-custom', converter: defaultTrueBooleanConverter }) allowCustom = true;
   @property({ type: String, attribute: 'custom-label' }) customLabel = 'Something else...';
   @property({ type: String, attribute: 'custom-placeholder' }) customPlaceholder = 'Describe your preference...';
   @property({ type: String, attribute: 'submit-label' }) submitLabel = 'Continue';
   @property({ type: String, attribute: 'skip-label' }) skipLabel = 'Skip';
-  @property({ type: Boolean, attribute: 'show-skip' }) showSkip = true;
+  @property({ attribute: 'show-skip', converter: defaultTrueBooleanConverter }) showSkip = true;
   @property({ type: String, attribute: 'custom-text' }) customText = '';
 
   @state() private customSelected = false;

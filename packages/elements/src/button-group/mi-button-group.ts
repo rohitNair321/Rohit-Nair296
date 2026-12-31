@@ -1,5 +1,6 @@
 import { LitElement, css, html } from 'lit';
 import { property } from 'lit/decorators.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 
 export type MiButtonGroupOrientation = 'horizontal' | 'vertical';
 
@@ -69,7 +70,7 @@ export class MiButtonGroupElement extends LitElement {
   `;
 
   @property({ type: String, reflect: true }) orientation: MiButtonGroupOrientation = 'horizontal';
-  @property({ type: Boolean, reflect: true }) attached = true;
+  @property({ reflect: true, converter: defaultTrueBooleanConverter }) attached = true;
   @property({ type: String }) label = 'Button group';
 
   override render() {

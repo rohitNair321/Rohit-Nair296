@@ -67,11 +67,26 @@ export class MiRadioGroupElement extends LitElement {
     }
 
     .mi-item--card {
-      flex: 1 1 180px;
       padding: 12px 14px;
       border-radius: var(--mi-radius-md, 8px);
       border: 1.5px solid var(--mi-border, #E2E8F0);
       background: var(--mi-background, #FFFFFF);
+      box-sizing: border-box;
+    }
+
+    .mi-options--horizontal .mi-item--card {
+      flex: 1 1 180px;
+    }
+
+    .mi-options--vertical .mi-item--card {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+
+    @media (pointer: coarse) {
+      .mi-item--card {
+        min-height: 44px;
+      }
     }
 
     .mi-item--card:hover:not(:disabled) {

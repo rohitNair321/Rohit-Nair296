@@ -39,7 +39,17 @@ export type MiIconName =
   | 'info'
   | 'warning'
   | 'error'
-  | 'external-link';
+  | 'external-link'
+  | 'panel-left-close'
+  | 'panel-left-open'
+  | 'menu'
+  | 'pause'
+  | 'play'
+  | 'rotate-ccw'
+  | 'clock'
+  | 'flame'
+  | 'chevron-left'
+  | 'arrow-left';
 
 export const MI_ICON_NAMES: MiIconName[] = [
   'profile', 'settings', 'login', 'logout', 'lock', 'unlock', 'shield', 'eye', 'eye-off',
@@ -47,6 +57,8 @@ export const MI_ICON_NAMES: MiIconName[] = [
   'download', 'upload', 'sparkles', 'chart', 'table', 'moon', 'sun', 'home',
   'folder', 'mail', 'calendar', 'filter', 'sliders', 'chevron-right', 'chevron-down',
   'arrow-right', 'info', 'warning', 'error', 'external-link',
+  'panel-left-close', 'panel-left-open', 'menu', 'pause', 'play', 'rotate-ccw',
+  'clock', 'flame', 'chevron-left', 'arrow-left',
 ];
 
 const ICON_PATHS: Record<MiIconName, ReturnType<typeof svg>> = {
@@ -88,10 +100,20 @@ const ICON_PATHS: Record<MiIconName, ReturnType<typeof svg>> = {
   warning: svg`<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>`,
   error: svg`<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>`,
   'external-link': svg`<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>`,
+  'panel-left-close': svg`<line x1="4" y1="6" x2="14" y2="6"/><line x1="4" y1="12" x2="12" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/><polyline points="20 8 16 12 20 16"/>`,
+  'panel-left-open': svg`<line x1="4" y1="6" x2="14" y2="6"/><line x1="4" y1="12" x2="12" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/><polyline points="16 8 20 12 16 16"/>`,
+  menu: svg`<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>`,
+  pause: svg`<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>`,
+  play: svg`<polygon points="6 4 20 12 6 20 6 4"/>`,
+  'rotate-ccw': svg`<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>`,
+  clock: svg`<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>`,
+  flame: svg`<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/>`,
+  'chevron-left': svg`<polyline points="15 18 9 12 15 6"/>`,
+  'arrow-left': svg`<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>`,
 };
 
 /**
- * Mimas UI Icon (`<mi-icon>`) — 38 crisp zero-dependency vector SVG icons
+ * Mimas UI Icon (`<mi-icon>`) — 48 crisp zero-dependency vector SVG icons
  * with consistent 1.85px stroke weight that inherit `currentColor`.
  */
 export class MiIconElement extends LitElement {

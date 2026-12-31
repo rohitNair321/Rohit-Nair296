@@ -21,16 +21,21 @@ import {
   MiCommandPalette,
   MiContextMenu,
   MiConversation,
+  MiCopyButton,
   MiDatePicker,
   MiDialog,
+  MiDiffViewer,
   MiDrawer,
   MiDropdownMenu,
+  MiEmptyState,
   MiFileUpload,
   MiGlowAreaChart,
   MiHoverCard,
   MiIcon,
+  MiIndicator,
   MiInput,
   MiKanban,
+  MiKbd,
   MiLineChart,
   MiNavMenu,
   MiOtpInput,
@@ -45,11 +50,14 @@ import {
   MiRadialScoreChart,
   MiRadioGroup,
   MiSelect,
+  MiSidebar,
   MiSignaturePad,
   MiSkeleton,
   MiSlider,
   MiSparklineChart,
   MiSpinner,
+  MiSplitPane,
+  MiStatCard,
   MiStepper,
   MiSwitch,
   MiTable,
@@ -57,6 +65,8 @@ import {
   MiTagInput,
   MiTaskList,
   MiTextarea,
+  MiTimeline,
+  MiTimer,
   MiTooltip,
   getMimasTheme,
   miAlert,
@@ -123,6 +133,16 @@ import {
     MiQrCode,
     MiSignaturePad,
     MiKanban,
+    MiKbd,
+    MiCopyButton,
+    MiEmptyState,
+    MiStatCard,
+    MiTimeline,
+    MiSplitPane,
+    MiDiffViewer,
+    MiTimer,
+    MiIndicator,
+    MiSidebar,
     MiTable,
     MiBarBlocksChart,
     MiGlowAreaChart,
@@ -140,7 +160,7 @@ import {
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
         <div>
           <h1 style="margin: 0 0 6px;">Mimas UI — Angular 19 Sandbox (v0.2.0)</h1>
-          <mi-badge variant="success" pulse>58 Components · Phase M5 Interactive Specialists</mi-badge>
+          <mi-badge variant="success" pulse>68 Components · Phase M7 Session &amp; App Shell</mi-badge>
         </div>
         <mi-tooltip content="Switch Glacial Light / Abyssal Dark" placement="left">
           <mi-button variant="secondary" sound (miClick)="toggleTheme()">
@@ -291,7 +311,37 @@ import {
                 <mi-ai-editor label="AI Draft" value="<p>Select text to launch Ask AI.</p>" />
                 <mi-qr-code value="https://mimasui.dev/angular" variant="rounded" [size]="160" downloadable />
                 <mi-signature-pad label="Angular Signature" [height]="140" />
-                <mi-kanban [columns]="[{ id: 'todo', title: 'To Do' }, { id: 'done', title: 'Done' }]" [cards]="[{ id: 'a1', columnId: 'todo', title: 'Ship Phase M5' }]" />
+                <mi-kanban [columns]="[{ id: 'todo', title: 'To Do' }, { id: 'done', title: 'Done' }]" [cards]="[{ id: 'a1', columnId: 'todo', title: 'Ship Phase M6' }]" />
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                  <mi-copy-button value="npm i @mimas-ui/angular" label="Copy CLI" />
+                  <mi-kbd [keys]="['⌘', 'K']" />
+                </div>
+                <mi-stat-card label="ATS Readiness" value="92%" delta="+14%" trend="up" comparison="vs baseline" />
+                <mi-split-pane height="260px">
+                  <div slot="start" style="padding: 12px;">
+                    <mi-timeline [items]="[{ id: '1', title: 'Week 1', status: 'completed' }, { id: '2', title: 'Week 2', status: 'active' }]" compact />
+                  </div>
+                  <div slot="end" style="padding: 12px;">
+                    <mi-diff-viewer filename="resume.md" original="Old bullet" modified="Quantified bullet" maxHeight="180px" />
+                  </div>
+                </mi-split-pane>
+                <mi-empty-state icon="sparkles" size="sm" title="No saved plans" description="Create your first plan." />
+                <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                  <mi-timer variant="pill" tone="success" [duration]="3589" showReset />
+                  <mi-indicator [count]="4" variant="danger" pulse>
+                    <mi-button variant="ghost" size="sm" iconOnly pill aria-label="Notifications">
+                      <mi-icon name="bell" [size]="18" />
+                    </mi-button>
+                  </mi-indicator>
+                </div>
+                <mi-sidebar
+                  brandName="PrepAI"
+                  height="220px"
+                  activeId="mock"
+                  [sections]="[{ title: 'Nav', items: [{ id: 'home', label: 'Analysis', icon: 'home' }, { id: 'mock', label: 'Mock', icon: 'flame', badge: 'Live', badgeVariant: 'success' }] }]"
+                />
+                <mi-pagination shape="circle" scrollable [showArrows]="false" [showEdges]="false" infoFormat="page" infoPosition="end" [siblings]="7" [page]="pagerPage()" [total]="14" [pageSize]="1" (pageChange)="pagerPage.set($event)" />
+                <mi-progress [value]="60" tone="success" size="xs" flush />
               </div>
 
           <div slot="panel-forms">

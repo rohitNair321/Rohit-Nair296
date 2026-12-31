@@ -108,6 +108,12 @@ export class MiTextareaElement extends LitElement {
       font-family: var(--mi-font-mono, monospace);
       color: var(--mi-text-muted, #64748B);
     }
+
+    @media (pointer: coarse) {
+      .mi-native {
+        font-size: 16px;
+      }
+    }
   `;
 
   private readonly textareaId = `mi-ta-${Math.random().toString(36).slice(2, 9)}`;

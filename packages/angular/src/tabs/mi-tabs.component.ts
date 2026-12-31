@@ -37,7 +37,9 @@ export class MiTabs implements OnInit, OnChanges, OnDestroy {
   @Input() value = '';
   @Input() variant: MiTabsVariant = 'pill';
   @Input({ transform: booleanAttribute }) sound = false;
+  @Input({ transform: booleanAttribute }) barOnly = false;
 
+  @Output() readonly valueChange = new EventEmitter<string>();
   @Output() readonly miChange = new EventEmitter<CustomEvent<{ value: string; tab: MiTabItem }>>();
 
   ngOnInit(): void {
@@ -45,6 +47,7 @@ export class MiTabs implements OnInit, OnChanges, OnDestroy {
     this.changeHandler = (e: Event) => {
       const ce = e as CustomEvent<{ value: string; tab: MiTabItem }>;
       this.value = ce.detail.value;
+      this.valueChange.emit(this.value);
       this.miChange.emit(ce);
     };
     this.host.addEventListener('mi-change', this.changeHandler);
@@ -63,5 +66,6 @@ export class MiTabs implements OnInit, OnChanges, OnDestroy {
     this.host.value = this.value;
     this.host.variant = this.variant;
     this.host.sound = this.sound;
+    this.host.barOnly = this.barOnly;
   }
 }

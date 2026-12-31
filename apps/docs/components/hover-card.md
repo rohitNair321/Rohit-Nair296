@@ -24,7 +24,7 @@ Rich interactive detail popup revealed when hovering or keyboard-focusing a trig
 </div>
 </div>
 <p style="margin:0 0 10px;font-size:13px;color:var(--mi-text-secondary);">Engineering zero-override cross-framework UI primitives for Angular 19, React 19, and Vue 3.</p>
-<mi-badge variant="success" pulse>28 Components Live</mi-badge>
+<mi-badge variant="success" pulse>58 Components Live</mi-badge>
 </div>
 </mi-hover-card>
 
@@ -50,8 +50,11 @@ Rich interactive detail popup revealed when hovering or keyboard-focusing a trig
 
 | Prop / Slot | Type | Default | Description |
 |---|---|---|---|
-| `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'` | Popup position relative to trigger |
-| `width` | `string` | `'290px'` | Card width |
+| `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'` | Preferred popup position (auto-flips & clamps inside the viewport) |
+| `width` | `string` | `'290px'` | Max card width (automatically clamped to `calc(100vw - 16px)` on mobile) |
 | `open-delay` / `close-delay` | `number` | `160` / `200` | Delay in milliseconds for smooth cursor bridging |
+| `open-on-focus` (`openOnFocus`) | `boolean` | `true` | Opens card on keyboard focus; set `false` for hover-only behavior |
+| `disable-on-touch` (`disableOnTouch`) | `boolean` | `true` | Prevents sticky-open cards when tapping triggers on touchscreens |
+| Events | `mi-open-change` | — | Fires `{ open: boolean }` whenever the card opens or closes |
 | Slots | default, `content` | — | Trigger element & rich popup content |
-| CSS Variable | `--mi-z-popover` | `70` | Stack order token |
+| CSS Variable | `--mi-z-popover` | `1300` | Stack order token |

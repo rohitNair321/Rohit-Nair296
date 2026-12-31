@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { autoUpdateFloating } from '../internal/floating.js';
 import { pushOverlay } from '../internal/overlay-stack.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 
 export interface MiAiSuggestion {
   id: string;
@@ -307,8 +308,8 @@ export class MiAiComposerElement extends LitElement {
   @property({ attribute: false }) slashCommands: MiAiSuggestion[] = [];
   @property({ attribute: false }) mentions: MiAiSuggestion[] = [];
   @property({ attribute: false }) attachments: string[] = [];
-  @property({ type: Boolean, attribute: 'show-attach' }) showAttach = true;
-  @property({ type: Boolean, attribute: 'show-voice' }) showVoice = true;
+  @property({ attribute: 'show-attach', converter: defaultTrueBooleanConverter }) showAttach = true;
+  @property({ attribute: 'show-voice', converter: defaultTrueBooleanConverter }) showVoice = true;
   @property({ type: Boolean }) listening = false;
 
   @state() private popupMode: '' | '/' | '@' = '';

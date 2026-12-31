@@ -61,6 +61,7 @@ export class MiButtonElement extends LitElement {
       white-space: nowrap;
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       transition:
         background-color var(--mi-btn-transition),
@@ -89,8 +90,39 @@ export class MiButtonElement extends LitElement {
       font-size: 1rem;
     }
 
+    @media (pointer: coarse) {
+      .mi-btn--sm,
+      .mi-btn--md {
+        min-height: 44px;
+      }
+    }
+
     .mi-btn--pill {
       border-radius: var(--mi-radius-full, 9999px);
+    }
+
+    .mi-btn--icon-only {
+      padding: 0;
+    }
+
+    .mi-btn--icon-only.mi-btn--sm {
+      width: var(--mi-btn-height, 32px);
+    }
+
+    .mi-btn--icon-only.mi-btn--md {
+      width: var(--mi-btn-height, 40px);
+    }
+
+    .mi-btn--icon-only.mi-btn--lg {
+      width: var(--mi-btn-height, 48px);
+    }
+
+    @media (pointer: coarse) {
+      .mi-btn--icon-only.mi-btn--sm,
+      .mi-btn--icon-only.mi-btn--md {
+        min-width: 44px;
+        min-height: 44px;
+      }
     }
 
     /* Variants */
@@ -279,6 +311,9 @@ export class MiButtonElement extends LitElement {
   @property({ type: Boolean, reflect: true })
   pill = false;
 
+  @property({ type: Boolean, reflect: true, attribute: 'icon-only' })
+  iconOnly = false;
+
   @property({ type: Boolean, reflect: true, attribute: 'full-width' })
   fullWidth = false;
 
@@ -337,6 +372,7 @@ export class MiButtonElement extends LitElement {
       `mi-btn--${this.variant}`,
       `mi-btn--${this.size}`,
       this.pill ? 'mi-btn--pill' : '',
+      this.iconOnly ? 'mi-btn--icon-only' : '',
       this.loading ? 'mi-btn--loading' : '',
     ]
       .filter(Boolean)

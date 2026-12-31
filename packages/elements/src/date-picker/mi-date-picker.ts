@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { autoUpdateFloating, type MiFloatingPlacement } from '../internal/floating.js';
 import { pushOverlay } from '../internal/overlay-stack.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 import {
   addDaysIso,
   defineMiCalendar,
@@ -317,7 +318,7 @@ export class MiDatePickerElement extends LitElement {
   @property({ type: Boolean }) required = false;
   @property({ type: Boolean, reflect: true }) open = false;
   @property({ type: String }) placement: MiFloatingPlacement = 'bottom-start';
-  @property({ type: Boolean, attribute: 'close-on-select' }) closeOnSelect = true;
+  @property({ attribute: 'close-on-select', converter: defaultTrueBooleanConverter }) closeOnSelect = true;
   @property({ type: Number, attribute: 'week-starts-on' }) weekStartsOn: 0 | 1 = 0;
   @property({ type: String }) locale = 'en-US';
 

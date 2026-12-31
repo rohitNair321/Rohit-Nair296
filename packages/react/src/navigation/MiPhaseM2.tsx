@@ -123,6 +123,7 @@ export interface MiProgressProps extends React.HTMLAttributes<HTMLElement> {
   showValue?: boolean;
   indeterminate?: boolean;
   striped?: boolean;
+  flush?: boolean;
   ringSize?: number;
 }
 
@@ -138,6 +139,7 @@ export const MiProgress = /* @__PURE__ */ React.forwardRef<MiProgressElement, Mi
     showValue = false,
     indeterminate = false,
     striped = false,
+    flush = false,
     ringSize = 0,
     className,
     style,
@@ -166,8 +168,9 @@ export const MiProgress = /* @__PURE__ */ React.forwardRef<MiProgressElement, Mi
     el.showValue = showValue;
     el.indeterminate = indeterminate;
     el.striped = striped;
+    el.flush = flush;
     el.ringSize = ringSize;
-  }, [value, max, buffer, variant, tone, size, label, showValue, indeterminate, striped, ringSize]);
+  }, [value, max, buffer, variant, tone, size, label, showValue, indeterminate, striped, flush, ringSize]);
 
   return React.createElement('mi-progress', { ...rest, ref: setRef, class: className, style });
 });

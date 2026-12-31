@@ -60,6 +60,7 @@ export class MiRadioGroup implements ControlValueAccessor, OnInit, OnChanges, On
   @Output() readonly miChange = new EventEmitter<
     CustomEvent<{ value: string; option: MiRadioOption }>
   >();
+  @Output() readonly valueChange = new EventEmitter<string>();
 
   ngOnInit(): void {
     this.syncProps();
@@ -68,6 +69,7 @@ export class MiRadioGroup implements ControlValueAccessor, OnInit, OnChanges, On
       this.value = ce.detail.value;
       this.onChangeFn(this.value);
       this.miChange.emit(ce);
+      this.valueChange.emit(this.value);
     };
     this.blurHandler = () => this.onTouchedFn();
     this.host.addEventListener('mi-change', this.changeHandler);

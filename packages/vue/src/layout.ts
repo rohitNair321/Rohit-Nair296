@@ -118,6 +118,7 @@ export const MiTabs = /* @__PURE__ */ defineComponent({
     modelValue: { type: String, default: '' },
     tabs: { type: Array as PropType<MiTabItem[]>, default: () => [] },
     variant: { type: String as PropType<MiTabsVariant>, default: 'pill' },
+    barOnly: { type: Boolean, default: false },
   },
   emits: ['update:modelValue', 'change'],
   setup(props, { slots, emit, attrs }) {
@@ -130,6 +131,7 @@ export const MiTabs = /* @__PURE__ */ defineComponent({
           value: props.modelValue,
           '.tabs': props.tabs,
           variant: props.variant,
+          '.barOnly': props.barOnly,
           'onMi-change': (e: Event) => {
             const detail = (e as CustomEvent<{ value: string; tab: MiTabItem }>).detail;
             emit('update:modelValue', detail?.value ?? '');
@@ -146,13 +148,23 @@ export const MiTooltip = /* @__PURE__ */ defineComponent({
   props: {
     content: { type: String, default: '' },
     placement: { type: String as PropType<MiTooltipPlacement>, default: 'top' },
+    delay: { type: Number, default: 120 },
+    disabled: { type: Boolean, default: false },
+    disableOnTouch: { type: Boolean, default: true },
   },
   setup(props, { slots, attrs }) {
     defineMiTooltip();
     return () =>
       h(
         'mi-tooltip',
-        { ...attrs, content: props.content, placement: props.placement },
+        {
+          ...attrs,
+          content: props.content,
+          placement: props.placement,
+          '.delay': props.delay,
+          '.disabled': props.disabled,
+          '.disableOnTouch': props.disableOnTouch,
+        },
         slots.default?.()
       );
   },

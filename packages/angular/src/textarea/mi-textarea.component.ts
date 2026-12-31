@@ -63,6 +63,7 @@ export class MiTextarea implements ControlValueAccessor, OnInit, OnChanges, OnDe
 
   @Output() readonly miInput = new EventEmitter<CustomEvent<{ value: string }>>();
   @Output() readonly miChange = new EventEmitter<CustomEvent<{ value: string }>>();
+  @Output() readonly valueChange = new EventEmitter<string>();
   @Output() readonly miBlur = new EventEmitter<Event>();
 
   ngOnInit(): void {
@@ -72,12 +73,15 @@ export class MiTextarea implements ControlValueAccessor, OnInit, OnChanges, OnDe
       this.value = ce.detail.value;
       this.onChangeFn(this.value);
       this.miInput.emit(ce);
+      this.valueChange.emit(this.value);
     };
     this.changeHandler = (e: Event) => {
       const ce = e as CustomEvent<{ value: string }>;
+      const changed = ce.detail.value !== this.value;
       this.value = ce.detail.value;
       this.onChangeFn(this.value);
       this.miChange.emit(ce);
+      if (changed) this.valueChange.emit(this.value);
     };
     this.blurHandler = () => {
       this.onTouchedFn();

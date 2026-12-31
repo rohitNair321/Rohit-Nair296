@@ -33,6 +33,7 @@ export class MiTooltip implements OnInit, OnChanges {
   @Input() placement: MiTooltipPlacement = 'top';
   @Input({ transform: numberAttribute }) delay = 120;
   @Input({ transform: booleanAttribute }) disabled = false;
+  @Input({ transform: booleanAttribute }) disableOnTouch = true;
 
   ngOnInit(): void {
     this.sync();
@@ -47,5 +48,6 @@ export class MiTooltip implements OnInit, OnChanges {
     this.host.placement = this.placement;
     this.host.delay = this.delay;
     this.host.disabled = this.disabled;
+    this.host.disableOnTouch = this.disableOnTouch;
   }
 }

@@ -15,6 +15,7 @@ export interface MiButtonProps extends Omit<React.HTMLAttributes<HTMLElement>, '
   disabled?: boolean;
   loading?: boolean;
   pill?: boolean;
+  iconOnly?: boolean;
   fullWidth?: boolean;
   sound?: boolean;
   onClick?: (event: CustomEvent<{ originalEvent: MouseEvent }>) => void;
@@ -33,6 +34,7 @@ export const MiButton = /* @__PURE__ */ React.forwardRef<MiButtonElement, MiButt
     disabled = false,
     loading = false,
     pill = false,
+    iconOnly = false,
     fullWidth = false,
     sound = false,
     onClick,
@@ -78,6 +80,7 @@ export const MiButton = /* @__PURE__ */ React.forwardRef<MiButtonElement, MiButt
       disabled: disabled || undefined,
       loading: loading || undefined,
       pill: pill || undefined,
+      'icon-only': iconOnly || undefined,
       'full-width': fullWidth || undefined,
       sound: sound || undefined,
     },

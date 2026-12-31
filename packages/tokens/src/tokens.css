@@ -91,7 +91,7 @@
 
   [data-mi-mode='dark'],
   [data-mi-theme='dark'],
-  .dark {
+  :root.dark {
     --mi-primary: #7C3AED;        /* 5.70:1 with white on solid buttons */
     --mi-primary-hover: #8B5CF6;
     --mi-primary-active: #6D28D9;

@@ -91,6 +91,17 @@ export class MiOtpInputElement extends LitElement {
       25% { transform: translateX(-4px); }
       75% { transform: translateX(4px); }
     }
+
+    @media (max-width: 400px) {
+      .mi-cells {
+        gap: 6px;
+      }
+      .mi-cell {
+        width: 40px;
+        height: 46px;
+        font-size: 1.125rem;
+      }
+    }
   `;
 
   @property({ type: Number }) length = 6;

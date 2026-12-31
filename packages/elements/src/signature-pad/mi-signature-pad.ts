@@ -1,6 +1,7 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { property, query, state } from 'lit/decorators.js';
 import { sanitizeCssColor } from '../internal/safe-css.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 
 export interface MiSignaturePoint {
   x: number;
@@ -361,10 +362,10 @@ export class MiSignaturePadElement extends LitElement {
   @property({ type: String, attribute: 'pen-color' }) penColor = '#0F172A';
   @property({ type: Number, attribute: 'pen-width' }) penWidth = 2.5;
   @property({ attribute: false }) penColors: string[] = DEFAULT_COLORS;
-  @property({ type: Boolean, attribute: 'show-swatches' }) showSwatches = true;
-  @property({ type: Boolean, attribute: 'show-baseline' }) showBaseline = true;
-  @property({ type: Boolean, attribute: 'allow-type-mode' }) allowTypeMode = true;
-  @property({ type: Boolean, attribute: 'show-actions' }) showActions = true;
+  @property({ attribute: 'show-swatches', converter: defaultTrueBooleanConverter }) showSwatches = true;
+  @property({ attribute: 'show-baseline', converter: defaultTrueBooleanConverter }) showBaseline = true;
+  @property({ attribute: 'allow-type-mode', converter: defaultTrueBooleanConverter }) allowTypeMode = true;
+  @property({ attribute: 'show-actions', converter: defaultTrueBooleanConverter }) showActions = true;
   @property({ type: String, attribute: 'approve-label' }) approveLabel = 'Approve';
   @property({ type: Boolean, reflect: true }) disabled = false;
   @property({ type: Boolean, reflect: true }) readonly = false;

@@ -121,7 +121,7 @@ const compareSeries = [
 ## 2. Pie, Donut & Nightingale Rose + Activity Rings
 
 <MiDemoCard title="Pie / Donut / Rose & Concentric Activity Rings" show-controls>
-<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(290px, 1fr));gap:20px;width:100%;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(290px, 100%), 1fr));gap:20px;width:100%;">
 <div>
 <div style="display:flex;gap:6px;margin-bottom:10px;">
 <mi-button size="sm" :variant="pieVariant === 'donut' ? 'primary' : 'secondary'" @mi-click="pieVariant = 'donut'">Donut</mi-button>
@@ -170,7 +170,7 @@ OHLC Candlestick with bullish/bearish coloring, toggleable 5-period Moving Avera
 ## 4. Multi-Line Benchmark & Grouped / Stacked / Horizontal Bar
 
 <MiDemoCard title="Comparison Line Chart & Multi-Mode Bar Chart" show-controls>
-<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(295px, 1fr));gap:20px;width:100%;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(295px, 100%), 1fr));gap:20px;width:100%;">
 <div>
 <div style="display:flex;gap:6px;margin-bottom:10px;">
 <mi-button size="sm" :variant="lineSmooth ? 'primary' : 'secondary'" @mi-click="lineSmooth = !lineSmooth">{{ lineSmooth ? 'Smooth Curve' : 'Linear' }}</mi-button>
@@ -222,7 +222,7 @@ OHLC Candlestick with bullish/bearish coloring, toggleable 5-period Moving Avera
 </MiDemoCard>
 
 <MiDemoCard title="Radial Score Ring & Skill Radar" show-controls>
-<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:20px;align-items:start;width:100%;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr));gap:20px;align-items:start;width:100%;">
 <div>
 <mi-radial-score-chart
   chartTitle="ATS Match Readiness"
@@ -233,7 +233,7 @@ OHLC Candlestick with bullish/bearish coloring, toggleable 5-period Moving Avera
   height="245px"
 />
 <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:8px;">
-<input v-model.number="radialScore" type="range" min="10" max="100" style="width:140px;" />
+<input v-model.number="radialScore" type="range" min="10" max="100" aria-label="Adjust ATS Match Readiness score" style="width:140px;" />
 <mi-button size="sm" variant="soft" @mi-click="radialVariant = 'primary'">Primary</mi-button>
 <mi-button size="sm" variant="soft" @mi-click="radialVariant = 'success'">Success</mi-button>
 <mi-button size="sm" variant="soft" @mi-click="radialVariant = 'warning'">Warning</mi-button>

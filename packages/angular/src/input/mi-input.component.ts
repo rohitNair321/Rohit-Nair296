@@ -64,6 +64,7 @@ export class MiInput implements ControlValueAccessor, OnInit, OnChanges, OnDestr
 
   @Output() readonly miInput = new EventEmitter<CustomEvent<{ value: string }>>();
   @Output() readonly miChange = new EventEmitter<CustomEvent<{ value: string }>>();
+  @Output() readonly valueChange = new EventEmitter<string>();
   @Output() readonly miClear = new EventEmitter<Event>();
   @Output() readonly miBlur = new EventEmitter<Event>();
 
@@ -74,12 +75,15 @@ export class MiInput implements ControlValueAccessor, OnInit, OnChanges, OnDestr
       this.value = ce.detail.value;
       this.onChangeFn(this.value);
       this.miInput.emit(ce);
+      this.valueChange.emit(this.value);
     };
     this.changeHandler = (e: Event) => {
       const ce = e as CustomEvent<{ value: string }>;
+      const changed = ce.detail.value !== this.value;
       this.value = ce.detail.value;
       this.onChangeFn(this.value);
       this.miChange.emit(ce);
+      if (changed) this.valueChange.emit(this.value);
     };
     this.blurHandler = () => {
       this.onTouchedFn();

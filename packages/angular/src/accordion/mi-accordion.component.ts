@@ -42,6 +42,7 @@ export class MiAccordion implements OnInit, OnChanges, OnDestroy {
   @Output() readonly miChange = new EventEmitter<
     CustomEvent<{ openIds: string[]; toggledId: string; isOpen: boolean }>
   >();
+  @Output() readonly valueChange = new EventEmitter<string[]>();
 
   ngOnInit(): void {
     this.sync();
@@ -49,6 +50,7 @@ export class MiAccordion implements OnInit, OnChanges, OnDestroy {
       const ce = e as CustomEvent<{ openIds: string[]; toggledId: string; isOpen: boolean }>;
       this.value = ce.detail.openIds;
       this.miChange.emit(ce);
+      this.valueChange.emit(this.value);
     };
     this.host.addEventListener('mi-change', this.changeHandler);
   }

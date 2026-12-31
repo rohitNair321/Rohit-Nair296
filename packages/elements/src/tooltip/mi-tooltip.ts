@@ -1,110 +1,188 @@
-import { LitElement, html, css } from 'lit';
+import { LitElement, html, css, nothing } from 'lit';
 import { property, state } from 'lit/decorators.js';
+import { autoUpdateFloating } from '../internal/floating.js';
+import { pushOverlay } from '../internal/overlay-stack.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 
 export type MiTooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
 
 /**
  * Mimas UI Tooltip (`<mi-tooltip>`)
  *
- * Accessible hover & keyboard focus tooltip with `top/bottom/left/right` placement
- * and Escape dismissal.
+ * Accessible hover & desktop keyboard-focus tooltip powered by viewport-clamped
+ * `position: fixed` floating positioning (never clipped by `overflow: hidden`
+ * containers or overflowing mobile screens), Escape dismissal, and touch-tap guard.
  */
 export class MiTooltipElement extends LitElement {
   static styles = css`
     :host {
       display: inline-flex;
       position: relative;
+      max-width: 100%;
       font-family: var(--mi-font-family, 'Inter', system-ui, sans-serif);
     }
 
     .mi-trigger {
       display: inline-flex;
+      max-width: 100%;
     }
 
     .mi-tip {
-      position: absolute;
+      position: fixed;
+      top: 0;
+      left: 0;
       z-index: var(--mi-z-tooltip, 1200);
+      max-width: min(280px, calc(100vw - 16px));
       padding: 6px 10px;
       border-radius: 8px;
-      background: #0F172A;
-      color: #F8FAFC;
+      background: var(--mi-tooltip-bg, #0F172A);
+      color: var(--mi-tooltip-fg, #F8FAFC);
       border: 1px solid rgba(148, 163, 184, 0.24);
       font-size: 0.75rem;
       font-weight: 500;
-      line-height: 1.35;
-      white-space: nowrap;
+      line-height: 1.4;
+      white-space: normal;
+      overflow-wrap: break-word;
       pointer-events: none;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
-      opacity: 0;
-      transition: opacity 140ms ease, transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-sizing: border-box;
+      animation: mi-tip-in 130ms cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    .mi-tip--visible {
-      opacity: 1;
+    @keyframes mi-tip-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
-    .mi-tip--top {
-      bottom: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%) translateY(3px);
-    }
-    .mi-tip--top.mi-tip--visible {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .mi-tip--bottom {
-      top: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-3px);
-    }
-    .mi-tip--bottom.mi-tip--visible {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .mi-tip--left {
-      right: calc(100% + 8px);
-      top: 50%;
-      transform: translateY(-50%) translateX(3px);
-    }
-    .mi-tip--left.mi-tip--visible {
-      transform: translateY(-50%) translateX(0);
-    }
-
-    .mi-tip--right {
-      left: calc(100% + 8px);
-      top: 50%;
-      transform: translateY(-50%) translateX(-3px);
-    }
-    .mi-tip--right.mi-tip--visible {
-      transform: translateY(-50%) translateX(0);
+    @media (prefers-reduced-motion: reduce) {
+      .mi-tip { animation: none; }
     }
   `;
 
   private readonly tipId = `mi-tip-${Math.random().toString(36).slice(2, 9)}`;
   private timer?: ReturnType<typeof setTimeout>;
+  private lastTouchTime = 0;
+  private cleanupFloating?: () => void;
+  private cleanupOverlay?: () => void;
 
   @property({ type: String }) content = '';
   @property({ type: String, reflect: true }) placement: MiTooltipPlacement = 'top';
   @property({ type: Number }) delay = 120;
   @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ attribute: 'disable-on-touch', converter: defaultTrueBooleanConverter }) disableOnTouch = true;
 
   @state() private visible = false;
 
   override disconnectedCallback(): void {
-    if (this.timer) clearTimeout(this.timer);
+    this.clearTimer();
+    this.teardownFloating();
     super.disconnectedCallback();
+  }
+
+  override willUpdate(changed: Map<string, unknown>): void {
+    if ((changed.has('disabled') || changed.has('content')) && (this.disabled || !this.content)) {
+      this.clearTimer();
+      this.visible = false;
+    }
+  }
+
+  override updated(changed: Map<string, unknown>): void {
+    if (changed.has('visible')) {
+      if (this.visible) {
+        this.setupFloating();
+      } else {
+        this.teardownFloating();
+      }
+    } else if ((changed.has('placement') || changed.has('content')) && this.visible) {
+      this.rebindFloating();
+    }
+  }
+
+  private clearTimer(): void {
+    if (this.timer) {
+      clearTimeout(this.timer);
+      this.timer = undefined;
+    }
+  }
+
+  private isTouchEnvironment(): boolean {
+    if (Date.now() - this.lastTouchTime < 800) return true;
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+    return window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  }
+
+  private setupFloating(): void {
+    this.teardownFloating();
+    this.cleanupOverlay = pushOverlay(() => this.hide());
+    this.rebindFloating();
+  }
+
+  private rebindFloating(): void {
+    this.cleanupFloating?.();
+    this.cleanupFloating = undefined;
+    const trigger = this.shadowRoot?.querySelector<HTMLElement>('.mi-trigger');
+    const tip = this.shadowRoot?.querySelector<HTMLElement>('.mi-tip');
+    if (trigger && tip) {
+      this.cleanupFloating = autoUpdateFloating(trigger, tip, {
+        placement: this.placement,
+        offset: 8,
+        viewportPadding: 8,
+      });
+    }
+  }
+
+  private teardownFloating(): void {
+    this.cleanupFloating?.();
+    this.cleanupFloating = undefined;
+    this.cleanupOverlay?.();
+    this.cleanupOverlay = undefined;
+  }
+
+  private handlePointerDown(e: PointerEvent): void {
+    if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+      this.lastTouchTime = Date.now();
+      if (this.disableOnTouch && this.visible) this.hide();
+    } else if (e.pointerType === 'mouse') {
+      this.lastTouchTime = 0;
+    }
+  }
+
+  private handlePointerUp(e: PointerEvent): void {
+    if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+      this.lastTouchTime = Date.now();
+    }
+  }
+
+  private handlePointerEnter(e: PointerEvent): void {
+    if (e.pointerType === 'mouse') {
+      this.lastTouchTime = 0;
+      this.show();
+      return;
+    }
+    if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+      this.lastTouchTime = Date.now();
+      if (this.disableOnTouch) return;
+    }
+    if (this.disableOnTouch && this.isTouchEnvironment()) return;
+    this.show();
+  }
+
+  private handleFocusIn(): void {
+    if (this.disableOnTouch && this.isTouchEnvironment()) return;
+    this.show();
   }
 
   private show(): void {
     if (this.disabled || !this.content) return;
-    if (this.timer) clearTimeout(this.timer);
+    this.clearTimer();
+    const d = Number.isFinite(this.delay) ? Math.max(0, this.delay) : 120;
     this.timer = setTimeout(() => {
       this.visible = true;
-    }, this.delay);
+    }, d);
   }
 
   private hide(): void {
-    if (this.timer) clearTimeout(this.timer);
+    this.clearTimer();
     this.visible = false;
   }
 
@@ -113,28 +191,22 @@ export class MiTooltipElement extends LitElement {
   }
 
   override render() {
-    const cls = [
-      'mi-tip',
-      `mi-tip--${this.placement}`,
-      this.visible ? 'mi-tip--visible' : '',
-    ]
-      .filter(Boolean)
-      .join(' ');
-
     return html`
       <span
         class="mi-trigger"
-        aria-describedby=${this.visible ? this.tipId : ''}
-        @mouseenter=${this.show}
+        aria-describedby=${this.visible && this.content ? this.tipId : nothing}
+        @pointerdown=${this.handlePointerDown}
+        @pointerup=${this.handlePointerUp}
+        @pointerenter=${this.handlePointerEnter}
         @mouseleave=${this.hide}
-        @focusin=${this.show}
+        @focusin=${this.handleFocusIn}
         @focusout=${this.hide}
         @keydown=${this.onKeyDown}
       >
         <slot></slot>
       </span>
-      ${this.content
-        ? html`<span part="base" id=${this.tipId} role="tooltip" class=${cls}>${this.content}</span>`
+      ${this.visible && this.content
+        ? html`<span part="base" id=${this.tipId} role="tooltip" class="mi-tip">${this.content}</span>`
         : null}
     `;
   }

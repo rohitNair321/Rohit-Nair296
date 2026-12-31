@@ -38,7 +38,7 @@ const navSections: MiNavSection[] = [
     featured: [
       { id: 'docs', label: 'Documentation', description: 'Guides, API references and Try-It-Practically snippets' },
       { id: 'quickstart', label: 'Quickstart', description: 'Go from an empty folder to a multi-framework app in 5 min' },
-      { id: 'changelog', label: 'Changelog', description: 'Latest Phase M1 & M2 releases across 48 components', badge: 'New' },
+      { id: 'changelog', label: 'Changelog', description: 'Latest releases across 58 cross-framework components', badge: 'New' },
     ],
     gridTitle: 'Guides by Product',
     gridItems: [

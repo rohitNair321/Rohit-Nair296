@@ -73,6 +73,20 @@ export {
   MiSignaturePad,
   MiKanban,
 } from './specialists/mi-phase-m5.components';
+export {
+  MiKbd,
+  MiCopyButton,
+  MiEmptyState,
+  MiStatCard,
+  MiTimeline,
+  MiSplitPane,
+  MiDiffViewer,
+} from './blocks/mi-phase-m6.components';
+export {
+  MiTimer,
+  MiIndicator,
+  MiSidebar,
+} from './blocks/mi-phase-m7.components';
 
 export { miAlert, miToast } from '@mimas-ui/elements';
 
@@ -148,6 +162,10 @@ export type {
   MiBannerAlertVariant,
   MiBannerAlertAppearance,
   MiPaginationSize,
+  MiPaginationShape,
+  MiPaginationInfoFormat,
+  MiPaginationInfoPosition,
+  MiPaginationItemStatus,
   MiPaginationChangeDetail,
   MiIconName,
   MiAvatarSize,
@@ -213,6 +231,38 @@ export type {
   MiKanbanMoveDetail,
   MiKanbanCardClickDetail,
   MiKanbanAddClickDetail,
+  MiKbdSize,
+  MiKbdVariant,
+  MiCopyButtonVariant,
+  MiCopyButtonSize,
+  MiCopyDetail,
+  MiEmptyStateIcon,
+  MiEmptyStateSize,
+  MiEmptyStateVariant,
+  MiStatTrend,
+  MiStatCardVariant,
+  MiTimelineStatus,
+  MiTimelineAlign,
+  MiTimelineItem,
+  MiTimelineItemClickDetail,
+  MiSplitOrientation,
+  MiSplitResizeDetail,
+  MiDiffMode,
+  MiTimerMode,
+  MiTimerVariant,
+  MiTimerSize,
+  MiTimerTone,
+  MiTimerState,
+  MiTimerUrgency,
+  MiTimerTickDetail,
+  MiTimerStateChangeDetail,
+  MiIndicatorVariant,
+  MiIndicatorPosition,
+  MiIndicatorSize,
+  MiSidebarBadgeVariant,
+  MiSidebarItem,
+  MiSidebarSection,
+  MiSidebarSelectDetail,
 } from '@mimas-ui/elements';
 
 export type {

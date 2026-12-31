@@ -280,6 +280,7 @@ export class MiSelectElement extends LitElement {
       top: 0;
       left: 0;
       z-index: var(--mi-z-dropdown, 1100);
+      max-width: calc(100vw - 16px);
       border-radius: var(--mi-radius-lg, 12px);
       border: 1px solid var(--mi-border, #E2E8F0);
       background: var(--mi-surface, #FFFFFF);
@@ -324,14 +325,37 @@ export class MiSelectElement extends LitElement {
     }
 
     .mi-list {
-      max-height: 240px;
+      max-height: min(240px, 45dvh);
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
       scrollbar-color: var(--mi-border-strong, #CBD5E1) transparent;
       padding: 6px;
       display: flex;
       flex-direction: column;
       gap: 2px;
+    }
+
+    @media (pointer: coarse) {
+      .mi-trigger--sm,
+      .mi-trigger--md {
+        min-height: 44px;
+      }
+
+      .mi-search {
+        height: 42px;
+        font-size: 16px;
+      }
+
+      .mi-clear-btn {
+        min-width: 36px;
+        min-height: 36px;
+      }
+
+      .mi-option {
+        min-height: 44px;
+      }
     }
 
     .mi-option {
@@ -412,6 +436,67 @@ export class MiSelectElement extends LitElement {
       color: var(--mi-text-muted, #64748B);
     }
 
+    .mi-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 12px;
+      font-size: 0.8125rem;
+      color: var(--mi-text-muted, #475569);
+    }
+
+    .mi-spin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 2px solid var(--mi-border-strong, #CBD5E1);
+      border-top-color: var(--mi-primary, #7C3AED);
+      animation: mi-sel-spin 0.7s linear infinite;
+    }
+
+    @keyframes mi-sel-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .mi-create-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: none;
+      border-top: 1px dashed var(--mi-border, #E2E8F0);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--mi-primary-text, #6D28D9);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .mi-create-btn:hover,
+    .mi-create-btn--active {
+      background: var(--mi-primary-soft, #EDE9FE);
+    }
+
+    .mi-create-btn:focus-visible {
+      outline: 2px solid var(--mi-focus-ring, #A78BFA);
+      outline-offset: -2px;
+    }
+
+    @media (pointer: coarse) {
+      .mi-create-btn {
+        min-height: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mi-spin-dot { animation-duration: 2s; }
+    }
+
     .mi-hint {
       font-size: 0.75rem;
       color: var(--mi-text-muted, #64748B);
@@ -441,6 +526,10 @@ export class MiSelectElement extends LitElement {
   @property({ type: String }) error = '';
   @property({ type: String, reflect: true }) size: MiSelectSize = 'md';
   @property({ type: Boolean, reflect: true }) searchable = false;
+  @property({ type: Boolean, reflect: true }) creatable = false;
+  @property({ type: Boolean, reflect: true }) loading = false;
+  @property({ type: String, attribute: 'create-label' }) createLabel = 'Create';
+  @property({ type: String, attribute: 'loading-text' }) loadingText = 'Loading options...';
   @property({ type: Boolean, reflect: true }) clearable = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
   @property({ type: Boolean, reflect: true }) sound = false;
@@ -449,6 +538,7 @@ export class MiSelectElement extends LitElement {
   @state() private open = false;
   @state() private query = '';
   @state() private activeIndex = -1;
+  @state() private createdOptions: MiSelectOption[] = [];
 
   private releaseOverlay?: () => void;
   private cleanupFloating?: () => void;
@@ -479,10 +569,19 @@ export class MiSelectElement extends LitElement {
     super.disconnectedCallback();
   }
 
+  private get resolvedOptions(): MiSelectOption[] {
+    const base = Array.isArray(this.options) ? this.options : [];
+    if (this.createdOptions.length === 0) return base;
+    const seen = new Set(base.map((o) => o.value));
+    const extras = this.createdOptions.filter((o) => !seen.has(o.value));
+    return extras.length > 0 ? [...base, ...extras] : base;
+  }
+
   private get filteredOptions(): MiSelectOption[] {
+    const all = this.resolvedOptions;
     const q = this.query.trim().toLowerCase();
-    if (!q) return this.options;
-    return this.options.filter(
+    if (!q) return all;
+    return all.filter(
       (o) =>
         o.label.toLowerCase().includes(q) ||
         (o.description && o.description.toLowerCase().includes(q)) ||
@@ -491,12 +590,12 @@ export class MiSelectElement extends LitElement {
   }
 
   private get selectedOption(): MiSelectOption | undefined {
-    return this.options.find((o) => o.value === this.value);
+    return this.resolvedOptions.find((o) => o.value === this.value);
   }
 
   private get selectedOptions(): MiSelectOption[] {
     const set = new Set(this.values ?? []);
-    return this.options.filter((o) => set.has(o.value));
+    return this.resolvedOptions.filter((o) => set.has(o.value));
   }
 
   private toggleOpen(): void {
@@ -513,10 +612,11 @@ export class MiSelectElement extends LitElement {
     this.query = '';
     this.releaseOverlay?.();
     this.releaseOverlay = pushOverlay(() => this.closePanel(true));
+    const all = this.resolvedOptions;
     const idx = this.multiple
-      ? this.options.findIndex((o) => (this.values ?? []).includes(o.value) && !o.disabled)
-      : this.options.findIndex((o) => o.value === this.value && !o.disabled);
-    this.activeIndex = idx >= 0 ? idx : this.options.findIndex((o) => !o.disabled);
+      ? all.findIndex((o) => (this.values ?? []).includes(o.value) && !o.disabled)
+      : all.findIndex((o) => o.value === this.value && !o.disabled);
+    this.activeIndex = idx >= 0 ? idx : all.findIndex((o) => !o.disabled);
     void this.updateComplete.then(() => {
       if (!this.open || !this.isConnected) return;
       const trigger = this.shadowRoot?.querySelector<HTMLElement>('.mi-trigger');
@@ -529,7 +629,7 @@ export class MiSelectElement extends LitElement {
           matchWidth: true,
         });
       }
-      if (this.searchable) {
+      if (this.searchable || this.creatable) {
         this.shadowRoot?.querySelector<HTMLInputElement>('.mi-search')?.focus();
       }
     });
@@ -565,6 +665,34 @@ export class MiSelectElement extends LitElement {
         detail: { value: nextValues[0] ?? '', values: nextValues, option: opts[0], options: opts },
       })
     );
+  }
+
+  private get canCreateCurrentQuery(): boolean {
+    if (!this.creatable) return false;
+    const trimmed = this.query.trim();
+    if (!trimmed) return false;
+    const lower = trimmed.toLowerCase();
+    return !this.resolvedOptions.some(
+      (o) => o.label.toLowerCase() === lower || o.value.toLowerCase() === lower
+    );
+  }
+
+  private handleCreateOption(): void {
+    const trimmed = this.query.trim();
+    if (!trimmed) return;
+    const created: MiSelectOption = { value: trimmed, label: trimmed };
+    if (!this.createdOptions.some((o) => o.value === created.value)) {
+      this.createdOptions = [...this.createdOptions, created];
+    }
+    this.dispatchEvent(
+      new CustomEvent('mi-create', {
+        bubbles: true,
+        composed: true,
+        detail: { value: trimmed, label: trimmed, option: created },
+      })
+    );
+    this.query = '';
+    this.selectOption(created);
   }
 
   private selectOption(opt: MiSelectOption): void {
@@ -641,6 +769,9 @@ export class MiSelectElement extends LitElement {
     }
 
     const list = this.filteredOptions;
+    const showCreate = !this.loading && this.canCreateCurrentQuery;
+    const totalSelectable = list.length + (showCreate ? 1 : 0);
+
     if (event.key === 'Escape') {
       event.preventDefault();
       this.closePanel(true);
@@ -649,12 +780,16 @@ export class MiSelectElement extends LitElement {
 
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
-      if (list.length === 0) return;
+      if (totalSelectable === 0) return;
       const step = event.key === 'ArrowDown' ? 1 : -1;
       let next = this.activeIndex;
-      for (let tries = 0; tries < list.length; tries++) {
-        next = (next + step + list.length) % list.length;
-        if (!list[next].disabled) {
+      for (let tries = 0; tries < totalSelectable; tries++) {
+        next = (next + step + totalSelectable) % totalSelectable;
+        if (next === list.length && showCreate) {
+          this.activeIndex = next;
+          break;
+        }
+        if (list[next] && !list[next].disabled) {
           this.activeIndex = next;
           break;
         }
@@ -662,9 +797,20 @@ export class MiSelectElement extends LitElement {
       return;
     }
 
-    if (event.key === 'Enter' && this.activeIndex >= 0 && list[this.activeIndex]) {
-      event.preventDefault();
-      this.selectOption(list[this.activeIndex]);
+    if (event.key === 'Enter') {
+      const activeEl = this.shadowRoot?.activeElement as HTMLElement | null;
+      if (activeEl?.tagName === 'BUTTON' && !activeEl.classList.contains('mi-combobox-btn')) {
+        return;
+      }
+      if (showCreate && (this.activeIndex === list.length || list.length === 0)) {
+        event.preventDefault();
+        this.handleCreateOption();
+        return;
+      }
+      if (this.activeIndex >= 0 && list[this.activeIndex]) {
+        event.preventDefault();
+        this.selectOption(list[this.activeIndex]);
+      }
     }
   }
 
@@ -745,7 +891,7 @@ export class MiSelectElement extends LitElement {
               aria-label=${!this.label ? valueSummary : nothing}
               aria-expanded=${this.open ? 'true' : 'false'}
               aria-haspopup="listbox"
-              aria-controls=${this.open ? 'mi-select-listbox' : nothing}
+              aria-controls=${this.open ? (!this.loading && (list.length > 0 || this.canCreateCurrentQuery) ? 'mi-select-listbox' : 'mi-select-panel') : nothing}
               ?disabled=${this.disabled}
               @click=${this.toggleOpen}
             >
@@ -793,19 +939,26 @@ export class MiSelectElement extends LitElement {
 
         ${this.open
           ? html`
-              <div part="panel" class="mi-panel">
-                ${this.searchable
+              <div id="mi-select-panel" part="panel" class="mi-panel">
+                ${this.searchable || this.creatable
                   ? html`
                       <div class="mi-search-wrap">
                         <input
                           class="mi-search"
                           type="text"
                           aria-label="Filter options"
-                          placeholder="Search..."
+                          placeholder=${this.creatable ? 'Search or create...' : 'Search...'}
                           .value=${this.query}
                           @input=${(e: Event) => {
                             this.query = (e.target as HTMLInputElement).value;
                             this.activeIndex = this.filteredOptions.findIndex((o) => !o.disabled);
+                            this.dispatchEvent(
+                              new CustomEvent('mi-search', {
+                                bubbles: true,
+                                composed: true,
+                                detail: { query: this.query },
+                              })
+                            );
                           }}
                         />
                       </div>
@@ -823,69 +976,88 @@ export class MiSelectElement extends LitElement {
                     `
                   : null}
 
-                <div
-                  id="mi-select-listbox"
-                  class="mi-list"
-                  role="listbox"
-                  aria-multiselectable=${this.multiple ? 'true' : nothing}
-                  aria-labelledby=${this.label ? 'mi-select-label' : nothing}
-                  aria-label=${!this.label ? (this.placeholder || 'Options') : nothing}
-                >
-                  ${list.length === 0
+                ${this.loading
+                  ? html`<div class="mi-loading" role="status" aria-live="polite"><span class="mi-spin-dot" aria-hidden="true"></span><span>${this.loadingText}</span></div>`
+                  : list.length === 0 && !this.canCreateCurrentQuery
                     ? html`<div class="mi-empty">${this.emptyText}</div>`
-                    : list.map((opt, idx) => {
-                        const isSelected = this.multiple
-                          ? (this.values ?? []).includes(opt.value)
-                          : opt.value === this.value;
-                        const isHighlighted = idx === this.activeIndex;
-                        const cls = [
-                          'mi-option',
-                          isSelected ? 'mi-option--selected' : '',
-                          isHighlighted && !isSelected ? 'mi-option--highlighted' : '',
-                        ]
-                          .filter(Boolean)
-                          .join(' ');
+                    : html`
+                        <div
+                          id="mi-select-listbox"
+                          class="mi-list"
+                          role="listbox"
+                          aria-multiselectable=${this.multiple ? 'true' : nothing}
+                          aria-labelledby=${this.label ? 'mi-select-label' : nothing}
+                          aria-label=${!this.label ? (this.placeholder || 'Options') : nothing}
+                        >
+                          ${list.map((opt, idx) => {
+                            const isSelected = this.multiple
+                              ? (this.values ?? []).includes(opt.value)
+                              : opt.value === this.value;
+                            const isHighlighted = idx === this.activeIndex;
+                            const cls = [
+                              'mi-option',
+                              isSelected ? 'mi-option--selected' : '',
+                              isHighlighted && !isSelected ? 'mi-option--highlighted' : '',
+                            ]
+                              .filter(Boolean)
+                              .join(' ');
 
-                        return html`
-                          <button
-                            part="option"
-                            type="button"
-                            role="option"
-                            class=${cls}
-                            aria-selected=${isSelected ? 'true' : 'false'}
-                            ?disabled=${opt.disabled}
-                            @mouseenter=${() => (this.activeIndex = idx)}
-                            @click=${() => this.selectOption(opt)}
-                          >
-                            ${this.multiple
-                              ? html`
-                                  <span class=${`mi-opt-check ${isSelected ? 'mi-opt-check--on' : ''}`} aria-hidden="true">
-                                    ${isSelected
-                                      ? html`<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
-                                      : null}
-                                  </span>
-                                `
-                              : null}
-                            <span class="mi-opt-main">
-                              <span class="mi-opt-label">${opt.label}</span>
-                              ${opt.description
-                                ? html`<span class="mi-opt-desc">${opt.description}</span>`
-                                : null}
-                            </span>
-                            <span class="mi-opt-right">
-                              ${opt.badge ? html`<span class="mi-badge">${opt.badge}</span>` : null}
-                              ${!this.multiple && isSelected
-                                ? html`
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                      <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                  `
-                                : null}
-                            </span>
-                          </button>
-                        `;
-                      })}
-                </div>
+                            return html`
+                              <button
+                                part="option"
+                                type="button"
+                                role="option"
+                                class=${cls}
+                                aria-selected=${isSelected ? 'true' : 'false'}
+                                ?disabled=${opt.disabled}
+                                @mouseenter=${() => (this.activeIndex = idx)}
+                                @click=${() => this.selectOption(opt)}
+                              >
+                                ${this.multiple
+                                  ? html`
+                                      <span class=${`mi-opt-check ${isSelected ? 'mi-opt-check--on' : ''}`} aria-hidden="true">
+                                        ${isSelected
+                                          ? html`<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+                                          : null}
+                                      </span>
+                                    `
+                                  : null}
+                                <span class="mi-opt-main">
+                                  <span class="mi-opt-label">${opt.label}</span>
+                                  ${opt.description
+                                    ? html`<span class="mi-opt-desc">${opt.description}</span>`
+                                    : null}
+                                </span>
+                                <span class="mi-opt-right">
+                                  ${opt.badge ? html`<span class="mi-badge">${opt.badge}</span>` : null}
+                                  ${!this.multiple && isSelected
+                                    ? html`
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                          <polyline points="20 6 9 17 4 12" />
+                                        </svg>
+                                      `
+                                    : null}
+                                </span>
+                              </button>
+                            `;
+                          })}
+                          ${this.canCreateCurrentQuery
+                            ? html`
+                                <button
+                                  type="button"
+                                  role="option"
+                                  aria-selected="false"
+                                  class=${`mi-create-btn ${this.activeIndex === list.length ? 'mi-create-btn--active' : ''}`}
+                                  @mouseenter=${() => (this.activeIndex = list.length)}
+                                  @click=${this.handleCreateOption}
+                                >
+                                  <span aria-hidden="true">+</span>
+                                  <span>${this.createLabel} "${this.query.trim()}"</span>
+                                </button>
+                              `
+                            : null}
+                        </div>
+                      `}
               </div>
             `
           : null}

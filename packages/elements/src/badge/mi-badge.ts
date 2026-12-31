@@ -1,5 +1,6 @@
 import { LitElement, html, css } from 'lit';
 import { property } from 'lit/decorators.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 
 export type MiBadgeVariant = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
 export type MiBadgeAppearance = 'soft' | 'solid' | 'outline';
@@ -74,7 +75,7 @@ export class MiBadgeElement extends LitElement {
     /* Solid variants */
     .mi-badge--solid.mi-badge--primary {
       background: var(--mi-primary, #7C3AED);
-      color: #FFFFFF;
+      color: var(--mi-primary-fg, #FFFFFF);
     }
     .mi-badge--solid.mi-badge--success {
       background: #15803D;
@@ -86,7 +87,7 @@ export class MiBadgeElement extends LitElement {
     }
     .mi-badge--solid.mi-badge--danger {
       background: var(--mi-danger, #DC2626);
-      color: #FFFFFF;
+      color: var(--mi-danger-fg, #FFFFFF);
     }
     .mi-badge--solid.mi-badge--info {
       background: #0369A1;
@@ -177,12 +178,19 @@ export class MiBadgeElement extends LitElement {
         animation: none;
       }
     }
+
+    @media (pointer: coarse) {
+      .mi-dismiss {
+        min-width: 28px;
+        min-height: 28px;
+      }
+    }
   `;
 
   @property({ type: String, reflect: true }) variant: MiBadgeVariant = 'primary';
   @property({ type: String, reflect: true }) appearance: MiBadgeAppearance = 'soft';
   @property({ type: String, reflect: true }) size: MiBadgeSize = 'md';
-  @property({ type: Boolean, reflect: true }) pill = true;
+  @property({ reflect: true, converter: defaultTrueBooleanConverter }) pill = true;
   @property({ type: Boolean, reflect: true }) dot = false;
   @property({ type: Boolean, reflect: true }) pulse = false;
   @property({ type: Boolean, reflect: true }) dismissible = false;

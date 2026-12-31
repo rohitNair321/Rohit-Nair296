@@ -25,6 +25,13 @@ export class MiSwitchElement extends LitElement {
       gap: 10px;
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
+    }
+
+    @media (pointer: coarse) {
+      .mi-switch {
+        min-height: 44px;
+      }
     }
 
     .mi-switch--left {

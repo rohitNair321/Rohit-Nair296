@@ -14,6 +14,9 @@ export class MiCardElement extends LitElement {
   static styles = css`
     :host {
       display: block;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
       font-family: var(--mi-font-family, 'Inter', system-ui, sans-serif);
       --mi-card-radius: var(--mi-radius-lg, 12px);
       --mi-card-transition: var(--mi-transition, 200ms cubic-bezier(0.2, 0.8, 0.2, 1));
@@ -22,6 +25,9 @@ export class MiCardElement extends LitElement {
     .mi-card {
       display: flex;
       flex-direction: column;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
       border-radius: var(--mi-card-radius);
       border: 1px solid var(--mi-border, #E2E8F0);
       background: var(--mi-card-bg, var(--mi-background, #FFFFFF));
@@ -60,6 +66,10 @@ export class MiCardElement extends LitElement {
       border-bottom: 1px solid var(--mi-border, #E2E8F0);
       font-weight: 600;
       font-size: 0.9375rem;
+    }
+
+    .mi-card__body {
+      min-width: 0;
     }
 
     .mi-card__footer {

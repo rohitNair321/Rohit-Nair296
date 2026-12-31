@@ -1,6 +1,6 @@
 {
   "name": "@mimas-ui/charts",
-  "version": "0.2.0-beta.2",
+  "version": "0.2.0-beta.3",
   "description": "Signature Apache ECharts web components (Bar Blocks, Glow Area, Radial Score, Skill Radar) for Mimas UI",
   "license": "MIT",
   "publishConfig": { "access": "public" },
@@ -62,7 +62,7 @@
   },
   "files": ["dist"],
   "dependencies": {
-    "@mimas-ui/core": "0.2.0-beta.2",
+    "@mimas-ui/core": "0.2.0-beta.3",
     "echarts": "^5.6.0",
     "lit": "^3.2.1"
   },

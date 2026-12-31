@@ -94,6 +94,9 @@ export abstract class MiChartBase extends LitElement {
     :host {
       display: block;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
       font-family: var(--mi-font-family, 'Inter', system-ui, sans-serif);
       color: var(--mi-text, #0f172a);
     }
@@ -101,12 +104,17 @@ export abstract class MiChartBase extends LitElement {
     .mi-chart-shell {
       position: relative;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
       border-radius: var(--mi-radius-lg, 14px);
       background: transparent;
     }
 
     .mi-chart-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
@@ -279,6 +287,7 @@ export abstract class MiChartBase extends LitElement {
 
   protected renderTooltipStyle(theme: MiChartTheme) {
     return {
+      confine: true,
       backgroundColor: theme.isDark ? 'rgba(13, 21, 38, 0.94)' : 'rgba(255, 255, 255, 0.96)',
       borderColor: theme.border,
       borderWidth: 1,
@@ -294,6 +303,8 @@ export abstract class MiChartBase extends LitElement {
   }
 
   override render() {
+    const rawHeight = (this.height || '280px').trim();
+    const safeHeight = /^(?:\d+(?:\.\d+)?(?:px|rem|em|%|vh|dvh)|auto)$/.test(rawHeight) ? rawHeight : '280px';
     return html`
       <div class="mi-chart-shell" part="base">
         ${this.chartTitle || this.subtitle
@@ -307,7 +318,7 @@ export abstract class MiChartBase extends LitElement {
               </div>
             `
           : null}
-        <div class="mi-chart-canvas" part="canvas" style="height: ${this.height};"></div>
+        <div class="mi-chart-canvas" part="canvas" style="height: ${safeHeight};"></div>
       </div>
     `;
   }

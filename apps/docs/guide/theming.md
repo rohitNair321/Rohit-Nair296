@@ -49,10 +49,17 @@ Click any preset below (and toggle Light/Dark in the navbar!) to see `<mi-button
 /* Example: Adopting Mimas UI inside PrepAI or any custom SCSS app */
 :root {
   --mi-primary: var(--primary);
+  --mi-primary-fg: #FFFFFF;
   --mi-surface: var(--surface);
   --mi-background: var(--background);
   --mi-text: var(--text-primary);
   --mi-border: var(--border);
+}
+
+/* Dark mode overrides anchor safely on :root.dark / html.dark (even if your app also puts .dark on <body>) */
+html.dark {
+  --mi-primary: #10B981;
+  --mi-primary-fg: #0F172A; /* High-contrast dark ink on bright dark-mode primaries */
 }
 ```
 

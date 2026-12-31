@@ -1,4 +1,4 @@
-import { LitElement, html, css } from 'lit';
+import { LitElement, html, css, nothing } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { playMimasSound } from '@mimas-ui/core';
 
@@ -25,6 +25,9 @@ export class MiTabsElement extends LitElement {
     :host {
       display: block;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
       font-family: var(--mi-font-family, 'Inter', system-ui, sans-serif);
       --mi-tabs-transition: 240ms cubic-bezier(0.2, 0.85, 0.25, 1);
     }
@@ -110,6 +113,12 @@ export class MiTabsElement extends LitElement {
       border-radius: 6px 6px 0 0;
     }
 
+    @media (pointer: coarse) {
+      .mi-tab {
+        min-height: 44px;
+      }
+    }
+
     .mi-tab:hover:not(:disabled) {
       color: var(--mi-text, #0F172A);
     }
@@ -145,10 +154,19 @@ export class MiTabsElement extends LitElement {
 
     .mi-panel {
       margin-top: 16px;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
       font-size: 0.875rem;
       line-height: 1.6;
       color: var(--mi-text-secondary, #334155);
       animation: mi-tab-fade 180ms ease;
+    }
+
+    .mi-panel--empty {
+      margin-top: 0;
+      padding: 0;
+      animation: none;
     }
 
     @keyframes mi-tab-fade {
@@ -175,10 +193,12 @@ export class MiTabsElement extends LitElement {
   @property({ type: String }) value = '';
   @property({ type: String, reflect: true }) variant: MiTabsVariant = 'pill';
   @property({ type: Boolean, reflect: true }) sound = false;
+  @property({ type: Boolean, attribute: 'bar-only', reflect: true }) barOnly = false;
 
   @state() private indicatorX = 0;
   @state() private indicatorW = 0;
   @state() private indicatorReady = false;
+  @state() private hasSlottedPanel = false;
 
   private resizeObserver?: ResizeObserver;
 
@@ -191,6 +211,7 @@ export class MiTabsElement extends LitElement {
 
   override firstUpdated(): void {
     this.syncIndicator();
+    this.syncPanelSlot();
     if (typeof ResizeObserver !== 'undefined') {
       const list = this.shadowRoot?.querySelector('.mi-tablist');
       if (list) {
@@ -200,8 +221,33 @@ export class MiTabsElement extends LitElement {
     }
   }
 
-  override updated(): void {
+  override updated(changed: Map<string, unknown>): void {
     this.syncIndicator();
+    if (changed.has('value') || changed.has('tabs') || changed.has('barOnly')) {
+      this.syncPanelSlot();
+    }
+  }
+
+  private syncPanelSlot(): void {
+    if (this.barOnly) {
+      this.hasSlottedPanel = false;
+      return;
+    }
+    const slot = this.shadowRoot?.querySelector<HTMLSlotElement>('.mi-panel slot');
+    if (!slot) {
+      this.hasSlottedPanel = false;
+      return;
+    }
+    const hasNodes = slot
+      .assignedNodes({ flatten: true })
+      .some(
+        (node) =>
+          node.nodeType === Node.ELEMENT_NODE ||
+          (node.nodeType === Node.TEXT_NODE && Boolean(node.textContent?.trim()))
+      );
+    if (hasNodes !== this.hasSlottedPanel) {
+      this.hasSlottedPanel = hasNodes;
+    }
   }
 
   override disconnectedCallback(): void {
@@ -292,11 +338,15 @@ export class MiTabsElement extends LitElement {
           })}
         </div>
 
-        ${activeTab
+        ${!this.barOnly && activeTab
           ? html`
-              <div part="panel" class="mi-panel" role="tabpanel">
+              <div
+                part="panel"
+                class=${Boolean(activeTab.content) || this.hasSlottedPanel ? 'mi-panel' : 'mi-panel mi-panel--empty'}
+                role=${Boolean(activeTab.content) || this.hasSlottedPanel ? 'tabpanel' : nothing}
+              >
                 ${activeTab.content ? html`<div>${activeTab.content}</div>` : null}
-                <slot name=${`panel-${activeTab.id}`}></slot>
+                <slot name=${`panel-${activeTab.id}`} @slotchange=${this.syncPanelSlot}></slot>
               </div>
             `
           : null}

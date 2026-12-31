@@ -64,15 +64,15 @@ export class MiToastContainerElement extends LitElement {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      width: min(380px, calc(100vw - 32px));
+      width: min(380px, calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
       pointer-events: none;
     }
 
-    .mi-stack--top-right { top: calc(20px + env(safe-area-inset-top, 0px)); right: 20px; }
-    .mi-stack--top-left { top: calc(20px + env(safe-area-inset-top, 0px)); left: 20px; }
-    .mi-stack--bottom-right { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); right: 20px; }
-    .mi-stack--bottom-left { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 20px; }
-    .mi-stack--top-center { top: calc(20px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); }
+    .mi-stack--top-right { top: calc(16px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); }
+    .mi-stack--top-left { top: calc(16px + env(safe-area-inset-top, 0px)); left: max(12px, env(safe-area-inset-left, 0px)); }
+    .mi-stack--bottom-right { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); }
+    .mi-stack--bottom-left { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: max(12px, env(safe-area-inset-left, 0px)); }
+    .mi-stack--top-center { top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); }
 
     .mi-toast {
       position: relative;

@@ -13,12 +13,13 @@ export interface MiTabsProps
   value?: string;
   variant?: MiTabsVariant;
   sound?: boolean;
+  barOnly?: boolean;
   onChange?: (value: string, tab: MiTabItem, event: CustomEvent<{ value: string; tab: MiTabItem }>) => void;
   children?: React.ReactNode;
 }
 
 export const MiTabs = /* @__PURE__ */ React.forwardRef<MiTabsElement, MiTabsProps>(function MiTabs(
-  { tabs, value = '', variant = 'pill', sound = false, onChange, className, style, children, ...rest },
+  { tabs, value = '', variant = 'pill', sound = false, barOnly = false, onChange, className, style, children, ...rest },
   forwardedRef
 ) {
   defineMiTabs();
@@ -55,6 +56,7 @@ export const MiTabs = /* @__PURE__ */ React.forwardRef<MiTabsElement, MiTabsProp
       style,
       variant,
       sound: sound || undefined,
+      'bar-only': barOnly || undefined,
     },
     children
   );

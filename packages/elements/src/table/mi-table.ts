@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { autoUpdateFloating } from '../internal/floating.js';
 import { pushOverlay } from '../internal/overlay-stack.js';
+import { defaultTrueBooleanConverter } from '../internal/converters.js';
 import { computeColumnAggregate, getAggregateCycle } from './table-aggregations.js';
 import { formatCellPlainText, renderTableCell } from './table-cells.js';
 import { buildTableGroups } from './table-grouping.js';
@@ -37,12 +38,20 @@ export class MiTableElement extends LitElement {
     :host {
       display: block;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
       font-family: var(--mi-font-family, 'Inter', system-ui, sans-serif);
       color: var(--mi-text, #0f172a);
     }
 
     .mi-table-shell {
+      position: relative;
       container-type: inline-size;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
       border: 1px solid var(--mi-border, #e2e8f0);
       border-radius: var(--mi-radius-lg, 14px);
       background: var(--mi-surface, #ffffff);
@@ -151,6 +160,7 @@ export class MiTableElement extends LitElement {
       top: calc(100% + 6px);
       z-index: var(--mi-z-dropdown, 1100);
       min-width: 190px;
+      max-width: calc(100vw - 24px);
       padding: 8px;
       border-radius: var(--mi-radius-md, 10px);
       border: 1px solid var(--mi-border, #e2e8f0);
@@ -186,8 +196,11 @@ export class MiTableElement extends LitElement {
     }
 
     .mi-table-scroll {
+      position: relative;
       width: 100%;
       overflow-x: auto;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
       overflow-y: auto;
     }
 
@@ -826,7 +839,7 @@ export class MiTableElement extends LitElement {
     .mi-page-btn.active {
       background: var(--mi-primary, #7c3aed);
       border-color: var(--mi-primary, #7c3aed);
-      color: #ffffff;
+      color: var(--mi-primary-fg, #ffffff);
     }
 
     .mi-page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -884,18 +897,34 @@ export class MiTableElement extends LitElement {
       :host([responsive='stack']) td.mi-check-cell,
       :host([responsive='stack']) td.mi-actions-cell { width: 100%; }
     }
+
+    @media (pointer: coarse) {
+      .mi-search-input {
+        min-height: 44px;
+        font-size: 16px;
+      }
+
+      .mi-tool-btn {
+        min-height: 44px;
+      }
+
+      .mi-page-btn {
+        min-width: 44px;
+        min-height: 44px;
+      }
+    }
   `;
 
   @property({ attribute: false }) columns: MiTableColumn[] = [];
   @property({ attribute: false }) rows: Record<string, unknown>[] = [];
   @property({ type: String }) rowKey = 'id';
   @property({ type: String }) mode: 'client' | 'server' = 'client';
-  @property({ type: Boolean }) searchable = true;
+  @property({ converter: defaultTrueBooleanConverter }) searchable = true;
   @property({ type: String }) searchPlaceholder = 'Search records...';
   @property({ type: String }) search = '';
   @property({ type: String }) sortBy = '';
   @property({ type: String }) sortDir: 'asc' | 'desc' = 'asc';
-  @property({ type: Boolean }) paginated = true;
+  @property({ converter: defaultTrueBooleanConverter }) paginated = true;
   @property({ type: Number }) page = 1;
   @property({ type: Number }) pageSize = 6;
   @property({ type: Number }) total = 0;

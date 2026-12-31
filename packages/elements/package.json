@@ -1,6 +1,6 @@
 {
   "name": "@mimas-ui/elements",
-  "version": "0.2.0-beta.2",
+  "version": "0.2.0-beta.3",
   "description": "Universal Lit Web Components for Mimas UI",
   "license": "MIT",
   "publishConfig": { "access": "public" },
@@ -59,11 +59,21 @@
     "./ai-editor": { "types": "./dist/ai-editor/mi-ai-editor.d.ts", "import": "./dist/ai-editor/mi-ai-editor.js" },
     "./qr-code": { "types": "./dist/qr-code/mi-qr-code.d.ts", "import": "./dist/qr-code/mi-qr-code.js" },
     "./signature-pad": { "types": "./dist/signature-pad/mi-signature-pad.d.ts", "import": "./dist/signature-pad/mi-signature-pad.js" },
-    "./kanban": { "types": "./dist/kanban/mi-kanban.d.ts", "import": "./dist/kanban/mi-kanban.js" }
+    "./kanban": { "types": "./dist/kanban/mi-kanban.d.ts", "import": "./dist/kanban/mi-kanban.js" },
+    "./kbd": { "types": "./dist/kbd/mi-kbd.d.ts", "import": "./dist/kbd/mi-kbd.js" },
+    "./copy-button": { "types": "./dist/copy-button/mi-copy-button.d.ts", "import": "./dist/copy-button/mi-copy-button.js" },
+    "./empty-state": { "types": "./dist/empty-state/mi-empty-state.d.ts", "import": "./dist/empty-state/mi-empty-state.js" },
+    "./stat-card": { "types": "./dist/stat-card/mi-stat-card.d.ts", "import": "./dist/stat-card/mi-stat-card.js" },
+    "./timeline": { "types": "./dist/timeline/mi-timeline.d.ts", "import": "./dist/timeline/mi-timeline.js" },
+    "./split-pane": { "types": "./dist/split-pane/mi-split-pane.d.ts", "import": "./dist/split-pane/mi-split-pane.js" },
+    "./diff-viewer": { "types": "./dist/diff-viewer/mi-diff-viewer.d.ts", "import": "./dist/diff-viewer/mi-diff-viewer.js" },
+    "./timer": { "types": "./dist/timer/mi-timer.d.ts", "import": "./dist/timer/mi-timer.js" },
+    "./indicator": { "types": "./dist/indicator/mi-indicator.d.ts", "import": "./dist/indicator/mi-indicator.js" },
+    "./sidebar": { "types": "./dist/sidebar/mi-sidebar.d.ts", "import": "./dist/sidebar/mi-sidebar.js" }
   },
   "files": ["dist"],
   "dependencies": {
-    "@mimas-ui/core": "0.2.0-beta.2",
+    "@mimas-ui/core": "0.2.0-beta.3",
     "lit": "^3.2.1"
   },
   "scripts": {
